@@ -766,11 +766,44 @@ export default function DzIndependentPages({
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
                         <button
                           type="button"
-                          onClick={() => {
-                            const nextJoined = !joinedOpps[o.id]
-                            setJoinedOpps((prev) => ({ ...prev, [o.id]: nextJoined }))
-                            setStatusMsg(nextJoined ? '\u062a\u0645 \u062a\u0623\u0643\u064a\u062f \u0627\u0644\u062a\u0637\u0648\u0639 \u0641\u064a: ' + o.title : '\u062a\u0645 \u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u062a\u0637\u0648\u0639 \u0641\u064a: ' + o.title)
-                          }}
+                          onClick={async () => {
+  if (!profileUserId) {
+    setStatusMsg('يرجى تسجيل الدخول أولاً لتقديم طلب التطوع.')
+    return
+  }
+  if (joinedOpps[o.id]) return
+  try {
+    const { data: existing, error: checkError } = await supabase
+      .from('applications')
+      .select('id')
+      .eq('opportunity_id', String(o.id))
+      .eq('volunteer_id', String(profileUserId))
+      .maybeSingle()
+
+    if (checkError) throw checkError
+
+    if (existing) {
+      setJoinedOpps((prev) => ({ ...prev, [o.id]: true }))
+      setStatusMsg('سبق لك تقديم طلب لهذه الفرصة.')
+      return
+    }
+
+    const { error } = await supabase.from('applications').insert({
+      id: crypto.randomUUID(),
+      opportunity_id: String(o.id),
+      volunteer_id: String(profileUserId),
+      volunteer_name: profileName || userName,
+      status: 'pending'
+    })
+
+    if (error) throw error
+    setJoinedOpps((prev) => ({ ...prev, [o.id]: true }))
+    setStatusMsg('تم إرسال طلب التطوع بنجاح: ' + o.title)
+  } catch (error) {
+    console.error('Application error:', error)
+    setStatusMsg('تعذر إرسال الطلب: ' + (error.message || 'حدث خطأ'))
+  }
+}}
                           style={{ padding: '5px 12px', borderRadius: '8px', border: 'none', background: joinedOpps[o.id] ? '#0f2544' : '#f59e0b', color: '#ffffff', fontFamily: 'inherit', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}
                         >
                           {joinedOpps[o.id] ? '✓ \u062a\u0645 \u0627\u0644\u062a\u0642\u062f\u064a\u0645' : '▶ \u0627\u0644\u062a\u0637\u0648\u0639 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0641\u0631\u0635\u0629'}
