@@ -149,6 +149,60 @@ export default function DzIndependentPages({
       cancelled = true
     }
   }, [tab, profileUserId])
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadMyApplications() {
+      if (tab !== 'requests') return
+
+      if (!profileUserId) {
+        setMyApplications([])
+        setApplicationsError('يرجى تسجيل الدخول أولاً.')
+        return
+      }
+
+      setApplicationsLoading(true)
+      setApplicationsError('')
+
+      try {
+        const { data, error } = await supabase
+          .from('applications')
+          .select('id, opportunity_id, status, created_at, volunteer_name')
+          .eq('volunteer_id', String(profileUserId))
+          .order('created_at', { ascending: false })
+
+        if (error) throw error
+
+        const ids = [...new Set((data || []).map(a => a.opportunity_id).filter(Boolean))]
+        let opps = []
+
+        if (ids.length) {
+          const { data: oppData, error: oppError } = await supabase
+            .from('opportunities')
+            .select('id, title, wilaya, date, activity_date')
+            .in('id', ids)
+
+          if (oppError) throw oppError
+          opps = oppData || []
+        }
+
+        const byId = Object.fromEntries(opps.map(o => [String(o.id), o]))
+        const rows = (data || []).map(a => ({
+          ...a,
+          opportunity: byId[String(a.opportunity_id)] || null
+        }))
+
+        if (!cancelled) setMyApplications(rows)
+      } catch (err) {
+        if (!cancelled) setApplicationsError(err.message || 'تعذر تحميل الطلبات.')
+      } finally {
+        if (!cancelled) setApplicationsLoading(false)
+      }
+    }
+
+    loadMyApplications()
+    return () => { cancelled = true }
+  }, [tab, profileUserId])
 
   const statsSource = sharedProps.liveStats || {}
   const statValue = (value) => statsSource.loading ? '…' : Number(value || 0).toLocaleString('en-US')
@@ -159,6 +213,9 @@ export default function DzIndependentPages({
     { key: 'community', value: statValue(statsSource.membersCount), label: 'عضو في المجتمع', icon: '👥' }
   ]
   const [statusMsg, setStatusMsg] = useState('')
+  const [myApplications, setMyApplications] = useState([])
+  const [applicationsLoading, setApplicationsLoading] = useState(false)
+  const [applicationsError, setApplicationsError] = useState('')
   const [localSearch, setLocalSearch] = useState(searchQuery || '')
   const [favorites, setFavorites] = useState(() => {
     try {
@@ -736,7 +793,7 @@ export default function DzIndependentPages({
                 </button>
               </form>
             </div>
-          ) : tab === 'opportunities' || tab === 'requests' ? (
+          ) : tab === 'opportunities' ? (
             <div style={{ display: 'grid', gap: '10px' }}>
               <form onSubmit={handleAddOpportunity} style={{ background: '#ffffff', borderRadius: '12px', border: '1px solid #cbd5e1', padding: '12px', display: 'grid', gap: '8px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '8px' }}>
@@ -821,6 +878,45 @@ export default function DzIndependentPages({
                 ))}
               </div>
             </div>
+          ) : tab === 'requests' ? (
+            <section style={{ display: 'grid', gap: '12px' }}>
+              {applicationsLoading ? (
+                <p style={{ textAlign: 'center', padding: '25px' }}>جارٍ تحميل طلباتك...</p>
+              ) : applicationsError ? (
+                <p style={{ textAlign: 'center', padding: '25px', color: '#dc2626' }}>{applicationsError}</p>
+              ) : myApplications.length === 0 ? (
+                <div style={{ background: '#fff', borderRadius: '12px', padding: '30px', textAlign: 'center', border: '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: '35px' }}>📋</div>
+                  <h3>لا توجد طلبات تطوع حتى الآن</h3>
+                  <p>عندما تتقدم إلى فرصة تطوعية ستظهر هنا.</p>
+                </div>
+              ) : myApplications.map(a => {
+                const status = String(a.status || 'pending').toLowerCase()
+                const accepted = status === 'approved' || status === 'accepted'
+                const rejected = status === 'rejected'
+                const label = accepted ? 'مقبول' : rejected ? 'مرفوض' : status === 'pending' ? 'قيد المراجعة' : (a.status || 'غير محدد')
+                const color = accepted ? '#15803d' : rejected ? '#dc2626' : '#d97706'
+
+                return (
+                  <article key={a.id} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', display: 'grid', gap: '8px' }}>
+                    <strong style={{ color: '#0f2544', fontSize: '16px' }}>
+                      {a.opportunity?.title || 'فرصة غير متاحة حالياً'}
+                    </strong>
+                    <span style={{ color: '#64748b', fontSize: '13px' }}>
+                      {a.opportunity?.wilaya || ''} {a.opportunity?.date || a.opportunity?.activity_date || ''}
+                    </span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                      <span style={{ fontSize: '13px', color: '#64748b' }}>
+                        تاريخ التقديم: {a.created_at ? new Date(a.created_at).toLocaleDateString('ar-DZ') : 'غير محدد'}
+                      </span>
+                      <strong style={{ color, background: '#f1f5f9', padding: '6px 12px', borderRadius: '20px', fontSize: '13px' }}>
+                        {label}
+                      </strong>
+                    </div>
+                  </article>
+                )
+              })}
+            </section>
           ) : tab === 'notifications' || tab === 'honor' ? (
             <section style={{ background: '#ffffff', borderRadius: '14px', padding: '24px', textAlign: 'center' }}>
               <h2>{tab === 'notifications' ? 'الإشعارات' : 'لوحة الشرف'}</h2>
