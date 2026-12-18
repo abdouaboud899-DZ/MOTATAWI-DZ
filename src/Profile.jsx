@@ -694,7 +694,34 @@ export default function Profile({
   const [friendRequest, setFriendRequest] = useState(null)
   const [followed, setFollowed] = useState(false)
   const [contactLoading, setContactLoading] = useState(false)
-  const [contactActionLoading, setContactActionLoading] = useState(false)
+  const [contactActionLoading, setContactActionLoading] = useState(false)  
+  const [pointsWallet, setPointsWallet] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+    async function loadPoints() {
+      if (!profile?.id || !isOwner) {
+        setPointsWallet(null)
+        return
+      }
+      const { data, error } = await supabase
+        .from('point_wallets')
+        .select('balance,total_earned,total_spent')
+        .eq('owner_id', profile.id)
+        .maybeSingle()
+
+      if (!cancelled) {
+        if (error) {
+          console.error('Points loading error:', error)
+          setPointsWallet(null)
+        } else {
+          setPointsWallet(data)
+        }
+      }
+    }
+    loadPoints()
+    return () => { cancelled = true }
+  }, [profile?.id, isOwner])
 
   const isArabic = ar
 
@@ -1333,6 +1360,22 @@ export default function Profile({
                     ? (isArabic ? 'لم تتم الموافقة على التوثيق' : 'Verification rejected')
                     : (isArabic ? 'حساب غير موثق' : 'Not verified')}
             </p>
+            {isOwner && (
+              <div style={{marginTop:'14px',padding:'13px',background:'linear-gradient(135deg,#EAF7EF,#F8F3E5)',border:'1px solid #D5BD7B',borderRadius:'12px',display:'flex',flexWrap:'wrap',gap:'16px',justifyContent:'space-around'}}>
+                <div style={{textAlign:'center'}}>
+                  <strong style={{display:'block',fontSize:'23px',color:'#087F5B'}}>{Number(pointsWallet?.balance || 0).toLocaleString('ar-DZ')}</strong>
+                  <small>رصيد النقاط</small>
+                </div>
+                <div style={{textAlign:'center'}}>
+                  <strong style={{display:'block',fontSize:'20px',color:'#2457B8'}}>{Number(pointsWallet?.total_earned || 0).toLocaleString('ar-DZ')}</strong>
+                  <small>النقاط المكتسبة</small>
+                </div>
+                <div style={{textAlign:'center'}}>
+                  <strong style={{display:'block',fontSize:'20px',color:'#B66A32'}}>{Number(pointsWallet?.total_spent || 0).toLocaleString('ar-DZ')}</strong>
+                  <small>النقاط المصروفة</small>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
