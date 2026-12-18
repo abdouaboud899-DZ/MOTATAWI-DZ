@@ -8,6 +8,7 @@ import PeopleDirectory from '../PeopleDirectory'
 import AIAssistant from './AIAssistant'
 import Profile from '../Profile'
 import { supabase } from '../supabase'
+import AdminApplicationsPanel from './AdminApplicationsPanel'
 
 const STORAGE_PROFILE_KEY = 'dz_motatawi_saved_profile_v1'
 const STORAGE_SESSION_KEY = 'dz_motatawi_session_v1'
@@ -674,7 +675,10 @@ export default function DzIndependentPages({
             <AIAssistant userName={userName} />
           ) : tab === 'admin' ? (
             sharedProps.isSuperAdmin ? (
+              <>
               <AdminDashboard user={sharedProps.session?.user || sharedProps.user} profile={sharedProps.profile} isSuperAdmin={true} ar={sharedProps.ar !== false} onBack={onBackHome} />
+              <AdminApplicationsPanel />
+            </>
             ) : (
               <div role="alert" style={{padding:18,background:'#fff5f4',borderRadius:12,color:'#9b2c2c'}}>{'هذه الصفحة مخصصة للمدير العام فقط.'}</div>
             )
