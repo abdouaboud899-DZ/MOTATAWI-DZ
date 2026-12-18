@@ -1,0 +1,26 @@
+node_modules/
+dist/
+dist-ssr/
+
+.env
+.env.*
+!.env.example
+
+backup*/
+backup-*/
+New folder/
+
+*.zip
+*.bak
+*.bak-*
+*.bak.*
+*.before-*
+*.csv
+
+recovery-candidates/
+
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.local

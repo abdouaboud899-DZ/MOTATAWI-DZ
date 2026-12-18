@@ -1,0 +1,23 @@
+﻿{
+    "البويرة":  {
+                    "src":  "/wilayas/wilaya-10.png"
+                },
+    "تيسمسيلت":  {
+                     "src":  "/wilayas/wilaya-38.png"
+                 },
+    "البليدة":  {
+                    "src":  "/wilayas/09.jpg"
+                },
+    "الوادي":  {
+                   "src":  "/wilayas/wilaya-39.jpg"
+               },
+    "بسكرة":  {
+                  "src":  "/wilayas/07.jpg"
+              },
+    "الأغواط":  {
+                    "src":  "/wilayas/wilaya-03.jpg"
+                },
+    "البيض":  {
+                  "src":  "/wilayas/wilaya-32.jpg"
+              }
+}

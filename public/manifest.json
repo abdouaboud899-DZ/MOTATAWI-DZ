@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "متطوع DZ",
+  "short_name": "متطوع DZ",
+  "description": "منصة جزائرية تجمع المتطوعين والجمعيات والمبادرات التطوعية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#047857",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

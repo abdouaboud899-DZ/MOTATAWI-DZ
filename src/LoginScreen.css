@@ -1,0 +1,583 @@
+
+/* =====================================================
+   MOTATAWI DZ — LOGIN SCREEN
+   Algerian Zellige / RTL / Responsive
+   ===================================================== */
+
+.dz-login-page {
+  --dz-emerald: #087b58;
+  --dz-emerald-dark: #075346;
+  --dz-cobalt: #173f78;
+  --dz-turquoise: #15988c;
+  --dz-gold: #d4ad55;
+  --dz-ivory: #fff9ec;
+  --dz-ink: #193b50;
+
+  min-height: 100vh;
+  width: 100%;
+  padding: 28px 16px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--dz-ink);
+  font-family: inherit;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(21, 152, 140, .12), transparent 28%),
+    radial-gradient(circle at 88% 15%, rgba(212, 173, 85, .14), transparent 25%),
+    #edf3ed;
+}
+
+.dz-login-page *,
+.dz-login-page *::before,
+.dz-login-page *::after {
+  box-sizing: border-box;
+}
+
+.dz-login-shell {
+  width: min(100%, 1050px);
+  overflow: hidden;
+  position: relative;
+  border-radius: 26px;
+  background: var(--dz-ivory);
+  border: 1px solid rgba(157, 130, 72, .3);
+  box-shadow: 0 22px 65px rgba(24, 57, 54, .16);
+}
+
+/* Header and architectural arch */
+
+.dz-login-header {
+  min-height: 225px;
+  padding: 18px 20px 0;
+  display: flex;
+  justify-content: center;
+  background:
+    linear-gradient(135deg, rgba(7, 83, 70, .97), rgba(8, 123, 88, .96)),
+    #075346;
+  position: relative;
+}
+
+.dz-login-header::before,
+.dz-login-header::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(239, 213, 151, .35);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.dz-login-header::before {
+  top: -90px;
+  right: -55px;
+}
+
+.dz-login-header::after {
+  bottom: -95px;
+  left: -65px;
+}
+
+.dz-login-arch {
+  width: min(100%, 480px);
+  min-height: 205px;
+  padding: 18px 18px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: center;
+  position: relative;
+  border: 7px solid var(--dz-gold);
+  border-bottom: 0;
+  border-radius: 230px 230px 0 0;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 13px, rgba(255,255,255,.06) 13px 15px),
+    #0a6958;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 248, 226, .7),
+    inset 0 0 0 9px rgba(212, 173, 85, .45);
+}
+
+.dz-login-arch-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.dz-login-logo {
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 5px 7px rgba(0,0,0,.2));
+}
+
+.dz-login-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dz-login-arch h1 {
+  color: #fff8e8;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+.dz-login-arch p {
+  color: #f1d99e;
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Illustration */
+
+.dz-login-illustration {
+  width: 100%;
+  overflow: hidden;
+  background: #d8eeee;
+  border-bottom: 5px solid var(--dz-gold);
+}
+
+.dz-login-scene {
+  width: 100%;
+  height: auto;
+  min-height: 230px;
+  max-height: 390px;
+  display: block;
+}
+
+/* Login panel */
+
+.dz-login-panel {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(212,173,85,.08), transparent 24%),
+    radial-gradient(circle at 85% 75%, rgba(8,123,88,.07), transparent 28%),
+    var(--dz-ivory);
+}
+
+.dz-login-panel-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: .13;
+  pointer-events: none;
+  background-image:
+    linear-gradient(45deg, transparent 46%, #c6a45b 47%, #c6a45b 49%, transparent 50%),
+    linear-gradient(-45deg, transparent 46%, #0b7969 47%, #0b7969 49%, transparent 50%);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 85%, transparent);
+}
+
+.dz-login-content {
+  width: min(100% - 36px, 470px);
+  margin: 0 auto;
+  padding: 34px 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.dz-login-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.dz-login-kicker {
+  display: inline-block;
+  color: var(--dz-emerald);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.dz-login-heading h2 {
+  margin: 0;
+  color: var(--dz-cobalt);
+  font-size: 29px;
+  line-height: 1.35;
+  font-weight: 900;
+}
+
+.dz-login-heading p {
+  margin: 7px 0 0;
+  color: #667b79;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Form */
+
+.dz-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dz-login-label {
+  display: block;
+  color: #254d50;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 1px;
+}
+
+.dz-login-input-wrap {
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid #d8d9c9;
+  border-radius: 12px;
+  background: rgba(255,255,255,.9);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.dz-login-input-wrap:focus-within {
+  border-color: var(--dz-turquoise);
+  box-shadow: 0 0 0 3px rgba(21,152,140,.12);
+}
+
+.dz-login-input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--dz-emerald);
+}
+
+.dz-login-input-wrap input {
+  min-width: 0;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  outline: 0;
+  color: #203f4a;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.dz-login-input-wrap input::placeholder {
+  color: #9aa7a0;
+  font-weight: 500;
+}
+
+.dz-login-password-heading {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dz-login-forgot {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dz-cobalt);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dz-login-forgot:hover {
+  color: var(--dz-emerald);
+  text-decoration: underline;
+}
+
+.dz-login-eye {
+  border: 0;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #66817c;
+  background: transparent;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.dz-login-eye:hover {
+  color: var(--dz-emerald);
+}
+
+.dz-login-primary,
+.dz-login-association {
+  min-height: 52px;
+  width: 100%;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.dz-login-primary {
+  margin-top: 13px;
+  border: 1px solid #173f78;
+  color: #fff;
+  background: linear-gradient(135deg, #214d86, #12345f);
+  box-shadow: 0 7px 15px rgba(23,63,120,.17);
+}
+
+.dz-login-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(23,63,120,.23);
+}
+
+.dz-login-association {
+  border: 1.5px solid var(--dz-emerald);
+  color: var(--dz-emerald-dark);
+  background: rgba(255,255,255,.8);
+}
+
+.dz-login-association:hover:not(:disabled) {
+  background: #eaf5ed;
+  transform: translateY(-1px);
+}
+
+.dz-login-primary:disabled,
+.dz-login-association:disabled,
+.dz-login-forgot:disabled,
+.dz-login-eye:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.dz-login-message {
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+.dz-login-error {
+  color: #a52f35;
+  background: #fff0ed;
+  border: 1px solid #f0c7c1;
+}
+
+.dz-login-notice {
+  color: #176447;
+  background: #eaf7ef;
+  border: 1px solid #b9dfc8;
+}
+
+/* Divider and footer */
+
+.dz-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0 15px;
+  color: #8b998e;
+  font-size: 12px;
+}
+
+.dz-login-divider span {
+  height: 1px;
+  flex: 1;
+  background: #ded9c7;
+}
+
+.dz-login-divider b {
+  color: #7b887d;
+  font-weight: 800;
+}
+
+.dz-login-footer-note {
+  margin: 0;
+  text-align: center;
+  color: #71817a;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* Zellige bottom border */
+
+.dz-login-zellige-footer {
+  height: 35px;
+  overflow: hidden;
+  border-top: 3px solid var(--dz-gold);
+  border-bottom: 3px solid var(--dz-gold);
+  background: var(--dz-emerald-dark);
+}
+
+.dz-login-zellige-strip {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dz-login-bottom-caption {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #62766e;
+  background: #fff9ec;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.dz-login-bottom-caption i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dz-gold);
+}
+
+/* Responsive */
+
+@media (min-width: 760px) {
+  .dz-login-shell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "header header"
+      "scene panel"
+      "footer footer"
+      "caption caption";
+  }
+
+  .dz-login-header {
+    grid-area: header;
+    min-height: 220px;
+  }
+
+  .dz-login-illustration {
+    grid-area: scene;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    background: #d8eeee;
+    border-bottom: 0;
+    border-left: 4px solid var(--dz-gold);
+  }
+
+  .dz-login-scene {
+    min-height: 300px;
+    object-fit: cover;
+  }
+
+  .dz-login-panel {
+    grid-area: panel;
+    display: flex;
+    align-items: center;
+  }
+
+  .dz-login-content {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+
+  .dz-login-zellige-footer {
+    grid-area: footer;
+  }
+
+  .dz-login-bottom-caption {
+    grid-area: caption;
+  }
+}
+
+@media (max-width: 520px) {
+  .dz-login-page {
+    padding: 0;
+    background: var(--dz-ivory);
+  }
+
+  .dz-login-shell {
+    width: 100%;
+    min-height: 100vh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .dz-login-header {
+    min-height: 190px;
+    padding-top: 14px;
+  }
+
+  .dz-login-arch {
+    min-height: 176px;
+    width: min(100%, 360px);
+    border-width: 6px;
+  }
+
+  .dz-login-logo {
+    width: 76px;
+    height: 76px;
+  }
+
+  .dz-login-arch h1 {
+    font-size: 24px;
+  }
+
+  .dz-login-arch p {
+    font-size: 12px;
+  }
+
+  .dz-login-scene {
+    min-height: 185px;
+    max-height: 235px;
+  }
+
+  .dz-login-content {
+    width: calc(100% - 38px);
+    padding-top: 25px;
+    padding-bottom: 24px;
+  }
+
+  .dz-login-heading {
+    margin-bottom: 19px;
+  }
+
+  .dz-login-heading h2 {
+    font-size: 25px;
+  }
+
+  .dz-login-input-wrap {
+    min-height: 50px;
+  }
+
+  .dz-login-input-wrap input {
+    height: 48px;
+    font-size: 12px;
+  }
+
+  .dz-login-primary,
+  .dz-login-association {
+    min-height: 49px;
+    font-size: 13px;
+  }
+
+  .dz-login-zellige-footer {
+    height: 29px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-login-page *,
+  .dz-login-page *::before,
+  .dz-login-page *::after {
+    transition: none !important;
+  }
+}

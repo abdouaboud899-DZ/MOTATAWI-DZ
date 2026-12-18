@@ -1,0 +1,194 @@
+﻿.dz-stories-section {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+  box-shadow: 0 6px 18px rgba(15, 37, 68, 0.06);
+}
+
+.dz-stories-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.dz-stories-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f2544;
+}
+
+.dz-stories-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.dz-story-bubble-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+}
+
+.dz-story-ring {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dz-story-ring.is-new {
+  background: linear-gradient(135deg, #1b6b46 0%, #d4af37 55%, #0f2544 100%);
+}
+
+.dz-story-ring.is-seen {
+  background: #cbd5e1;
+}
+
+.dz-story-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  display: block;
+}
+
+.dz-story-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f2544;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dz-story-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 25, 44, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.dz-story-modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 2px solid #d4af37;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 24px 48px rgba(9, 25, 44, 0.35);
+}
+
+.dz-story-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dz-story-modal-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dz-story-modal-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 2px solid #1b6b46;
+}
+
+.dz-story-modal-author strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f2544;
+}
+
+.dz-story-modal-author small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.dz-story-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f2544;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dz-story-modal-media {
+  width: 100%;
+  height: 250px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.dz-story-modal-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dz-story-modal-caption {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.dz-story-modal-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dz-story-nav-btn {
+  flex: 1;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid #1b6b46;
+  background: #ffffff;
+  color: #1b6b46;
+  font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dz-story-nav-btn:hover {
+  background: #1b6b46;
+  color: #ffffff;
+}

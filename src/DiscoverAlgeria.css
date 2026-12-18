@@ -1,0 +1,973 @@
+/* ==========================================================
+   MOTATAWI DZ — DISCOVER ALGERIA / VISUAL UPGRADE
+   Premium design — Scoped to this page only.
+   ========================================================== */
+
+.discover-dz.discover-premium {
+  --discover-forest: #073f32;
+  --discover-green: #087f5b;
+  --discover-blue: #174a8b;
+  --discover-gold: #c9a45d;
+  --discover-cream: #fbf8ef;
+  --discover-ink: #18372d;
+
+  width: 100%;
+  max-width: 1420px;
+  margin: 18px auto 34px;
+  padding: 0 clamp(10px, 1.4vw, 20px) 30px;
+  color: var(--discover-ink);
+}
+
+/* =========================
+   HERO
+   ========================= */
+
+.discover-dz.discover-premium .discover-hero {
+  isolation: isolate;
+  min-height: clamp(260px, 29vw, 370px);
+  padding: clamp(28px, 5vw, 58px) 22px;
+  border: 1px solid rgba(226, 199, 139, .78);
+  border-radius: 30px;
+
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(211, 177, 103, .25), transparent 42%),
+    radial-gradient(circle at 12% 20%, rgba(255,255,255,.12), transparent 25%),
+    linear-gradient(120deg, rgba(4, 48, 37, .98), rgba(7, 105, 75, .96) 52%, rgba(18, 57, 105, .97));
+
+  box-shadow:
+    0 22px 55px rgba(9, 49, 37, .18),
+    inset 0 0 0 6px rgba(255,255,255,.035);
+}
+
+.discover-dz.discover-premium .discover-hero::before,
+.discover-dz.discover-premium .discover-hero::after {
+  z-index: -1;
+  width: clamp(150px, 24vw, 290px);
+  height: clamp(150px, 24vw, 290px);
+  border-color: rgba(225, 195, 126, .34);
+}
+
+.discover-dz.discover-premium .discover-hero-pattern {
+  top: 17px;
+  font-size: clamp(1rem, 2vw, 1.7rem);
+  letter-spacing: clamp(8px, 2vw, 25px);
+}
+
+.discover-dz.discover-premium .discover-eyebrow {
+  padding: 8px 19px;
+  border-color: rgba(238, 211, 154, .65);
+  color: #ffe9bd;
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(8px);
+}
+
+.discover-dz.discover-premium .discover-hero h1 {
+  margin: 19px 0 10px;
+  font-size: clamp(1.8rem, 4.4vw, 3.25rem);
+  line-height: 1.25;
+  text-shadow: 0 3px 18px rgba(0,0,0,.18);
+}
+
+.discover-dz.discover-premium .discover-hero p {
+  max-width: 720px;
+  color: rgba(255,255,255,.86);
+  font-size: clamp(.94rem, 1.5vw, 1.12rem);
+  line-height: 1.9;
+}
+
+.discover-dz.discover-premium .discover-hero-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 9px 18px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(8px);
+}
+
+.discover-dz.discover-premium .discover-hero-stats strong {
+  color: #ffe3a2;
+  font-size: 1.25rem;
+}
+
+.discover-dz.discover-premium .discover-hero-stats small {
+  color: rgba(255,255,255,.88);
+  font-weight: 800;
+}
+
+/* =========================
+   TABS
+   ========================= */
+
+.discover-dz.discover-premium .discover-tabs {
+  position: sticky;
+  top: 8px;
+  z-index: 12;
+  gap: 9px;
+  margin: 20px 0 24px;
+  padding: 8px;
+  border: 1px solid rgba(201,164,93,.35);
+  border-radius: 17px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 9px 28px rgba(19,55,41,.09);
+  backdrop-filter: blur(14px);
+}
+
+.discover-dz.discover-premium .discover-tabs button {
+  flex: 1 1 150px;
+  min-height: 49px;
+  border-radius: 12px;
+  color: #31584a;
+  background: #f2f6f2;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.discover-dz.discover-premium .discover-tabs button:hover {
+  transform: translateY(-2px);
+}
+
+.discover-dz.discover-premium .discover-tabs button.active {
+  color: #fff;
+  background: linear-gradient(120deg, var(--discover-green), var(--discover-forest));
+  box-shadow: 0 7px 18px rgba(8,127,91,.2);
+}
+
+/* =========================
+   DAILY FEATURE
+   ========================= */
+
+.discover-dz.discover-premium .discover-daily-premium {
+  min-height: 155px;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(201,164,93,.7);
+  border-radius: 22px;
+  color: var(--discover-forest);
+
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,.9), transparent 30%),
+    linear-gradient(115deg, #e8f3e9, #fff8e8 58%, #e8f0f8);
+
+  box-shadow: 0 12px 28px rgba(20,67,48,.08);
+  text-align: start;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.discover-dz.discover-premium .discover-daily-premium:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 17px 34px rgba(20,67,48,.13);
+}
+
+.discover-dz.discover-premium .discover-daily-premium > span:first-child {
+  display: grid;
+  gap: 7px;
+}
+
+.discover-dz.discover-premium .discover-daily-premium strong {
+  color: var(--discover-forest);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 1000;
+}
+
+.discover-dz.discover-premium .discover-daily-premium small:last-child {
+  color: var(--discover-green);
+  font-weight: 900;
+}
+
+.discover-dz.discover-premium .discover-star {
+  color: rgba(177,133,55,.45);
+}
+
+/* =========================
+   TOOLBAR AND SEARCH
+   ========================= */
+
+.discover-dz.discover-premium .discover-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  margin: 20px 0 22px;
+}
+
+.discover-dz.discover-premium .discover-search {
+  margin: 0;
+}
+
+.discover-dz.discover-premium .discover-search input {
+  min-height: 54px;
+  padding: 12px 17px;
+  border: 1px solid #d9e3d9;
+  border-radius: 14px;
+  color: var(--discover-ink);
+  background: #fff;
+  box-shadow: 0 5px 17px rgba(18,55,39,.055);
+}
+
+.discover-dz.discover-premium .discover-search input:focus {
+  border-color: var(--discover-green);
+  box-shadow: 0 0 0 4px rgba(8,127,91,.1);
+}
+
+.discover-dz.discover-premium .discover-region-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.discover-dz.discover-premium .discover-region-filters button {
+  min-height: 39px;
+  padding: 8px 13px;
+  border: 1px solid #dce6dd;
+  border-radius: 999px;
+  color: #426052;
+  background: #fff;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 850;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.discover-dz.discover-premium .discover-region-filters button:hover {
+  border-color: var(--discover-green);
+  color: var(--discover-green);
+}
+
+.discover-dz.discover-premium .discover-region-filters button.active {
+  border-color: var(--discover-green);
+  color: #fff;
+  background: var(--discover-green);
+  box-shadow: 0 5px 13px rgba(8,127,91,.16);
+}
+
+/* =========================
+   RESULTS HEADING
+   ========================= */
+
+.discover-dz.discover-premium .discover-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 2px 13px;
+}
+
+.discover-dz.discover-premium .discover-results-heading h2,
+.discover-dz.discover-premium .discover-results-heading h3 {
+  margin: 0;
+  color: var(--discover-forest);
+  font-size: clamp(1.08rem, 2vw, 1.4rem);
+  font-weight: 950;
+}
+
+.discover-dz.discover-premium .discover-results-heading > span {
+  min-width: 42px;
+  padding: 5px 11px;
+  border: 1px solid rgba(201,164,93,.45);
+  border-radius: 999px;
+  color: #775a27;
+  background: #fff8e9;
+  font-size: .82rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+/* =========================
+   WILAYA CARDS
+   ========================= */
+
+.discover-dz.discover-premium .discover-wilayas-premium {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.discover-dz.discover-premium .discover-wilaya-premium {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  min-height: 225px;
+  padding: 0 0 15px;
+  overflow: hidden;
+  border: 1px solid #e0e8df;
+  border-radius: 17px;
+  color: var(--discover-ink);
+  background: #fff;
+  text-align: start;
+  box-shadow: 0 5px 17px rgba(16,57,39,.055);
+  transition: transform .23s ease, border-color .23s ease, box-shadow .23s ease;
+}
+
+.discover-dz.discover-premium .discover-wilaya-premium:hover {
+  transform: translateY(-5px);
+  border-color: rgba(201,164,93,.8);
+  box-shadow: 0 15px 28px rgba(16,57,39,.12);
+}
+
+.discover-dz.discover-premium .wilaya-card-art {
+  position: relative;
+  display: block;
+  height: 132px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a654a, #174a8b);
+}
+
+.discover-dz.discover-premium .wilaya-card-art::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(180deg, rgba(3,28,21,.03), rgba(3,28,21,.58));
+  pointer-events: none;
+}
+
+.discover-dz.discover-premium .wilaya-card-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.discover-dz.discover-premium .discover-wilaya-premium:hover .wilaya-card-photo {
+  transform: scale(1.07);
+}
+
+.discover-dz.discover-premium .wilaya-card-rosette,
+.discover-dz.discover-premium .wilaya-card-art-caption,
+.discover-dz.discover-premium .wilaya-card-art-star {
+  position: absolute;
+  z-index: 1;
+  color: rgba(255,255,255,.9);
+}
+
+.discover-dz.discover-premium .wilaya-card-rosette {
+  top: 8px;
+  inset-inline-start: 12px;
+  font-size: 1.2rem;
+}
+
+.discover-dz.discover-premium .wilaya-card-art-caption {
+  bottom: 9px;
+  inset-inline-start: 13px;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.discover-dz.discover-premium .wilaya-card-art-star {
+  top: 8px;
+  inset-inline-end: 12px;
+  color: #f6d995;
+}
+
+.discover-dz.discover-premium .wilaya-card-number-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 5px;
+}
+
+.discover-dz.discover-premium .wilaya-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 35px;
+  height: 29px;
+  padding: 0 8px;
+  border: 1px solid #ead9b4;
+  border-radius: 8px;
+  color: #795d2d;
+  background: #fff8e9;
+  font-size: .78rem;
+  font-weight: 950;
+}
+
+.discover-dz.discover-premium .wilaya-card-region-mark {
+  color: #c19a53;
+}
+
+.discover-dz.discover-premium .discover-wilaya-premium > strong {
+  display: block;
+  padding: 1px 14px 0;
+  overflow: hidden;
+  color: var(--discover-forest);
+  font-size: 1rem;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discover-dz.discover-premium .discover-wilaya-premium > small {
+  padding: 4px 14px 0;
+  color: #7c8b81;
+  font-size: .76rem;
+  font-weight: 750;
+}
+
+.discover-dz.discover-premium .wilaya-card-arrow {
+  position: absolute;
+  bottom: 13px;
+  inset-inline-end: 13px;
+  color: #b18a48;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: .2s ease;
+}
+
+.discover-dz.discover-premium .discover-wilaya-premium:hover .wilaya-card-arrow {
+  opacity: 1;
+  transform: translate(0,0);
+}
+
+/* =========================
+   DETAIL PANELS
+   ========================= */
+
+.discover-dz.discover-premium .discover-detail-panel,
+.discover-dz.discover-premium .discover-landmark-section,
+.discover-dz.discover-premium .discover-memory-section {
+  margin-top: 18px;
+}
+
+.discover-dz.discover-premium .discover-back-button {
+  margin: 0 0 14px;
+  padding: 10px 17px;
+  border: 1px solid #d5bd8d;
+  color: #604c2b;
+  background: #fff8e9;
+  cursor: pointer;
+}
+
+.discover-dz.discover-premium .discover-detail-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 205px;
+  padding: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(201,164,93,.65);
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(115deg, #073f32, #087f5b 55%, #174a8b);
+}
+
+.discover-dz.discover-premium .discover-detail-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background: linear-gradient(90deg, rgba(3,35,26,.92), rgba(3,35,26,.62) 55%, rgba(3,35,26,.2));
+}
+
+.discover-dz.discover-premium .discover-detail-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discover-dz.discover-premium .discover-detail-hero > span:first-of-type {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  flex: 0 0 65px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 17px;
+  color: #ffe5a8;
+  background: rgba(255,255,255,.12);
+  font-size: 1.45rem;
+  font-weight: 1000;
+  backdrop-filter: blur(8px);
+}
+
+.discover-dz.discover-premium .discover-detail-hero h2 {
+  margin: 5px 0;
+  color: #fff;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.discover-dz.discover-premium .discover-detail-hero p,
+.discover-dz.discover-premium .discover-detail-hero small {
+  color: rgba(255,255,255,.88);
+}
+
+.discover-dz.discover-premium .discover-detail-ornament {
+  margin-inline-start: auto;
+  color: rgba(255,226,167,.65);
+  font-size: 3.5rem;
+}
+
+.discover-dz.discover-premium .discover-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.discover-dz.discover-premium .discover-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e3eae2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 17px rgba(16,57,39,.045);
+}
+
+.discover-dz.discover-premium .discover-info-card > span {
+  font-size: 1.55rem;
+}
+
+.discover-dz.discover-premium .discover-info-card h3 {
+  margin: 0 0 8px;
+  color: var(--discover-forest);
+  font-size: 1.05rem;
+}
+
+.discover-dz.discover-premium .discover-info-card p {
+  margin: 0;
+  color: #65766c;
+  line-height: 1.8;
+}
+
+/* ==========================================================
+   LANDMARKS — IMAGE DISPLAY FIX
+   ========================================================== */
+
+.discover-dz.discover-premium .discover-landmarks-premium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+.discover-dz.discover-premium .discover-landmark-source-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e2e9df;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 6px 19px rgba(16,57,39,.06);
+}
+
+/* Image link */
+
+.discover-dz.discover-premium .discover-landmark-source-card > a {
+  display: block;
+  width: 100%;
+  min-height: 205px;
+  overflow: hidden;
+  background: #edf3ed;
+}
+
+/* Landmark image */
+
+.discover-dz.discover-premium .discover-landmark-source-card img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  min-height: 205px;
+  object-fit: cover;
+  object-position: center;
+  background: #edf3ed;
+  transition: transform .4s ease;
+}
+
+/* Image hover */
+
+.discover-dz.discover-premium .discover-landmark-source-card > a:hover img {
+  transform: scale(1.045);
+}
+
+/* Card content */
+
+.discover-dz.discover-premium .discover-landmark-source-card > div {
+  padding: 14px;
+}
+
+.discover-dz.discover-premium .discover-landmark-source-card h3 {
+  margin: 0 0 8px;
+  color: var(--discover-forest);
+  font-size: 1.05rem;
+  font-weight: 950;
+}
+
+.discover-dz.discover-premium .discover-landmark-source-card p {
+  color: #65766c;
+  line-height: 1.8;
+}
+
+/* Image credits */
+
+.discover-dz.discover-premium .discover-landmark-credit {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #edf0e9;
+}
+
+.discover-dz.discover-premium .discover-landmark-credit small {
+  color: #718176;
+}
+
+.discover-dz.discover-premium .discover-landmark-credit a {
+  color: var(--discover-green);
+  font-size: .82rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.discover-dz.discover-premium .discover-landmark-credit a:hover {
+  text-decoration: underline;
+}
+
+/* Empty state */
+
+.discover-dz.discover-premium .discover-empty {
+  padding: 20px;
+  border: 1px dashed #d7c49c;
+  border-radius: 14px;
+  color: #65766c;
+  background: #fffdf7;
+  line-height: 1.8;
+}
+
+/* Footer */
+
+.discover-dz.discover-premium .discover-footer {
+  margin-top: 32px;
+  padding: 19px 10px;
+  color: #426454;
+}
+
+/* ==========================================================
+   INTERACTIVE ALGERIA MAP & REGIONS
+   ========================================================== */
+
+.discover-dz.discover-premium .discover-map-section {
+  margin: 22px 0 28px;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid rgba(201,164,93,.4);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff, #f2f8f3);
+  box-shadow: 0 10px 28px rgba(16,57,39,.07);
+}
+
+.discover-dz.discover-premium .discover-map-section h2 {
+  color: var(--discover-forest);
+}
+
+.discover-dz.discover-premium .discover-region-section {
+  margin: 25px 0 28px;
+}
+
+.discover-dz.discover-premium .discover-region-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.discover-dz.discover-premium .discover-region-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 145px;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid #dce8df;
+  border-radius: 18px;
+  color: #173d30;
+  background: linear-gradient(145deg, #ffffff, #edf6ef);
+  text-align: start;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16,57,39,.06);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.discover-dz.discover-premium .discover-region-card::after {
+  position: absolute;
+  inset-inline-end: -22px;
+  bottom: -35px;
+  width: 110px;
+  height: 110px;
+  border: 15px solid rgba(8,127,91,.07);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.discover-dz.discover-premium .discover-region-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--discover-gold);
+  box-shadow: 0 14px 27px rgba(16,57,39,.12);
+}
+
+.discover-dz.discover-premium .discover-region-card.active {
+  border: 2px solid var(--discover-green);
+  background: linear-gradient(145deg, #e5f5e9, #ffffff);
+  box-shadow: 0 8px 22px rgba(8,127,91,.15);
+}
+
+.discover-dz.discover-premium .discover-region-card strong {
+  position: relative;
+  z-index: 1;
+  color: var(--discover-forest);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 950;
+}
+
+.discover-dz.discover-premium .discover-region-card small {
+  position: relative;
+  z-index: 1;
+  color: #64796b;
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.discover-dz.discover-premium .discover-region-card > span {
+  position: relative;
+  z-index: 1;
+  color: #b18a48;
+  font-size: 1.7rem;
+}
+
+.discover-dz.discover-premium .discover-region-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 13px;
+  padding: 9px 19px;
+  border: 1px solid #d9e5da;
+  border-radius: 999px;
+  color: var(--discover-forest);
+  background: #fff;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.discover-dz.discover-premium .discover-region-all:hover,
+.discover-dz.discover-premium .discover-region-all.active {
+  border-color: var(--discover-green);
+  color: #fff;
+  background: var(--discover-green);
+}
+
+/* =========================
+   MAP SIZING
+   ========================= */
+
+.discover-dz.discover-premium .wilaya-map-container {
+  width: 100%;
+  margin: 12px auto;
+  padding: clamp(10px, 2vw, 20px);
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.discover-dz.discover-premium .wilaya-map-viewport {
+  min-height: 420px;
+  max-height: 720px;
+  padding: 10px;
+  background: linear-gradient(145deg, #edf6ef, #e4eff7);
+  border: 1px solid #dce9df;
+  border-radius: 16px;
+}
+
+.discover-dz.discover-premium .wilaya-map-viewport svg {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  max-height: 680px;
+  height: auto;
+  margin: auto;
+}
+
+/* ==========================================================
+   RESPONSIVE — TABLET
+   ========================================================== */
+
+@media (max-width: 1050px) {
+
+  .discover-dz.discover-premium .discover-wilayas-premium {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+
+  .discover-dz.discover-premium .discover-landmarks-premium {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .discover-dz.discover-premium .discover-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .discover-dz.discover-premium .discover-region-filters {
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE — REGIONS
+   ========================================================== */
+
+@media (max-width: 900px) {
+
+  .discover-dz.discover-premium .discover-region-cards {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE — MOBILE
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+  .discover-dz.discover-premium {
+    margin-top: 8px;
+    padding-inline: 7px;
+  }
+
+  .discover-dz.discover-premium .discover-hero {
+    min-height: 245px;
+    padding: 31px 15px;
+    border-radius: 21px;
+  }
+
+  .discover-dz.discover-premium .discover-hero h1 {
+    font-size: clamp(1.55rem, 7vw, 2.1rem);
+  }
+
+  .discover-dz.discover-premium .discover-tabs {
+    position: static;
+    gap: 6px;
+  }
+
+  .discover-dz.discover-premium .discover-tabs button {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+
+  .discover-dz.discover-premium .discover-daily-premium {
+    min-height: 130px;
+  }
+
+  .discover-dz.discover-premium .discover-wilayas-premium {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .discover-dz.discover-premium .discover-wilaya-premium {
+    min-height: 196px;
+    border-radius: 14px;
+  }
+
+  .discover-dz.discover-premium .wilaya-card-art {
+    height: 108px;
+  }
+
+  .discover-dz.discover-premium .discover-wilaya-premium > strong {
+    font-size: .91rem;
+  }
+
+  .discover-dz.discover-premium .discover-detail-grid,
+  .discover-dz.discover-premium .discover-landmarks-premium {
+    grid-template-columns: 1fr;
+  }
+
+  .discover-dz.discover-premium .discover-detail-hero {
+    min-height: 175px;
+    padding: 17px;
+    gap: 12px;
+  }
+
+  .discover-dz.discover-premium .discover-detail-hero > span:first-of-type {
+    width: 49px;
+    height: 49px;
+    flex-basis: 49px;
+    font-size: 1.05rem;
+  }
+
+  .discover-dz.discover-premium .discover-detail-ornament {
+    display: none;
+  }
+
+  .discover-dz.discover-premium .discover-info-card {
+    padding: 15px;
+  }
+
+  .discover-dz.discover-premium .discover-landmark-source-card img {
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .discover-dz.discover-premium .discover-landmark-source-card > a {
+    min-height: 220px;
+  }
+
+  .discover-dz.discover-premium .discover-region-card {
+    min-height: 120px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .discover-dz.discover-premium .discover-region-cards {
+    gap: 9px;
+  }
+
+  .discover-dz.discover-premium .discover-map-section {
+    padding: 9px;
+    border-radius: 17px;
+  }
+
+  .discover-dz.discover-premium .wilaya-map-viewport {
+    min-height: 330px;
+    padding: 5px;
+  }
+
+  .discover-dz.discover-premium .wilaya-map-viewport svg {
+    max-width: 100%;
+    max-height: 520px;
+  }
+}
+
+/* ==========================================================
+   ACCESSIBILITY — REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .discover-dz.discover-premium *,
+  .discover-dz.discover-premium *::before,
+  .discover-dz.discover-premium *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,1035 @@
+.dz-login-v2-shell {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto 24px;
+  background: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15, 37, 68, 0.16);
+  font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+}
+
+.dz-login-v2-top {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  min-height: 0;
+  background: #eaf3f8;
+  overflow: hidden;
+}
+
+.dz-login-v2-zellige-arch {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: transparent;
+  background-image: none;
+  background-size: 72px 72px, 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 85% at 50% 95%, transparent 66%, #000 68%);
+  mask-image: radial-gradient(ellipse 82% 85% at 50% 95%, transparent 66%, #000 68%);
+  pointer-events: none;
+}
+
+.dz-login-v2-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.dz-login-v2-hero-photo.is-fallback {
+  background: linear-gradient(180deg, #56b4e9 0%, #bfe2f7 60%, #f4efe2 100%);
+}
+
+.dz-login-v2-brand-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 18px 42px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.5) 75%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.dz-login-v2-logo-img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 3px;
+  box-shadow: 0 6px 14px rgba(15, 37, 68, 0.16);
+  margin-bottom: 4px;
+}
+
+.dz-login-v2-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f2544;
+  line-height: 1.1;
+}
+
+.dz-login-v2-title span {
+  color: #1b6b46;
+}
+
+.dz-login-v2-slogan {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1b6b46;
+}
+
+.dz-login-v2-card {
+  position: relative;
+  z-index: 3;
+  margin-top: -28px;
+  background-color: #ffffff;
+  border-radius: 32px 32px 0 0;
+  overflow: hidden;
+  box-shadow: 0 -8px 24px rgba(15, 37, 68, 0.08);
+}
+
+.dz-login-v2-watermark { display: none !important; }
+
+.dz-login-v2-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 22px 20px 18px;
+}
+
+.dz-login-v2-heading {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.dz-login-v2-heading h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f2544;
+}
+
+.dz-login-v2-heading p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.dz-login-v2-toast {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.dz-login-v2-toast.is-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #dc2626;
+}
+
+.dz-login-v2-toast.is-success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #1b6b46;
+}
+
+.dz-login-v2-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dz-login-v2-field-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid #d1d5db;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.dz-login-v2-field-box:focus-within {
+  border-color: #1b6b46;
+}
+
+.dz-login-v2-right-icon {
+  position: absolute;
+  right: 12px;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.dz-login-v2-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 38px 0 12px;
+  color: #0f2544;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
+  outline: none;
+}
+
+.dz-login-v2-input.has-left-eye {
+  padding-left: 40px;
+}
+
+.dz-login-v2-left-eye {
+  position: absolute;
+  left: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px;
+}
+
+.dz-login-v2-forgot-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: -2px;
+}
+
+.dz-login-v2-forgot-link {
+  border: none;
+  background: transparent;
+  color: #1b6b46;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 2px 2px;
+}
+
+.dz-login-v2-btn-navy {
+  width: 100%;
+  height: 48px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  border: none;
+  background-color: #0f2544;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.dz-login-v2-btn-emerald {
+  width: 100%;
+  height: 46px;
+  border-radius: 9999px;
+  border: 1.5px solid #1b6b46;
+  background-color: #ffffff;
+  color: #1b6b46;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.dz-login-v2-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+}
+
+.dz-login-v2-divider span {
+  flex: 1;
+  height: 1px;
+  background-color: #e5e7eb;
+}
+
+.dz-login-v2-divider em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.dz-login-v2-guest-row {
+  text-align: center;
+  padding-top: 2px;
+}
+
+.dz-login-v2-guest-link {
+  border: none;
+  background: transparent;
+  color: #0f2544;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.dz-login-v2-bottom-zellige {
+  width: 100%;
+  height: 38px;
+  background-color: #ffffff;
+  background-image: none;
+  background-size: 64px 38px, 32px 32px;
+  border-top: 1.5px solid #d4af37;
+}
+
+.dz-login-v2-btn-emerald {
+  width: 100%;
+  height: 46px;
+  border-radius: 9999px;
+  border: none;
+  background-color: #1b6b46;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.dz-login-v2-btn-outline-emerald {
+  width: 100%;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid #1b6b46;
+  background-color: #ffffff;
+  color: #1b6b46;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* =========================================
+   DZ ALGERIAN ZELLIGE DECORATION
+   زخارف الزليج الجزائري لبطاقات الدخول
+========================================= */
+
+.dz-login-v2-card {
+  border: 1px solid #d8c58c;
+  background: #ffffff;
+  position: relative;
+}
+
+/* الشريط الزخرفي العلوي */
+.dz-login-v2-card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  z-index: 4;
+  background-color: #ffffff;
+  background-image:
+    repeating-conic-gradient(
+      from 45deg,
+      #123b68 0deg 90deg,
+      #ffffff 90deg 180deg,
+      #1b6b46 180deg 270deg,
+      #d4af37 270deg 360deg
+    );
+  background-size: 24px 24px;
+  border-bottom: 2px solid #d4af37;
+}
+
+/* مساحة البطاقة */
+.dz-login-v2-card-body {
+  padding-top: 30px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(212,175,55,0.035),
+      transparent 35%,
+      rgba(27,107,70,0.025)
+    ),
+    #ffffff;
+}
+
+/* زخرفة إطار حقول الإدخال */
+.dz-login-v2-field-box {
+  border: 1.5px solid #c8b77e;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    repeating-linear-gradient(
+      45deg,
+      #1b6b46 0 3px,
+      #ffffff 3px 6px,
+      #d4af37 6px 9px,
+      #123b68 9px 12px
+    ) border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dz-login-v2-field-box:focus-within {
+  border-color: #1b6b46;
+  box-shadow: 0 0 0 3px rgba(27,107,70,0.12);
+}
+
+/* زر الدخول */
+.dz-login-v2-btn-navy {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #d4af37;
+  background:
+    linear-gradient(135deg, #163b67, #0f2544);
+  box-shadow: 0 4px 12px rgba(15,37,68,0.15);
+}
+
+/* أزرار التسجيل */
+.dz-login-v2-btn-emerald,
+.dz-login-v2-btn-outline-emerald {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #d4af37;
+  box-shadow: 0 3px 8px rgba(27,107,70,0.09);
+}
+
+/* زخرفة جانبية للأزرار */
+.dz-login-v2-btn-navy::after,
+.dz-login-v2-btn-emerald::after,
+.dz-login-v2-btn-outline-emerald::after {
+  content: "✧";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #d4af37;
+  font-size: 18px;
+  pointer-events: none;
+}
+
+/* زخرفة الفاصل */
+.dz-login-v2-divider span {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d4af37,
+    #1b6b46,
+    transparent
+  );
+  height: 2px;
+}
+
+/* شريط الزليج السفلي */
+.dz-login-v2-bottom-zellige {
+  height: 16px;
+  border-top: 2px solid #d4af37;
+  background-color: #ffffff;
+  background-image:
+    repeating-conic-gradient(
+      from 45deg,
+      #123b68 0deg 90deg,
+      #ffffff 90deg 180deg,
+      #1b6b46 180deg 270deg,
+      #d4af37 270deg 360deg
+    );
+  background-size: 24px 24px;
+}
+
+/* الهواتف */
+@media (max-width: 480px) {
+  .dz-login-v2-card {
+    border-radius: 25px 25px 0 0;
+  }
+
+  .dz-login-v2-card-body {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+
+/* ===== تحديث الزليج الجزائري للأزرار ===== */
+
+/* إزالة الشريط العلوي من البطاقة */
+.dz-login-v2-card::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* الزخرفة الهندسية للأزرار */
+.dz-login-v2-btn-navy,
+.dz-login-v2-btn-emerald,
+.dz-login-v2-btn-outline-emerald {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 2px solid #d4af37;
+  border-radius: 14px;
+  background-size: 28px 28px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* زر الدخول: زليج أزرق جزائري */
+.dz-login-v2-btn-navy {
+  color: #ffffff;
+  background-color: #102e52;
+  background-image:
+    repeating-conic-gradient(
+      from 45deg,
+      rgba(255,255,255,0.13) 0deg 90deg,
+      transparent 90deg 180deg,
+      rgba(212,175,55,0.22) 180deg 270deg,
+      transparent 270deg 360deg
+    );
+}
+
+/* زر تسجيل حساب جديد */
+.dz-login-v2-btn-emerald {
+  color: #ffffff;
+  background-color: #155c3e;
+  background-image:
+    repeating-conic-gradient(
+      from 45deg,
+      rgba(255,255,255,0.16) 0deg 90deg,
+      transparent 90deg 180deg,
+      rgba(212,175,55,0.25) 180deg 270deg,
+      transparent 270deg 360deg
+    );
+}
+
+/* زر تسجيل الجمعية */
+.dz-login-v2-btn-outline-emerald {
+  color: #155c3e;
+  background-color: #ffffff;
+  background-image:
+    repeating-conic-gradient(
+      from 45deg,
+      rgba(27,107,70,0.12) 0deg 90deg,
+      transparent 90deg 180deg,
+      rgba(212,175,55,0.20) 180deg 270deg,
+      transparent 270deg 360deg
+    );
+}
+
+/* إزالة الرمز السابق من الأزرار */
+.dz-login-v2-btn-navy::after,
+.dz-login-v2-btn-emerald::after,
+.dz-login-v2-btn-outline-emerald::after {
+  content: none !important;
+}
+
+/* تأثير عند المرور على الأزرار */
+.dz-login-v2-btn-navy:hover,
+.dz-login-v2-btn-emerald:hover,
+.dz-login-v2-btn-outline-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(15,37,68,0.18);
+}
+
+/* الحفاظ على وضوح النص */
+.dz-login-v2-btn-navy,
+.dz-login-v2-btn-emerald,
+.dz-login-v2-btn-outline-emerald {
+  font-weight: 800;
+  font-family: inherit;
+  background-repeat: repeat;
+}
+
+
+/* ==========================================
+   PANORAMIC LOGIN BANNER - ORIGINAL RATIO
+========================================== */
+
+.dz-login-v2-top {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1344 / 756;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.dz-login-v2-hero-photo {
+  position: relative;
+  display: block;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 0;
+}
+
+/* ==========================================
+   AUTHENTIC EIGHT-POINT ALGERIAN ZELLIGE
+========================================== */
+
+.dz-login-v2-btn-navy,
+.dz-login-v2-btn-emerald,
+.dz-login-v2-btn-outline-emerald {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cGF0aCBkPSJNMzIgMyBMMzkgMjUgTDYxIDMyIEwzOSAzOSBMMzIgNjEgTDI1IDM5IEwzIDMyIEwyNSAyNSBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNENEFGMzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA5IEw0MyAyMSBMNTUgMzIgTDQzIDQzIEwzMiA1NSBMMjEgNDMgTDkgMzIgTDIxIDIxIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0IiBmaWxsPSIjRDRBRjM3Ii8+PC9zdmc+') !important;
+  background-repeat: repeat !important;
+  background-size: 48px 48px !important;
+  border: 2px solid #D4AF37 !important;
+  border-radius: 14px !important;
+  font-weight: 800;
+  transition: transform .2s, box-shadow .2s;
+}
+
+/* زر الدخول */
+.dz-login-v2-btn-navy {
+  background-color: #0F2544 !important;
+  color: #FFFFFF !important;
+}
+
+/* زر حساب المتطوع */
+.dz-login-v2-btn-emerald {
+  background-color: #1B6B46 !important;
+  color: #FFFFFF !important;
+}
+
+/* زر تسجيل الجمعية */
+.dz-login-v2-btn-outline-emerald {
+  background-color: #FFFFFF !important;
+  color: #155C3E !important;
+}
+
+/* حذف الزخرفة القديمة واستبدالها بنجمة الزليج */
+.dz-login-v2-btn-navy::after,
+.dz-login-v2-btn-emerald::after,
+.dz-login-v2-btn-outline-emerald::after {
+  content: none !important;
+}
+
+.dz-login-v2-btn-navy:hover,
+.dz-login-v2-btn-emerald:hover,
+.dz-login-v2-btn-outline-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(15,37,68,.2);
+}
+
+
+/* ==========================================
+   MOTATAWI DZ - ALGERIAN LOGIN DESIGN
+========================================== */
+
+/* الحاوية الرئيسية */
+.dz-login-v2-shell {
+  width: min(94%, 720px);
+  max-width: 720px;
+  margin: 0 auto 28px;
+  border-radius: 30px;
+  background: #fff;
+  overflow: hidden;
+  border: 1px solid #d8c58c;
+  box-shadow: 0 18px 45px rgba(15,37,68,.17);
+}
+
+/* بانر صفحة الدخول: النسبة الأصلية للصورة */
+.dz-login-v2-top {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1344 / 756;
+  overflow: hidden;
+  background: #eef4f7;
+}
+
+.dz-login-v2-hero-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  inset: auto;
+  z-index: 0;
+}
+
+/* لا كتابة فوق البانر */
+.dz-login-v2-brand-header {
+  display: none !important;
+}
+
+/* بطاقة الدخول */
+.dz-login-v2-card {
+  position: relative;
+  margin-top: -22px;
+  border: 2px solid #d4af37;
+  border-radius: 30px 30px 0 0;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 -8px 25px rgba(15,37,68,.08);
+}
+
+/* إطار الزليج حول البطاقة */
+.dz-login-v2-card::before,
+.dz-login-v2-card::after {
+  content: "";
+  display: block;
+  height: 12px;
+  background-color: #fff;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgdmlld0JveD0iMCAwIDcyIDcyIj4KPHBhdGggZD0iTTM2IDIgTDQ1IDI3IEw3MCAzNiBMNDUgNDUgTDM2IDcwIEwyNyA0NSBMMiAzNiBMMjcgMjcgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDRBRjM3IiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTM2IDkgTDQ4IDI0IEw2MyAzNiBMNDggNDggTDM2IDYzIEwyNCA0OCBMOSAzNiBMMjQgMjQgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0QTcwIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNMzYgMjAgTDUyIDM2IEwzNiA1MiBMMjAgMzYgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUI2QjQ2IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzNiIgY3k9IjM2IiByPSIzIiBmaWxsPSIjRDRBRjM3Ii8+Cjwvc3ZnPg==');
+  background-size: 36px 36px;
+  background-repeat: repeat;
+  border-top: 1px solid #d4af37;
+  border-bottom: 1px solid #d4af37;
+}
+
+.dz-login-v2-card::after {
+  height: 18px;
+  border-top: 2px solid #d4af37;
+}
+
+/* محتوى البطاقة */
+.dz-login-v2-card-body {
+  padding: 25px 30px 22px;
+  background: linear-gradient(145deg,#fff 70%,#f8f8f3);
+}
+
+/* عنوان الترحيب */
+.dz-login-v2-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.dz-login-v2-heading h2 {
+  color: #12365c;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.dz-login-v2-heading p {
+  color: #1b6b46;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* حقول الدخول */
+.dz-login-v2-field-box {
+  height: 54px;
+  border: 1.5px solid #c8cbd2;
+  border-radius: 15px;
+  background: #fff;
+  transition: .2s;
+}
+
+.dz-login-v2-field-box:focus-within {
+  border-color: #1b6b46;
+  box-shadow: 0 0 0 3px rgba(27,107,70,.10);
+}
+
+.dz-login-v2-input {
+  font-size: 14px;
+}
+
+/* زر الدخول */
+.dz-login-v2-btn-navy {
+  color: #fff !important;
+  background-color: #10365f !important;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgdmlld0JveD0iMCAwIDcyIDcyIj4KPHBhdGggZD0iTTM2IDIgTDQ1IDI3IEw3MCAzNiBMNDUgNDUgTDM2IDcwIEwyNyA0NSBMMiAzNiBMMjcgMjcgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDRBRjM3IiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTM2IDkgTDQ4IDI0IEw2MyAzNiBMNDggNDggTDM2IDYzIEwyNCA0OCBMOSAzNiBMMjQgMjQgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0QTcwIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNMzYgMjAgTDUyIDM2IEwzNiA1MiBMMjAgMzYgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUI2QjQ2IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzNiIgY3k9IjM2IiByPSIzIiBmaWxsPSIjRDRBRjM3Ii8+Cjwvc3ZnPg==') !important;
+  background-repeat: repeat !important;
+  background-size: 44px 44px !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 15px !important;
+  min-height: 56px;
+  box-shadow: 0 5px 12px rgba(15,37,68,.16);
+}
+
+/* زر تسجيل المتطوع */
+.dz-login-v2-btn-emerald {
+  color: #fff !important;
+  background-color: #17613f !important;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgdmlld0JveD0iMCAwIDcyIDcyIj4KPHBhdGggZD0iTTM2IDIgTDQ1IDI3IEw3MCAzNiBMNDUgNDUgTDM2IDcwIEwyNyA0NSBMMiAzNiBMMjcgMjcgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDRBRjM3IiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTM2IDkgTDQ4IDI0IEw2MyAzNiBMNDggNDggTDM2IDYzIEwyNCA0OCBMOSAzNiBMMjQgMjQgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0QTcwIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNMzYgMjAgTDUyIDM2IEwzNiA1MiBMMjAgMzYgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUI2QjQ2IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzNiIgY3k9IjM2IiByPSIzIiBmaWxsPSIjRDRBRjM3Ii8+Cjwvc3ZnPg==') !important;
+  background-repeat: repeat !important;
+  background-size: 44px 44px !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 15px !important;
+  min-height: 52px;
+}
+
+/* زر تسجيل الجمعية */
+.dz-login-v2-btn-outline-emerald {
+  color: #12365c !important;
+  background-color: #fff !important;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgdmlld0JveD0iMCAwIDcyIDcyIj4KPHBhdGggZD0iTTM2IDIgTDQ1IDI3IEw3MCAzNiBMNDUgNDUgTDM2IDcwIEwyNyA0NSBMMiAzNiBMMjcgMjcgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDRBRjM3IiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTM2IDkgTDQ4IDI0IEw2MyAzNiBMNDggNDggTDM2IDYzIEwyNCA0OCBMOSAzNiBMMjQgMjQgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTc0QTcwIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNMzYgMjAgTDUyIDM2IEwzNiA1MiBMMjAgMzYgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUI2QjQ2IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8Y2lyY2xlIGN4PSIzNiIgY3k9IjM2IiByPSIzIiBmaWxsPSIjRDRBRjM3Ii8+Cjwvc3ZnPg==') !important;
+  background-repeat: repeat !important;
+  background-size: 44px 44px !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 15px !important;
+  min-height: 52px;
+}
+
+/* إزالة الرموز الزخرفية القديمة */
+.dz-login-v2-btn-navy::after,
+.dz-login-v2-btn-emerald::after,
+.dz-login-v2-btn-outline-emerald::after {
+  content: none !important;
+}
+
+/* تأثير الأزرار */
+.dz-login-v2-btn-navy:hover,
+.dz-login-v2-btn-emerald:hover,
+.dz-login-v2-btn-outline-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(15,37,68,.18);
+}
+
+/* رابط استعادة كلمة المرور */
+.dz-login-v2-forgot-link {
+  color: #17613f;
+  font-weight: 800;
+}
+
+/* الدخول كزائر */
+.dz-login-v2-guest-link {
+  color: #12365c;
+  font-weight: 900;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: #edf6ef;
+  border: 1px solid #9cc9a9;
+}
+
+/* الهاتف */
+@media (max-width: 600px) {
+  .dz-login-v2-shell {
+    width: 96%;
+    border-radius: 22px;
+  }
+
+  .dz-login-v2-card-body {
+    padding: 23px 15px 18px;
+  }
+
+  .dz-login-v2-heading h2 {
+    font-size: 22px;
+  }
+
+  .dz-login-v2-btn-navy,
+  .dz-login-v2-btn-emerald,
+  .dz-login-v2-btn-outline-emerald {
+    background-size: 36px 36px !important;
+  }
+}
+
+
+/* ===== الزليج الجزائري الحقيقي - نجمة ثمانية ===== */
+
+/* زخرفة أعلى وأسفل بطاقة الدخول */
+.dz-login-v2-card::before,
+.dz-login-v2-card::after {
+    display: block !important;
+    content: "" !important;
+    height: 20px !important;
+    background-image: url('/zellige-dz.png') !important;
+    background-repeat: repeat !important;
+    background-size: 90px 90px !important;
+    background-position: center !important;
+    border: none !important;
+}
+
+/* زخرفة أزرار صفحة الدخول */
+.dz-login-v2-btn-navy,
+.dz-login-v2-btn-emerald,
+.dz-login-v2-btn-outline-emerald {
+    background-image:
+        linear-gradient(rgba(10,35,65,.18), rgba(10,35,65,.18)),
+        url('/zellige-dz.png') !important;
+    background-size: auto, 100px 100px !important;
+    background-position: center !important;
+    background-repeat: repeat !important;
+    border: 2px solid #D4AF37 !important;
+    border-radius: 14px !important;
+}
+
+/* الحفاظ على وضوح الكتابة */
+.dz-login-v2-btn-navy,
+.dz-login-v2-btn-emerald {
+    color: white !important;
+    font-weight: 800 !important;
+}
+
+.dz-login-v2-btn-outline-emerald {
+    color: #12365c !important;
+    font-weight: 800 !important;
+}
+
+
+/* ==========================================
+   FINAL ZELLIGE EDGES - LOGIN PAGE
+========================================== */
+
+/* إزالة شرائط الزليج من أعلى وأسفل البطاقة */
+.dz-login-v2-card::before,
+.dz-login-v2-card::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+    border: none !important;
+}
+
+/* إطار بطاقة الدخول بالزليج */
+.dz-login-v2-card {
+    border: 10px solid transparent !important;
+    border-radius: 28px !important;
+
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        url('/zellige-dz.png') border-box !important;
+
+    background-repeat: no-repeat, repeat !important;
+    background-size: auto, 75px 75px !important;
+    background-position: center, center !important;
+
+    overflow: hidden;
+}
+
+/* إطار زر تسجيل الدخول */
+.dz-login-v2-btn-navy {
+    border: 8px solid transparent !important;
+    border-radius: 15px !important;
+
+    background:
+        linear-gradient(#12365c, #12365c) padding-box,
+        url('/zellige-dz.png') border-box !important;
+
+    background-repeat: no-repeat, repeat !important;
+    background-size: auto, 55px 55px !important;
+
+    color: #ffffff !important;
+}
+
+/* إطار زر تسجيل المتطوع */
+.dz-login-v2-btn-emerald {
+    border: 8px solid transparent !important;
+    border-radius: 15px !important;
+
+    background:
+        linear-gradient(#17613f, #17613f) padding-box,
+        url('/zellige-dz.png') border-box !important;
+
+    background-repeat: no-repeat, repeat !important;
+    background-size: auto, 55px 55px !important;
+
+    color: #ffffff !important;
+}
+
+/* إطار زر تسجيل الجمعية */
+.dz-login-v2-btn-outline-emerald {
+    border: 8px solid transparent !important;
+    border-radius: 15px !important;
+
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        url('/zellige-dz.png') border-box !important;
+
+    background-repeat: no-repeat, repeat !important;
+    background-size: auto, 55px 55px !important;
+
+    color: #12365c !important;
+}
+
+/* الحفاظ على وضوح النصوص */
+.dz-login-v2-btn-navy,
+.dz-login-v2-btn-emerald,
+.dz-login-v2-btn-outline-emerald {
+    font-weight: 800 !important;
+    background-position: center !important;
+}
+
+
+/* إزالة الشريط العلوي للبطاقة نهائياً */
+.dz-login-v2-card::before {
+    content: none !important;
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: none !important;
+}
+
+/* منع أي شريط زخرفي إضافي أعلى البطاقة */
+.dz-login-v2-card {
+    background-color: #fff !important;
+}
+
+
+/* ==========================================
+   PROFESSIONAL LOGIN BUTTON TYPOGRAPHY
+========================================== */
+
+.dz-login-v2-btn-navy,
+.dz-login-v2-btn-emerald,
+.dz-login-v2-btn-outline-emerald {
+    font-family: "Cairo", "Tajawal", "Segoe UI", sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.28) !important;
+    -webkit-font-smoothing: antialiased;
+    transition: all .25s ease !important;
+    position: relative;
+}
+
+/* زر الدخول */
+.dz-login-v2-btn-navy {
+    color: #ffffff !important;
+    text-shadow: 0 2px 3px rgba(0,0,0,.4) !important;
+}
+
+/* زر تسجيل المتطوع */
+.dz-login-v2-btn-emerald {
+    color: #ffffff !important;
+    text-shadow: 0 2px 3px rgba(0,0,0,.4) !important;
+}
+
+/* زر تسجيل الجمعية */
+.dz-login-v2-btn-outline-emerald {
+    color: #12365c !important;
+    text-shadow: 0 1px 1px rgba(255,255,255,.8) !important;
+}
+
+/* إبراز النص عند المرور */
+.dz-login-v2-btn-navy:hover,
+.dz-login-v2-btn-emerald:hover,
+.dz-login-v2-btn-outline-emerald:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+/* تحسين القراءة على الهاتف */
+@media (max-width: 600px) {
+    .dz-login-v2-btn-navy,
+    .dz-login-v2-btn-emerald,
+    .dz-login-v2-btn-outline-emerald {
+        font-size: 15px !important;
+        font-weight: 900 !important;
+        min-height: 54px;
+    }
+}
+

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+
+  <circle cx="256" cy="180" r="105" fill="#ffffff" opacity=".15"/>
+
+  <path d="M256 315
+    C220 275 130 220 130 165
+    C130 110 205 90 256 155
+    C307 90 382 110 382 165
+    C382 220 292 275 256 315Z"
+    fill="#ffffff"/>
+
+  <path d="M256 155
+    C230 125 195 125 180 150
+    M256 155
+    C282 125 317 125 332 150"
+    stroke="#047857" stroke-width="12"
+    fill="none" stroke-linecap="round"/>
+
+  <text x="256" y="390"
+    text-anchor="middle"
+    font-size="55"
+    font-weight="bold"
+    fill="#ffffff"
+    font-family="Arial">متطوع DZ</text>
+
+  <text x="256" y="435"
+    text-anchor="middle"
+    font-size="23"
+    fill="#d1fae5"
+    font-family="Arial">فضاء العطاء</text>
+</svg>

@@ -1,0 +1,404 @@
+
+/* MOTATAWI DZ — clean national identity design system */
+
+/* ---------------------------------------------------------
+   1. الألوان والهوية
+   --------------------------------------------------------- */
+
+:root {
+  /* الأخضر الجزائري */
+  --dz-green: #087f5b;
+  --dz-green-dark: #065640;
+  --dz-green-deep: #073f32;
+  --dz-green-light: #e5f3ed;
+  --dz-green-pale: #f0f8f3;
+
+  /* الأزرق الكوبالت */
+  --dz-blue: #174a8b;
+  --dz-blue-dark: #103563;
+  --dz-blue-light: #e9f0fa;
+  --dz-blue-pale: #f1f5fb;
+
+  /* الفيروزي */
+  --dz-turquoise: #18a6a0;
+  --dz-turquoise-dark: #117d79;
+  --dz-turquoise-light: #e4f5f3;
+
+  /* الذهبي والمغرة */
+  --dz-gold: #c69b48;
+  --dz-gold-dark: #98712d;
+  --dz-gold-light: #f4e8c9;
+  --dz-ochre: #b98537;
+
+  /* العاجي والخزفي */
+  --dz-ivory: #faf8f0;
+  --dz-ivory-dark: #f1ecdd;
+  --dz-white: #ffffff;
+  --dz-ceramic: #e8e0ce;
+
+  /* النصوص */
+  --dz-text: #34443d;
+  --dz-text-muted: #718078;
+  --dz-heading: #173d30;
+
+  /* الخلفيات والحدود */
+  --dz-border: #e2dccb;
+  --dz-border-strong: #d1bd8d;
+  --dz-surface: #ffffff;
+  --dz-page-bg: #f8f7f0;
+
+  /* الحالات */
+  --dz-success: #16845b;
+  --dz-warning: #c58a25;
+  --dz-danger: #c74747;
+  --dz-info: #2875b8;
+
+  /* الظلال */
+  --dz-shadow-sm: 0 2px 8px rgba(23, 61, 48, .06);
+  --dz-shadow-md: 0 6px 20px rgba(23, 61, 48, .09);
+  --dz-shadow-lg: 0 12px 35px rgba(23, 61, 48, .13);
+  --dz-shadow-zellige: 0 5px 18px rgba(23, 74, 139, .10);
+
+  /* الزوايا */
+  --dz-radius-sm: 8px;
+  --dz-radius-md: 14px;
+  --dz-radius-lg: 20px;
+  --dz-radius-xl: 28px;
+  --dz-radius-pill: 999px;
+
+  /* المسافات */
+  --dz-space-1: 4px;
+  --dz-space-2: 8px;
+  --dz-space-3: 12px;
+  --dz-space-4: 16px;
+  --dz-space-5: 20px;
+  --dz-space-6: 24px;
+  --dz-space-8: 32px;
+  --dz-space-10: 40px;
+
+  /* الخطوط */
+  --sans: Tahoma, "Segoe UI", Arial, sans-serif;
+  --heading: Tahoma, "Segoe UI", Arial, sans-serif;
+  --mono: Consolas, monospace;
+
+  /* توافق مع المتغيرات القديمة */
+  --text: var(--dz-text);
+  --text-h: var(--dz-heading);
+  --bg: var(--dz-white);
+  --border: var(--dz-border);
+  --code-bg: var(--dz-ivory-dark);
+  --accent: var(--dz-green);
+  --accent-bg: var(--dz-green-light);
+  --accent-border: var(--dz-green);
+  --social-bg: var(--dz-ivory);
+  --shadow: var(--dz-shadow-md);
+
+  /* الإعدادات العامة */
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--dz-text);
+  background: var(--dz-page-bg);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------------------------------------
+   2. إعادة ضبط العناصر
+   --------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--dz-page-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dz-text);
+  background-color: var(--dz-page-bg);
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  border: 0;
+  box-sizing: border-box;
+}
+
+/* Clean, texture-free page background */
+body { background-image: none; background-attachment: initial; }
+
+/* ---------------------------------------------------------
+   4. العناوين والنصوص
+   --------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading);
+  color: var(--dz-heading);
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 0 0 20px;
+  letter-spacing: -.5px;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 0 0 10px;
+}
+
+h4 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 12px;
+  line-height: 1.8;
+}
+
+small {
+  font-size: .85rem;
+}
+
+strong,
+b {
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------
+   5. الروابط
+   --------------------------------------------------------- */
+
+a {
+  color: var(--dz-green);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+a:hover {
+  color: var(--dz-green-dark);
+}
+
+a:focus-visible {
+  outline: 3px solid rgba(8, 127, 91, .25);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------
+   6. الأزرار وعناصر الإدخال
+   --------------------------------------------------------- */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9aaba1;
+  opacity: 1;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(8, 127, 91, .2);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   7. الصور والوسائط
+   --------------------------------------------------------- */
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+video {
+  display: block;
+}
+
+/* ---------------------------------------------------------
+   8. الجداول والقوائم
+   --------------------------------------------------------- */
+
+table {
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  padding-inline-start: 24px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+/* ---------------------------------------------------------
+   9. عناصر الكود
+   --------------------------------------------------------- */
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 5px;
+  color: var(--dz-heading);
+}
+
+code {
+  font-size: .9em;
+  line-height: 1.5;
+  padding: 3px 7px;
+  background: var(--dz-ivory-dark);
+}
+
+/* ---------------------------------------------------------
+   10. تحديد النص
+   --------------------------------------------------------- */
+
+::selection {
+  color: var(--dz-white);
+  background: var(--dz-green);
+}
+
+/* ---------------------------------------------------------
+   11. شريط التمرير
+   --------------------------------------------------------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b8cbbf transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #b8cbbf;
+  border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--dz-green);
+}
+
+/* ---------------------------------------------------------
+   12. أحجام الشاشات
+   --------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  :root {
+    font-size: 15px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    font-size: 14px;
+  }
+
+  body {
+    font-size: 14px;
+    background-attachment: scroll;
+  }
+
+  h1 {
+    margin-bottom: 16px;
+  }
+}
+
+/* ---------------------------------------------------------
+   13. احترام إعدادات تقليل الحركة
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

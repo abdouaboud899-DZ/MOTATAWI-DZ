@@ -1,0 +1,53 @@
+﻿{
+    "البويرة":  {
+                    "source":  "https://commons.wikimedia.org/wiki/File:Bouira_location.svg",
+                    "usage":  "Public domain",
+                    "licenseUrl":  "",
+                    "artist":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:Escondites\" title=\"User:Escondites\"\u003eUser:Escondites\u003c/a\u003e",
+                    "license":  "Public domain",
+                    "title":  "https://commons.wikimedia.org/wiki/File:Bouira_location.svg"
+                },
+    "تيسمسيلت":  {
+                     "source":  "https://commons.wikimedia.org/wiki/File:Tissemsilt_Coat_of_Arms_(French_Algeria).svg",
+                     "usage":  "Public domain",
+                     "licenseUrl":  "",
+                     "artist":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:Ch1902\" title=\"User:Ch1902\"\u003eCh1902\u003c/a\u003e",
+                     "license":  "Public domain",
+                     "title":  "https://commons.wikimedia.org/wiki/File:Tissemsilt_Coat_of_Arms_(French_Algeria).svg"
+                 },
+    "البليدة":  {
+                    "source":  "https://commons.wikimedia.org/wiki/File:BLIDA_FAMILYSHOP_ROAD_LESS_EXPOSURE.jpg",
+                    "usage":  "Creative Commons Zero, Public Domain Dedication",
+                    "licenseUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                    "artist":  "\u003ca href=\"//commons.wikimedia.org/w/index.php?title=User:SilverBullet_X\u0026amp;action=edit\u0026amp;redlink=1\" class=\"new\" title=\"User:SilverBullet X (page does not exist)\"\u003eSilverBullet X\u003c/a\u003e",
+                    "license":  "CC0",
+                    "title":  "https://commons.wikimedia.org/wiki/File:BLIDA_FAMILYSHOP_ROAD_LESS_EXPOSURE.jpg"
+                },
+    "الوادي":  {
+                   "artist":  "Yves Jalabert",
+                   "source":  "https://commons.wikimedia.org/wiki/File%3AEl_Oued%2C_la_ville_aux_mille_coupole.jpg",
+                   "description":  "El Oued, la ville aux mille coupole - Algérie",
+                   "credit":  "https://www.flickr.com/photos/yves_jalabert/6276479082/",
+                   "reviewStatus":  "Needs visual confirmation",
+                   "licenseUrl":  "https://creativecommons.org/licenses/by-sa/2.0",
+                   "sourceName":  "Wikimedia Commons",
+                   "license":  "CC BY-SA 2.0",
+                   "title":  "File:El Oued, la ville aux mille coupole.jpg"
+               },
+    "الأغواط":  {
+                    "source":  "https://commons.wikimedia.org/wiki/File:(Albi)_La_mosqu%C3%A9e_de_Laghouat_(1929)_MTL.inv.314.jpg",
+                    "usage":  "Public domain",
+                    "licenseUrl":  "",
+                    "artist":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:Archaeodontosaurus\" title=\"User:Archaeodontosaurus\"\u003eDidier Descouens\u003c/a\u003e",
+                    "license":  "Public domain",
+                    "title":  "https://commons.wikimedia.org/wiki/File:(Albi)_La_mosqu%C3%A9e_de_Laghouat_(1929)_MTL.inv.314.jpg"
+                },
+    "البيض":  {
+                  "source":  "https://commons.wikimedia.org/wiki/File:Dromadaire_-_El_Bayadh_%D8%A7%D8%A8%D9%84_-_%D8%A7%D9%84%D8%A8%D9%8A%D8%B6_01.jpg",
+                  "usage":  "Creative Commons Zero, Public Domain Dedication",
+                  "licenseUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                  "artist":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:Habib_kaki\" title=\"User:Habib kaki\"\u003eHabib kaki\u003c/a\u003e",
+                  "license":  "CC0",
+                  "title":  "https://commons.wikimedia.org/wiki/File:Dromadaire_-_El_Bayadh_%D8%A7%D8%A8%D9%84_-_%D8%A7%D9%84%D8%A8%D9%8A%D8%B6_01.jpg"
+              }
+}

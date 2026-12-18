@@ -1,0 +1,190 @@
+﻿.dz-independent-page-shell {
+  max-width: 1280px;
+  margin: 16px auto 28px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #fbf9f2;
+  border: 1px solid #e0e9e3;
+  background-image: none;
+  box-shadow: 0 14px 32px rgba(9, 45, 86, 0.14);
+  font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+}
+
+.dz-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 2px solid #d4af37;
+  border-radius: 16px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+}
+
+.dz-page-topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dz-page-topbar-title h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: #092d56;
+}
+
+.dz-page-badge {
+  background: #0b6b3a;
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.dz-page-topbar-actions,
+.dz-page-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dz-page-btn-primary,
+.dz-page-btn-gold {
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+}
+
+.dz-page-btn-primary {
+  background: #0b6b3a;
+  color: #ffffff;
+}
+
+.dz-page-btn-gold {
+  background: #d4af37;
+  color: #092d56;
+}
+
+.dz-page-content-box {
+  background: #ffffff;
+  border: 2px solid rgba(212, 175, 55, 0.75);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.dz-page-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dz-page-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #092d56;
+}
+
+.dz-page-center {
+  text-align: center;
+  align-items: center;
+}
+
+.dz-page-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 520px;
+}
+
+.dz-page-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #092d56;
+}
+
+.dz-page-form input,
+.dz-page-form select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 14px;
+}
+
+.dz-page-alert-ok {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1.5px solid #0b6b3a;
+  color: #065f46;
+  font-weight: 800;
+}
+
+.dz-page-list {
+  margin: 0;
+  padding-right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #092d56;
+  font-weight: 700;
+}
+
+.dz-chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dz-chat-msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fbf9f2;
+  border: 1px solid #e2e8f0;
+}
+
+.dz-chat-msg strong {
+  display: block;
+  font-size: 13px;
+  color: #0b6b3a;
+}
+
+.dz-chat-msg p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #092d56;
+}
+
+.dz-chat-msg small {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.dz-chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.dz-chat-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+}
+
+/* Navigation is now shared by every page in DzAppShell. */
+[data-active-section] .dz-desktop-sidebar,[data-active-section] .dz-mobile-bottom-bar{display:none!important}
+[data-active-section] .dz-main-layout{grid-template-columns:minmax(0,1fr)!important}
