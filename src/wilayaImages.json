@@ -1,23 +1,454 @@
-﻿{
-    "البويرة":  {
-                    "src":  "/wilayas/wilaya-10.png"
-                },
-    "تيسمسيلت":  {
-                     "src":  "/wilayas/wilaya-38.png"
-                 },
-    "البليدة":  {
-                    "src":  "/wilayas/09.jpg"
-                },
-    "الوادي":  {
-                   "src":  "/wilayas/wilaya-39.jpg"
-               },
-    "بسكرة":  {
-                  "src":  "/wilayas/07.jpg"
-              },
-    "الأغواط":  {
-                    "src":  "/wilayas/wilaya-03.jpg"
-                },
-    "البيض":  {
-                  "src":  "/wilayas/wilaya-32.jpg"
-              }
+{
+  "أدرار": {
+    "code": 1,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/90/Fondazione_Passar%C3%A9_V19_127.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "gallery": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/9/90/Fondazione_Passar%C3%A9_V19_127.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/9/90/Fondazione_Passar%C3%A9_V19_127.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Fondazione Passaré V19 127.jpg",
+        "photographer": "<bdi><a href=\"https://www.wikidata.org/wiki/Q3610198\" class=\"extiw\" title=\"d:Q3610198\"><span title=\"Italian doctor and art collector\">Alessandro Passaré</span></a></bdi>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AFondazione_Passar%C3%A9_V19_127.jpg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Fondazione_Passar%C3%A9_V19_150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Fondazione_Passar%C3%A9_V19_150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Fondazione Passaré V19 150.jpg",
+        "photographer": "<bdi><a href=\"https://www.wikidata.org/wiki/Q3610198\" class=\"extiw\" title=\"d:Q3610198\"><span title=\"Italian doctor and art collector\">Alessandro Passaré</span></a></bdi>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AFondazione_Passar%C3%A9_V19_150.jpg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Fondazione_Passar%C3%A9_V19_152.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Fondazione_Passar%C3%A9_V19_152.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Fondazione Passaré V19 152.jpg",
+        "photographer": "<bdi><a href=\"https://www.wikidata.org/wiki/Q3610198\" class=\"extiw\" title=\"d:Q3610198\"><span title=\"Italian doctor and art collector\">Alessandro Passaré</span></a></bdi>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AFondazione_Passar%C3%A9_V19_152.jpg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Fondazione_Passar%C3%A9_V19_153.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Fondazione_Passar%C3%A9_V19_153.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Fondazione Passaré V19 153.jpg",
+        "photographer": "<bdi><a href=\"https://www.wikidata.org/wiki/Q3610198\" class=\"extiw\" title=\"d:Q3610198\"><span title=\"Italian doctor and art collector\">Alessandro Passaré</span></a></bdi>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AFondazione_Passar%C3%A9_V19_153.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Palmeraie_de_Louajda.jpg/1280px-Palmeraie_de_Louajda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/5/53/Palmeraie_de_Louajda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Palmeraie de Louajda.jpg",
+        "photographer": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Benzita&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Benzita (page does not exist)\">Benzita Abdelhadi</a>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3APalmeraie_de_Louajda.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Palmeraie_de_Tamentit.jpg/1280px-Palmeraie_de_Tamentit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Palmeraie_de_Tamentit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Palmeraie de Tamentit.jpg",
+        "photographer": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Benzita&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Benzita (page does not exist)\">Benzita Abdelhadi</a>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3APalmeraie_de_Tamentit.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/A_%28Unsplash%29.jpg/1280px-A_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/d/df/A_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "A (Unsplash).jpg",
+        "photographer": "Amine Rock Hoovr <a rel=\"nofollow\" class=\"external text\" href=\"https://unsplash.com/@hoovr01\">hoovr01</a>",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AA_(Unsplash).jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Palmeral_Timimoun_1.jpg/1280px-Palmeral_Timimoun_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Palmeral_Timimoun_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Palmeral Timimoun 1.jpg",
+        "photographer": "<a href=\"//commons.wikimedia.org/wiki/User:LBM1948\" title=\"User:LBM1948\">LBM1948</a>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3APalmeral_Timimoun_1.jpg"
+      }
+    ],
+    "source": "Wikimedia Commons"
+  },
+  "الأغواط": {
+    "code": 3,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/79/Laghouat_in_the_Algerian_Sahara_%281879%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "gallery": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/7/79/Laghouat_in_the_Algerian_Sahara_%281879%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/7/79/Laghouat_in_the_Algerian_Sahara_%281879%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Laghouat in the Algerian Sahara (1879).jpg",
+        "photographer": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Gustave_Achille_Guillaumet\" class=\"extiw\" title=\"w:en:Gustave Achille Guillaumet\"><span title=\"French painter (1840-1887)\">Gustave Achille Guillaumet</span></a></bdi>",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ALaghouat_in_the_Algerian_Sahara_(1879).jpg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/COLLECTIE_TROPENMUSEUM_Studioportret_van_een_Joods_meisje_uit_Laghouat_Algerije_TMnr_60028510.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/d/d5/COLLECTIE_TROPENMUSEUM_Studioportret_van_een_Joods_meisje_uit_Laghouat_Algerije_TMnr_60028510.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "COLLECTIE TROPENMUSEUM Studioportret van een Joods meisje uit Laghouat Algerije TMnr 60028510.jpg",
+        "photographer": "",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ACOLLECTIE_TROPENMUSEUM_Studioportret_van_een_Joods_meisje_uit_Laghouat_Algerije_TMnr_60028510.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Iduna_pallida_reiseri_MHNT225_Laghouat_Algerie_HdB.jpg/1280px-Iduna_pallida_reiseri_MHNT225_Laghouat_Algerie_HdB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/7/75/Iduna_pallida_reiseri_MHNT225_Laghouat_Algerie_HdB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Iduna pallida reiseri MHNT225 Laghouat Algerie HdB.jpg",
+        "photographer": "<div class=\"fn value\">\n<a href=\"//commons.wikimedia.org/wiki/User:Archaeodontosaurus\" title=\"User:Archaeodontosaurus\">Didier Descouens</a></div>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AIduna_pallida_reiseri_MHNT225_Laghouat_Algerie_HdB.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Galerida_theklae_MHNT_232_Laghouat_Alg%C3%A9rie.jpg/1280px-Galerida_theklae_MHNT_232_Laghouat_Alg%C3%A9rie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Galerida_theklae_MHNT_232_Laghouat_Alg%C3%A9rie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Galerida theklae MHNT 232 Laghouat Algérie.jpg",
+        "photographer": "<div class=\"fn value\">\n<a href=\"//commons.wikimedia.org/wiki/User:Archaeodontosaurus\" title=\"User:Archaeodontosaurus\">Didier Descouens</a></div>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AGalerida_theklae_MHNT_232_Laghouat_Alg%C3%A9rie.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Laghouat_03000%2C_Algeria_-_panoramio.jpg/1280px-Laghouat_03000%2C_Algeria_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Laghouat_03000%2C_Algeria_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Laghouat 03000, Algeria - panoramio.jpg",
+        "photographer": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161019172259/http://www.panoramio.com/user/3528570?with_photo_id=56789788\">Philippe Truillet</a>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ALaghouat_03000%2C_Algeria_-_panoramio.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/A_man_playing_the_Bendir_in_Laghouat%2C_Algeria.jpg/1280px-A_man_playing_the_Bendir_in_Laghouat%2C_Algeria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/9/9c/A_man_playing_the_Bendir_in_Laghouat%2C_Algeria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "A man playing the Bendir in Laghouat, Algeria.jpg",
+        "photographer": "<a href=\"//commons.wikimedia.org/wiki/User:Mus52\" class=\"mw-redirect\" title=\"User:Mus52\">Mus52</a>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AA_man_playing_the_Bendir_in_Laghouat%2C_Algeria.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Laghouat_03000%2C_Algeria_-_panoramio_%281%29.jpg/1280px-Laghouat_03000%2C_Algeria_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Laghouat_03000%2C_Algeria_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Laghouat 03000, Algeria - panoramio (1).jpg",
+        "photographer": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161102072439/http://www.panoramio.com/user/62601?with_photo_id=117642134\">Andris Malygin</a>",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ALaghouat_03000%2C_Algeria_-_panoramio_(1).jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Cite_El_Moudjahidine%2C_Laghouat%2C_Algeria_-_panoramio.jpg/1280px-Cite_El_Moudjahidine%2C_Laghouat%2C_Algeria_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Cite_El_Moudjahidine%2C_Laghouat%2C_Algeria_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Cite El Moudjahidine, Laghouat, Algeria - panoramio.jpg",
+        "photographer": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161102072436/http://www.panoramio.com/user/62601?with_photo_id=117642138\">Andris Malygin</a>",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ACite_El_Moudjahidine%2C_Laghouat%2C_Algeria_-_panoramio.jpg"
+      }
+    ],
+    "source": "Wikimedia Commons"
+  },
+  "أم البواقي": {
+    "code": 4,
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Djbel_Ain_Zitoun_Oum_El_Bouaghi_1.jpg/1280px-Djbel_Ain_Zitoun_Oum_El_Bouaghi_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Djbel_Ain_Zitoun_Oum_El_Bouaghi_1.jpg/1280px-Djbel_Ain_Zitoun_Oum_El_Bouaghi_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Djbel_Ain_Zitoun_Oum_El_Bouaghi_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Djbel Ain Zitoun Oum El Bouaghi 1.jpg",
+        "photographer": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:MHadi_2015&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:MHadi 2015 (page does not exist)\">MHadi 2015</a>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ADjbel_Ain_Zitoun_Oum_El_Bouaghi_1.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Djbel_Ain_Zitoun_Oum_El_Bouaghi_2.jpg/1280px-Djbel_Ain_Zitoun_Oum_El_Bouaghi_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/4/41/Djbel_Ain_Zitoun_Oum_El_Bouaghi_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Djbel Ain Zitoun Oum El Bouaghi 2.jpg",
+        "photographer": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:MHadi_2015&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:MHadi 2015 (page does not exist)\">MHadi 2015</a>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ADjbel_Ain_Zitoun_Oum_El_Bouaghi_2.jpg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/2/27/Plaine_oum_el_bouaghi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/2/27/Plaine_oum_el_bouaghi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Plaine oum el bouaghi.jpg",
+        "photographer": "KinG Algeria (KinG155)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3APlaine_oum_el_bouaghi.jpg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/6/62/Ravinement_%28Badlands_%29_secteur_Fort_Turc_Ain_Fakroun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/6/62/Ravinement_%28Badlands_%29_secteur_Fort_Turc_Ain_Fakroun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Ravinement (Badlands ) secteur Fort Turc Ain Fakroun.jpg",
+        "photographer": "dismans",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ARavinement_(Badlands_)_secteur_Fort_Turc_Ain_Fakroun.jpg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Oum_el_bouaghi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Oum_el_bouaghi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Oum el bouaghi.jpg",
+        "photographer": "mohoeb04",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AOum_el_bouaghi.jpg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Flamant_rose.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Flamant_rose.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Flamant rose.png",
+        "photographer": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AFlamant_rose.png"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ain_baida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ain_baida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Ain baida.jpg",
+        "photographer": "FISHERMAN 12",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AAin_baida.jpg"
+      }
+    ],
+    "source": "Wikimedia Commons"
+  },
+  "باتنة": {
+    "code": 5,
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Batna_in_Tifinagh.svg/1280px-Batna_in_Tifinagh.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Batna_in_Tifinagh.svg/1280px-Batna_in_Tifinagh.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/8/84/Batna_in_Tifinagh.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Batna in Tifinagh.svg",
+        "photographer": "<a href=\"//commons.wikimedia.org/wiki/User:Escondites\" title=\"User:Escondites\">Escondites</a>",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ABatna_in_Tifinagh.svg"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/3/31/Th%C3%A9%C3%A2tre_de_Batna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/3/31/Th%C3%A9%C3%A2tre_de_Batna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Théâtre de Batna.jpg",
+        "photographer": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/14155423@N03\">Angeoun</a>",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ATh%C3%A9%C3%A2tre_de_Batna.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Adirt_chaoui_Batna_2.JPG/1280px-Adirt_chaoui_Batna_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Adirt_chaoui_Batna_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Adirt chaoui Batna 2.JPG",
+        "photographer": "<a href=\"https://fr.wikipedia.org/wiki/Utilisateur:Nemencha\" class=\"extiw\" title=\"fr:Utilisateur:Nemencha\">Nemencha</a>",
+        "license": "CC BY-SA 1.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AAdirt_chaoui_Batna_2.JPG"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Coa_Batna_%28French_Algeria%29.svg/1280px-Coa_Batna_%28French_Algeria%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/Coa_Batna_%28French_Algeria%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Coa Batna (French Algeria).svg",
+        "photographer": "<a href=\"//commons.wikimedia.org/wiki/User:Travis_commons\" title=\"User:Travis commons\">Travis</a>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ACoa_Batna_(French_Algeria).svg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/%D8%A2%D8%AB%D8%A7%D8%B1_%D9%82%D8%B5%D8%B1_%D8%A8%D9%84%D8%B2%D9%85%D8%A9.JPG/1280px-%D8%A2%D8%AB%D8%A7%D8%B1_%D9%82%D8%B5%D8%B1_%D8%A8%D9%84%D8%B2%D9%85%D8%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/7/7f/%D8%A2%D8%AB%D8%A7%D8%B1_%D9%82%D8%B5%D8%B1_%D8%A8%D9%84%D8%B2%D9%85%D8%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "آثار قصر بلزمة.JPG",
+        "photographer": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Samirb100&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Samirb100 (page does not exist)\">Samir Benabdelaziz</a>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3A%D8%A2%D8%AB%D8%A7%D8%B1_%D9%82%D8%B5%D8%B1_%D8%A8%D9%84%D8%B2%D9%85%D8%A9.JPG"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Batna_banner.jpg/1280px-Batna_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/5/59/Batna_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Batna banner.jpg",
+        "photographer": "<ul><li><a href=\"//commons.wikimedia.org/wiki/File:Place_des_martyres_de_Batna.jpg\" title=\"File:Place des martyres de Batna.jpg\">Place_des_martyres_de_Batna.jpg</a>: <a href=\"//commons.wikimedia.org/wiki/User:Vikoula5\" class=\"mw-redirect\" title=\"User:Vikoula5\">Vikoula5</a></li>\n<li>derivative work: <a href=\"//commons.wikimedia.org/wiki/User:Inkey\" title=\"User:Inkey\">Inkey</a></li></ul>",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ABatna_banner.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Maisons_de_Ghoufi%2C_Wilaya_de_Batna_7.jpg/1280px-Maisons_de_Ghoufi%2C_Wilaya_de_Batna_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Maisons_de_Ghoufi%2C_Wilaya_de_Batna_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Maisons de Ghoufi, Wilaya de Batna 7.jpg",
+        "photographer": "Credits to <b>Reda Kerbush</b> / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AMaisons_de_Ghoufi%2C_Wilaya_de_Batna_7.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Ghoufi%2C_Wilaya_de_Batna_10.JPG/1280px-Ghoufi%2C_Wilaya_de_Batna_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/a/af/Ghoufi%2C_Wilaya_de_Batna_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Ghoufi, Wilaya de Batna 10.JPG",
+        "photographer": "<bdi><a href=\"https://www.wikidata.org/wiki/Q29011582\" class=\"extiw\" title=\"d:Q29011582\"><span title=\"financial manager and Wikimedian\">Reda Kerbush</span></a></bdi>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AGhoufi%2C_Wilaya_de_Batna_10.JPG"
+      }
+    ],
+    "source": "Wikimedia Commons"
+  },
+  "غرداية": {
+    "code": 47,
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Re-use_of_Wiki_Loves_Monuments_photos_as_a_hurdle_race.pdf/page1-1280px-Re-use_of_Wiki_Loves_Monuments_photos_as_a_hurdle_race.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Re-use_of_Wiki_Loves_Monuments_photos_as_a_hurdle_race.pdf/page1-1280px-Re-use_of_Wiki_Loves_Monuments_photos_as_a_hurdle_race.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Re-use_of_Wiki_Loves_Monuments_photos_as_a_hurdle_race.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Re-use of Wiki Loves Monuments photos as a hurdle race.pdf",
+        "photographer": "<a href=\"//commons.wikimedia.org/wiki/User:Sebastian_Wallroth\" title=\"User:Sebastian Wallroth\">Sebastian Wallroth</a>",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ARe-use_of_Wiki_Loves_Monuments_photos_as_a_hurdle_race.pdf"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Central_Algeria_ESA343516.jpg/1280px-Central_Algeria_ESA343516.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Central_Algeria_ESA343516.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Central Algeria ESA343516.jpg",
+        "photographer": "European Space Agency",
+        "license": "CC BY-SA 3.0 igo",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ACentral_Algeria_ESA343516.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Les_Dunes.jpg/1280px-Les_Dunes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/8/80/Les_Dunes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Les Dunes.jpg",
+        "photographer": "<a href=\"//commons.wikimedia.org/wiki/User:Chettouh_Nabil\" title=\"User:Chettouh Nabil\">Chettouh Nabil</a>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ALes_Dunes.jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Dodge_Macknight%2C_water_color_painter_%28IA_dodgemacknightwa00fitz%29.pdf/page1-960px-Dodge_Macknight%2C_water_color_painter_%28IA_dodgemacknightwa00fitz%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Dodge_Macknight%2C_water_color_painter_%28IA_dodgemacknightwa00fitz%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Dodge Macknight, water color painter (IA dodgemacknightwa00fitz).pdf",
+        "photographer": "<div class=\"fn value\">\nFitzgerald, Desmond, 1846-1926</div>",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3ADodge_Macknight%2C_water_color_painter_(IA_dodgemacknightwa00fitz).pdf"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/In_the_land_of_mosques_%26_minarets_%28IA_inlandofmosquesm01milt%29.pdf/page1-500px-In_the_land_of_mosques_%26_minarets_%28IA_inlandofmosquesm01milt%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/5/5a/In_the_land_of_mosques_%26_minarets_%28IA_inlandofmosquesm01milt%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "In the land of mosques & minarets (IA inlandofmosquesm01milt).pdf",
+        "photographer": "<div class=\"fn value\">\n<dl><dd>Miltoun, Francis</dd>\n<dd>Mansfield, M. F. (Milburg Francisco), b. 1871</dd></dl></div>",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AIn_the_land_of_mosques_%26_minarets_(IA_inlandofmosquesm01milt).pdf"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/A_woman_in_the_Sahara_%28IA_womaninsahara00gord%29.pdf/page1-500px-A_woman_in_the_Sahara_%28IA_womaninsahara00gord%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/1/1f/A_woman_in_the_Sahara_%28IA_womaninsahara00gord%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "A woman in the Sahara (IA womaninsahara00gord).pdf",
+        "photographer": "<div class=\"fn value\">\nGordon, Helen Cameron, b. 1867</div>",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AA_woman_in_the_Sahara_(IA_womaninsahara00gord).pdf"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/The_best_reading-_hints_on_the_selection_of_books%3B_on_the_formation_of_libraries%2C_public_and_private%3B_on_courses_of_reading%2C_etc_%28IA_bestreadinghints00perkiala%29.pdf/page1-500px-thumbnail.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/f/f2/The_best_reading-_hints_on_the_selection_of_books%3B_on_the_formation_of_libraries%2C_public_and_private%3B_on_courses_of_reading%2C_etc_%28IA_bestreadinghints00perkiala%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "The best reading- hints on the selection of books; on the formation of libraries, public and private; on courses of reading, etc (IA bestreadinghints00perkiala).pdf",
+        "photographer": "<div class=\"fn value\">\nPerkins, Frederick B. (Frederic Beecher), 1828-1899</div>",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AThe_best_reading-_hints_on_the_selection_of_books%3B_on_the_formation_of_libraries%2C_public_and_private%3B_on_courses_of_reading%2C_etc_(IA_bestreadinghints00perkiala).pdf"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/The_best_reading-_hints_on_the_selection_of_books%3B_on_the_formation_of_libraries%2C_public_and_private%3B_on_courses_of_reading%2C_etc._With_a_classified_bibliography_for_easy_reference_%28IA_cu31924029551839%29.pdf/page1-500px-thumbnail.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/8/8b/The_best_reading-_hints_on_the_selection_of_books%3B_on_the_formation_of_libraries%2C_public_and_private%3B_on_courses_of_reading%2C_etc._With_a_classified_bibliography_for_easy_reference_%28IA_cu31924029551839%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "The best reading- hints on the selection of books; on the formation of libraries, public and private; on courses of reading, etc. With a classified bibliography for easy reference (IA cu31924029551839).pdf",
+        "photographer": "<div class=\"fn value\">\nPerkins, Frederic B. (Frederic Beecher), 1828-1899</div>",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AThe_best_reading-_hints_on_the_selection_of_books%3B_on_the_formation_of_libraries%2C_public_and_private%3B_on_courses_of_reading%2C_etc._With_a_classified_bibliography_for_easy_reference_(IA_cu31924029551839).pdf"
+      }
+    ],
+    "source": "Wikimedia Commons"
+  },
+  "غليزان": {
+    "code": 48,
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Unnamed_Road%2C_Algeria_-_panoramio_%285%29.jpg/1280px-Unnamed_Road%2C_Algeria_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Unnamed_Road%2C_Algeria_-_panoramio_%285%29.jpg/1280px-Unnamed_Road%2C_Algeria_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Unnamed_Road%2C_Algeria_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Unnamed Road, Algeria - panoramio (5).jpg",
+        "photographer": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161102054942/http://www.panoramio.com/user/3128211?with_photo_id=117785115\">Xiaotong Gao</a>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AUnnamed_Road%2C_Algeria_-_panoramio_(5).jpg"
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Agricultural_explorations_in_Algeria_%28IA_agriculturalexpl80kear%29.pdf/page1-500px-Agricultural_explorations_in_Algeria_%28IA_agriculturalexpl80kear%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Agricultural_explorations_in_Algeria_%28IA_agriculturalexpl80kear%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "title": "Agricultural explorations in Algeria (IA agriculturalexpl80kear).pdf",
+        "photographer": "<div class=\"fn value\">\n<dl><dd>Kearney, Thomas H. (Thomas Henry), 1874-1956</dd>\n<dd>Means, Thomas H. (Thomas Herbert), 1875-1965</dd>\n<dd>United States. Bureau of Plant Industry</dd></dl></div>",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "Wikimedia Commons",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File%3AAgricultural_explorations_in_Algeria_(IA_agriculturalexpl80kear).pdf"
+      }
+    ],
+    "source": "Wikimedia Commons"
+  }
 }

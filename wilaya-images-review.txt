@@ -1,0 +1,69 @@
+﻿Number	Wilaya	Search term	Result
+01	أدرار	Adrar	No confidently matching file title found
+02	الشلف	Chlef	No confidently matching file title found
+04	أم البواقي	Oum El Bouaghi	No confidently matching file title found
+05	باتنة	Batna	The remote server returned an error: (429) Too Many Requests.
+06	بجاية	Bejaia	The remote server returned an error: (429) Too Many Requests.
+07	بسكرة	Biskra	The remote server returned an error: (429) Too Many Requests.
+08	بشار	Bechar	The remote server returned an error: (429) Too Many Requests.
+09	البليدة	Blida	The remote server returned an error: (429) Too Many Requests.
+10	البويرة	Bouira	The remote server returned an error: (429) Too Many Requests.
+11	تمنراست	Tamanrasset	The remote server returned an error: (429) Too Many Requests.
+12	تبسة	Tebessa	The remote server returned an error: (429) Too Many Requests.
+13	تلمسان	Tlemcen	The remote server returned an error: (429) Too Many Requests.
+14	تيارت	Tiaret	The remote server returned an error: (429) Too Many Requests.
+15	تيزي وزو	Tizi Ouzou	The remote server returned an error: (429) Too Many Requests.
+16	الجزائر	Algiers	The remote server returned an error: (429) Too Many Requests.
+17	الجلفة	Djelfa	The remote server returned an error: (429) Too Many Requests.
+18	جيجل	Jijel	The remote server returned an error: (429) Too Many Requests.
+19	سطيف	Setif	The remote server returned an error: (429) Too Many Requests.
+20	سعيدة	Saida	The remote server returned an error: (429) Too Many Requests.
+21	سكيكدة	Skikda	The remote server returned an error: (429) Too Many Requests.
+22	سيدي بلعباس	Sidi Bel Abbes	The remote server returned an error: (429) Too Many Requests.
+23	عنابة	Annaba	The remote server returned an error: (429) Too Many Requests.
+24	قالمة	Guelma	The remote server returned an error: (429) Too Many Requests.
+25	قسنطينة	Constantine	The remote server returned an error: (429) Too Many Requests.
+26	المدية	Medea	The remote server returned an error: (429) Too Many Requests.
+27	مستغانم	Mostaganem	The remote server returned an error: (429) Too Many Requests.
+28	المسيلة	M'Sila	The remote server returned an error: (429) Too Many Requests.
+29	معسكر	Mascara	The remote server returned an error: (429) Too Many Requests.
+30	ورقلة	Ouargla	The remote server returned an error: (429) Too Many Requests.
+31	وهران	Oran	The remote server returned an error: (429) Too Many Requests.
+32	البيض	El Bayadh	The remote server returned an error: (429) Too Many Requests.
+33	إليزي	Illizi	The remote server returned an error: (429) Too Many Requests.
+34	برج بوعريريج	Bordj Bou Arreridj	The remote server returned an error: (429) Too Many Requests.
+35	بومرداس	Boumerdes	The remote server returned an error: (429) Too Many Requests.
+36	الطارف	El Tarf	The remote server returned an error: (429) Too Many Requests.
+37	تندوف	Tindouf	The remote server returned an error: (429) Too Many Requests.
+38	تيسمسيلت	Tissemsilt	The remote server returned an error: (429) Too Many Requests.
+39	الوادي	El Oued	The remote server returned an error: (429) Too Many Requests.
+40	خنشلة	Khenchela	The remote server returned an error: (429) Too Many Requests.
+41	سوق أهراس	Souk Ahras	The remote server returned an error: (429) Too Many Requests.
+42	تيبازة	Tipaza	The remote server returned an error: (429) Too Many Requests.
+43	ميلة	Mila	The remote server returned an error: (429) Too Many Requests.
+44	عين الدفلى	Ain Defla	The remote server returned an error: (429) Too Many Requests.
+45	النعامة	Naama	The remote server returned an error: (429) Too Many Requests.
+46	عين تموشنت	Ain Temouchent	The remote server returned an error: (429) Too Many Requests.
+47	غرداية	Ghardaia	The remote server returned an error: (429) Too Many Requests.
+48	غليزان	Relizane	The remote server returned an error: (429) Too Many Requests.
+49	تيميمون	Timimoun	The remote server returned an error: (429) Too Many Requests.
+50	برج باجي مختار	Bordj Badji Mokhtar	The remote server returned an error: (429) Too Many Requests.
+51	أولاد جلال	Ouled Djellal	The remote server returned an error: (429) Too Many Requests.
+52	بني عباس	Beni Abbes	The remote server returned an error: (429) Too Many Requests.
+53	عين صالح	In Salah	The remote server returned an error: (429) Too Many Requests.
+54	عين قزام	In Guezzam	The remote server returned an error: (429) Too Many Requests.
+55	تقرت	Touggourt	The remote server returned an error: (429) Too Many Requests.
+56	جانت	Djanet	The remote server returned an error: (429) Too Many Requests.
+57	المغير	El M'Ghair	The remote server returned an error: (429) Too Many Requests.
+58	المنيعة	El Menia	The remote server returned an error: (429) Too Many Requests.
+59	أفلو	Aflou	The remote server returned an error: (429) Too Many Requests.
+60	بريكة	Barika	The remote server returned an error: (429) Too Many Requests.
+61	القنطرة	El Kantara	The remote server returned an error: (429) Too Many Requests.
+62	بئر العاتر	Bir El Ater	The remote server returned an error: (429) Too Many Requests.
+63	العريشة	El Aricha	The remote server returned an error: (429) Too Many Requests.
+64	قصر الشلالة	Ksar Chellala	The remote server returned an error: (429) Too Many Requests.
+65	عين وسارة	Ain Oussera	The remote server returned an error: (429) Too Many Requests.
+66	مسعد	Messaad	The remote server returned an error: (429) Too Many Requests.
+67	قصر البخاري	Ksar El Boukhari	The remote server returned an error: (429) Too Many Requests.
+68	بوسعادة	Bou Saada	The remote server returned an error: (429) Too Many Requests.
+69	الأبيض سيدي الشيخ	El Abiodh Sidi Cheikh	The remote server returned an error: (429) Too Many Requests.

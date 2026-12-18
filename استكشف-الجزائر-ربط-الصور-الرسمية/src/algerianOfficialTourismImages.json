@@ -1,0 +1,110 @@
+{
+  "الجزائر": {
+    "wilaya": "الجزائر",
+    "subject": "الجزائر العاصمة",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/tour.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "غيليزان": {
+    "wilaya": "غيليزان",
+    "subject": "غيليزان",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/Relizane.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "ميلة": {
+    "wilaya": "ميلة",
+    "subject": "ميلة",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/12/mila-400x576.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "معسكر": {
+    "wilaya": "معسكر",
+    "subject": "معسكر",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/mascara.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "الأغواط": {
+    "wilaya": "الأغواط",
+    "subject": "الأغواط",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/laghouat-scaled.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "المسيلة": {
+    "wilaya": "المسيلة",
+    "subject": "قلعة بني حماد",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/klaa-bni-hammed.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "جيجل": {
+    "wilaya": "جيجل",
+    "subject": "جيجل",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/jijel-scaled.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "بجاية": {
+    "wilaya": "بجاية",
+    "subject": "بجاية",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/bejaia-scaled.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "بشار": {
+    "wilaya": "بشار",
+    "subject": "بشار",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/bechar.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "غرداية": {
+    "wilaya": "غرداية",
+    "subject": "غرداية",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/Gherdaia-scaled.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "عنابة": {
+    "wilaya": "عنابة",
+    "subject": "عنابة",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/ANNABA.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  },
+  "جانت": {
+    "wilaya": "جانت",
+    "subject": "جانت",
+    "imageUrl": "https://www.mta.gov.dz/wp-content/uploads/2020/07/Djanet.jpg",
+    "sourceUrl": "https://www.mta.gov.dz/مكتبة/",
+    "sourceName": "وزارة السياحة والصناعة التقليدية الجزائرية",
+    "rightsStatus": "permission_required",
+    "credit": "وزارة السياحة والصناعة التقليدية الجزائرية"
+  }
+}
