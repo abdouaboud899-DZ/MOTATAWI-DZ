@@ -695,6 +695,9 @@ export default function Profile({
   const [followed, setFollowed] = useState(false)
   const [contactLoading, setContactLoading] = useState(false)
   const [contactActionLoading, setContactActionLoading] = useState(false)  
+  const isOwner = Boolean(
+    user?.id && profile?.id && user.id === profile.id
+  )
   const [pointsWallet, setPointsWallet] = useState(null)
 
   useEffect(() => {
@@ -724,12 +727,7 @@ export default function Profile({
   }, [profile?.id, isOwner])
 
   const isArabic = ar
-
-  const isOwner = Boolean(
-    user?.id && profile?.id && user.id === profile.id
-  )
-
-  const isAssociation = profile?.account_type === 'association'
+const isAssociation = profile?.account_type === 'association'
   const isVolunteer = profile?.account_type === 'volunteer'
 
   const verified =
