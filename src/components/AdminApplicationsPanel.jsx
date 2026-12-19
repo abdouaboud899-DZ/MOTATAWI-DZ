@@ -85,7 +85,7 @@ export default function AdminApplicationsPanel() {
           <span>الولاية: {a.opportunity?.wilaya || 'غير محددة'}</span>
           <span>الحالة الحالية: <strong>{statusText(a.status)}</strong></span>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <button disabled={saving === a.id || a.status === 'approved'} onClick={() => changeStatus(a.id, 'approved')} style={{ padding: '8px 14px', border: 0, borderRadius: '7px', background: '#15803d', color: '#fff', cursor: 'pointer' }}>قبول الطلب</button>
+            <button disabled={saving === a.id || a.status === 'accepted'} onClick={() => changeStatus(a.id, 'accepted')} style={{ padding: '8px 14px', border: 0, borderRadius: '7px', background: '#15803d', color: '#fff', cursor: 'pointer' }}>قبول الطلب</button>
             <button disabled={saving === a.id || a.status === 'rejected'} onClick={() => changeStatus(a.id, 'rejected')} style={{ padding: '8px 14px', border: 0, borderRadius: '7px', background: '#dc2626', color: '#fff', cursor: 'pointer' }}>رفض الطلب</button>
             {saving === a.id && <span>جارٍ الحفظ...</span>}
           </div>
