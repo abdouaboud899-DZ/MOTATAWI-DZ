@@ -1056,6 +1056,7 @@ export default function DzIndependentPages({
       {/* Mobile Bottom Navigation Bar */}
       <nav className="dz-mobile-bottom-bar" aria-label={'\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0633\u0631\u064a\u0639'}>
         {[
+          { key: 'rewards', label: 'المكافآت', icon: '🎁' },
           { key: 'settings', label: '\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a', icon: '\u2699\uFE0F' },
           { key: 'messages', label: '\u0627\u0644\u0631\u0633\u0627\u0626\u0644', icon: '\u2709\uFE0F' },
           { key: 'home', label: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', icon: '\uD83C\uDFE0' },
