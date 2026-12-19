@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, lazy, Suspense } from 'react'
 import './App.css'
 import { supabase } from './supabase'
 import DzAppShell from './components/DzAppShell'
 import DzMainHomeDashboard from './components/DzMainHomeDashboard'
 import DzIndependentPages from './components/DzIndependentPages'
-import DiscoverAlgeria from './DiscoverAlgeria'
+const DiscoverAlgeria = lazy(() => import('./DiscoverAlgeria.jsx'));
 import DzImageLoginOverlay from './components/DzImageLoginOverlay'
 import { useLivePlatformStats } from './components/useLivePlatformStats'
 import './components/DzAppShell.css'
@@ -272,7 +272,7 @@ export default function App() {
           isAuthenticated={isAuthenticated}
         />
       ) : currentPage === 'discover' ? (
-        <DiscoverAlgeria ar={lang === 'ar'} />
+        <Suspense fallback={<div className="loading-state">جاري التحميل...</div>}><DiscoverAlgeria ar={lang === 'ar'} /></Suspense>
       ) : (
         <DzIndependentPages
           key={currentPage}
