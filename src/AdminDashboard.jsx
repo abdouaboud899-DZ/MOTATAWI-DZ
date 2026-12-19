@@ -1,45 +1,45 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+﻿import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from './supabase'
 import './AdminDashboard.css'
 import RewardsStore from './components/RewardsStore'
 
 const PERMISSIONS = [
-  { key: 'users.manage', ar: 'إدارة المستخدمين', en: 'Manage users', group: 'users' },
-  { key: 'associations.review', ar: 'مراجعة واعتماد الجمعيات', en: 'Review associations', group: 'associations' },
-  { key: 'opportunities.manage', ar: 'إدارة فرص التطوع', en: 'Manage opportunities', group: 'volunteering' },
-  { key: 'community.moderate', ar: 'مراجعة منشورات المجتمع', en: 'Moderate community', group: 'community' },
-  { key: 'memory.moderate', ar: 'مراجعة ذاكرة التطوع', en: 'Moderate volunteer memories', group: 'memory' },
-  { key: 'reports.manage', ar: 'معالجة البلاغات', en: 'Manage reports', group: 'reports' },
-  { key: 'subscriptions.manage', ar: 'إدارة الاشتراكات', en: 'Manage subscriptions', group: 'finance' },
-  { key: 'financial.view', ar: 'عرض التقارير المالية', en: 'View financial reports', group: 'finance' },
-  { key: 'analytics.view', ar: 'عرض الإحصائيات', en: 'View analytics', group: 'analytics' },
-  { key: 'notifications.manage', ar: 'إدارة الإشعارات', en: 'Manage notifications', group: 'settings' },
-  { key: 'settings.manage', ar: 'إدارة إعدادات المنصة', en: 'Manage platform settings', group: 'settings' }
+  { key: 'users.manage', ar: 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ†', en: 'Manage users', group: 'users' },
+  { key: 'associations.review', ar: 'Ù…Ø±Ø§Ø¬Ø¹Ø© ÙˆØ§Ø¹ØªÙ…Ø§Ø¯ Ø§Ù„Ø¬Ù…Ø¹ÙŠØ§Øª', en: 'Review associations', group: 'associations' },
+  { key: 'opportunities.manage', ar: 'Ø¥Ø¯Ø§Ø±Ø© ÙØ±Øµ Ø§Ù„ØªØ·ÙˆØ¹', en: 'Manage opportunities', group: 'volunteering' },
+  { key: 'community.moderate', ar: 'Ù…Ø±Ø§Ø¬Ø¹Ø© Ù…Ù†Ø´ÙˆØ±Ø§Øª Ø§Ù„Ù…Ø¬ØªÙ…Ø¹', en: 'Moderate community', group: 'community' },
+  { key: 'memory.moderate', ar: 'Ù…Ø±Ø§Ø¬Ø¹Ø© Ø°Ø§ÙƒØ±Ø© Ø§Ù„ØªØ·ÙˆØ¹', en: 'Moderate volunteer memories', group: 'memory' },
+  { key: 'reports.manage', ar: 'Ù…Ø¹Ø§Ù„Ø¬Ø© Ø§Ù„Ø¨Ù„Ø§ØºØ§Øª', en: 'Manage reports', group: 'reports' },
+  { key: 'subscriptions.manage', ar: 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª', en: 'Manage subscriptions', group: 'finance' },
+  { key: 'financial.view', ar: 'Ø¹Ø±Ø¶ Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ± Ø§Ù„Ù…Ø§Ù„ÙŠØ©', en: 'View financial reports', group: 'finance' },
+  { key: 'analytics.view', ar: 'Ø¹Ø±Ø¶ Ø§Ù„Ø¥Ø­ØµØ§Ø¦ÙŠØ§Øª', en: 'View analytics', group: 'analytics' },
+  { key: 'notifications.manage', ar: 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª', en: 'Manage notifications', group: 'settings' },
+  { key: 'settings.manage', ar: 'Ø¥Ø¯Ø§Ø±Ø© Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù…Ù†ØµØ©', en: 'Manage platform settings', group: 'settings' }
 ]
 
 const STAT_LABELS = {
   ar: {
-    total_profiles: 'إجمالي الحسابات',
-    volunteers_count: 'عدد المتطوعين',
-    associations_total: 'إجمالي الجمعيات',
-    associations_approved: 'الجمعيات المعتمدة',
-    associations_pending: 'الجمعيات قيد المراجعة',
-    opportunities_total: 'إجمالي الفرص التطوعية',
-    opportunities_open: 'الفرص المفتوحة',
-    opportunities_closed: 'الفرص المغلقة',
-    applications_total: 'إجمالي طلبات التطوع',
-    applications_accepted: 'الطلبات المقبولة',
-    applications_pending: 'الطلبات قيد الانتظار',
-    posts_total: 'منشورات المجتمع',
-    comments_total: 'تعليقات المجتمع',
-    likes_total: 'إعجابات المنشورات',
-    memory_albums_total: 'ألبومات ذاكرة التطوع',
-    memory_media_total: 'وسائط ذاكرة التطوع',
-    reports_pending: 'البلاغات المفتوحة',
-    subscriptions_active: 'الاشتراكات النشطة',
-    revenue_active_dzd: 'إيرادات الاشتراكات النشطة (د.ج)',
-    audit_logs_total: 'سجلات العمليات الإدارية',
-    generated_at: 'وقت التوليد'
+    total_profiles: 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª',
+    volunteers_count: 'Ø¹Ø¯Ø¯ Ø§Ù„Ù…ØªØ·ÙˆØ¹ÙŠÙ†',
+    associations_total: 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¬Ù…Ø¹ÙŠØ§Øª',
+    associations_approved: 'Ø§Ù„Ø¬Ù…Ø¹ÙŠØ§Øª Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø©',
+    associations_pending: 'Ø§Ù„Ø¬Ù…Ø¹ÙŠØ§Øª Ù‚ÙŠØ¯ Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©',
+    opportunities_total: 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„ÙØ±Øµ Ø§Ù„ØªØ·ÙˆØ¹ÙŠØ©',
+    opportunities_open: 'Ø§Ù„ÙØ±Øµ Ø§Ù„Ù…ÙØªÙˆØ­Ø©',
+    opportunities_closed: 'Ø§Ù„ÙØ±Øµ Ø§Ù„Ù…ØºÙ„Ù‚Ø©',
+    applications_total: 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø·Ù„Ø¨Ø§Øª Ø§Ù„ØªØ·ÙˆØ¹',
+    applications_accepted: 'Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ù…Ù‚Ø¨ÙˆÙ„Ø©',
+    applications_pending: 'Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ù‚ÙŠØ¯ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±',
+    posts_total: 'Ù…Ù†Ø´ÙˆØ±Ø§Øª Ø§Ù„Ù…Ø¬ØªÙ…Ø¹',
+    comments_total: 'ØªØ¹Ù„ÙŠÙ‚Ø§Øª Ø§Ù„Ù…Ø¬ØªÙ…Ø¹',
+    likes_total: 'Ø¥Ø¹Ø¬Ø§Ø¨Ø§Øª Ø§Ù„Ù…Ù†Ø´ÙˆØ±Ø§Øª',
+    memory_albums_total: 'Ø£Ù„Ø¨ÙˆÙ…Ø§Øª Ø°Ø§ÙƒØ±Ø© Ø§Ù„ØªØ·ÙˆØ¹',
+    memory_media_total: 'ÙˆØ³Ø§Ø¦Ø· Ø°Ø§ÙƒØ±Ø© Ø§Ù„ØªØ·ÙˆØ¹',
+    reports_pending: 'Ø§Ù„Ø¨Ù„Ø§ØºØ§Øª Ø§Ù„Ù…ÙØªÙˆØ­Ø©',
+    subscriptions_active: 'Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª Ø§Ù„Ù†Ø´Ø·Ø©',
+    revenue_active_dzd: 'Ø¥ÙŠØ±Ø§Ø¯Ø§Øª Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª Ø§Ù„Ù†Ø´Ø·Ø© (Ø¯.Ø¬)',
+    audit_logs_total: 'Ø³Ø¬Ù„Ø§Øª Ø§Ù„Ø¹Ù…Ù„ÙŠØ§Øª Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠØ©',
+    generated_at: 'ÙˆÙ‚Øª Ø§Ù„ØªÙˆÙ„ÙŠØ¯'
   },
   en: {
     total_profiles: 'Total profiles',
@@ -68,30 +68,30 @@ const STAT_LABELS = {
 
 const LABELS = {
   ar: {
-    title: 'لوحة المدير العام', subtitle: 'مركز التحكم في منصة متطوع DZ',
-    overview: 'نظرة عامة', managers: 'المديرون والصلاحيات', audit: 'سجل العمليات',
-    back: 'العودة إلى التطبيق', refresh: 'تحديث البيانات', loading: 'جارٍ تحميل بيانات الإدارة...',
-    loadError: 'تعذر تحميل بيانات الإدارة: ', noData: 'لا توجد بيانات للعرض حالياً.',
-    activeAdmins: 'المديرون النشطون', auditCount: 'العمليات المسجلة',
-    searchUsers: 'البحث عن حساب لإضافته مديراً مساعداً', searchPlaceholder: 'اكتب الاسم أو الولاية...',
-    search: 'بحث', searching: 'جارٍ البحث...', choose: 'اختيار', selected: 'الحساب المختار',
-    permissions: 'الصلاحيات الممنوحة', save: 'حفظ صلاحيات المدير', saving: 'جارٍ الحفظ...',
-    adminsList: 'قائمة المديرين', superAdmin: 'مدير عام', admin: 'مدير مساعد', active: 'نشط', inactive: 'موقوف',
-    suspend: 'إيقاف', activate: 'إعادة التفعيل', cannotChangeSuper: 'لا يمكن تعديل حساب المدير العام من هنا.',
-    noAdmins: 'لا يوجد مديرون مساعدين بعد.', confirmSuspend: 'هل تريد إيقاف هذا المدير المساعد؟',
-    saved: 'تم حفظ صلاحيات المدير بنجاح.', statusSaved: 'تم تحديث حالة المدير.',
-    auditEmpty: 'لا توجد عمليات مسجلة بعد.', action: 'العملية', target: 'العنصر المستهدف', date: 'التاريخ',
-    actor: 'منفذ العملية', details: 'التفاصيل', users: 'المستخدمون', associations: 'الجمعيات',
-    volunteering: 'التطوع والفرص', community: 'المجتمع', memory: 'ذاكرة التطوع', reports: 'البلاغات',
-    finance: 'الاشتراكات والمالية', analytics: 'الإحصائيات', settings: 'الإعدادات',
-    chooseHint: 'اختر حساباً موجوداً في المنصة، ثم حدد الصلاحيات التي تريد منحها له.',
-    noMatches: 'لم نعثر على حساب مطابق.', accountType: 'نوع الحساب', wilaya: 'الولاية',
-    volunteer: 'متطوع', association: 'جمعية', unknown: 'غير محدد', saveError: 'تعذر حفظ الصلاحيات: ',
-    actionError: 'تعذر تنفيذ العملية: ', onlyExisting: 'يمكن إضافة حساب موجود ومُنشأ مسبقاً في المنصة.',
-    notAdmin: 'لا تملك صلاحية الوصول إلى لوحة الإدارة.',
-    modulesTitle: 'أقسام المنصة', modulesHint: 'اضغط على أي قسم مفعّل للتحكم المباشر في سجلات المنصة وإجراءاتها.',
-    ready: 'نظام الصلاحيات وسجل التدقيق جاهزان', pending: 'قيد الربط', activeModule: 'مفعّل',
-    exportReport: 'توليد وتصدير تقرير JSON'
+    title: 'Ù„ÙˆØ­Ø© Ø§Ù„Ù…Ø¯ÙŠØ± Ø§Ù„Ø¹Ø§Ù…', subtitle: 'Ù…Ø±ÙƒØ² Ø§Ù„ØªØ­ÙƒÙ… ÙÙŠ Ù…Ù†ØµØ© Ù…ØªØ·ÙˆØ¹ DZ',
+    overview: 'Ù†Ø¸Ø±Ø© Ø¹Ø§Ù…Ø©', managers: 'Ø§Ù„Ù…Ø¯ÙŠØ±ÙˆÙ† ÙˆØ§Ù„ØµÙ„Ø§Ø­ÙŠØ§Øª', audit: 'Ø³Ø¬Ù„ Ø§Ù„Ø¹Ù…Ù„ÙŠØ§Øª',
+    back: 'Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚', refresh: 'ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª', loading: 'Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©...',
+    loadError: 'ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©: ', noData: 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª Ù„Ù„Ø¹Ø±Ø¶ Ø­Ø§Ù„ÙŠØ§Ù‹.',
+    activeAdmins: 'Ø§Ù„Ù…Ø¯ÙŠØ±ÙˆÙ† Ø§Ù„Ù†Ø´Ø·ÙˆÙ†', auditCount: 'Ø§Ù„Ø¹Ù…Ù„ÙŠØ§Øª Ø§Ù„Ù…Ø³Ø¬Ù„Ø©',
+    searchUsers: 'Ø§Ù„Ø¨Ø­Ø« Ø¹Ù† Ø­Ø³Ø§Ø¨ Ù„Ø¥Ø¶Ø§ÙØªÙ‡ Ù…Ø¯ÙŠØ±Ø§Ù‹ Ù…Ø³Ø§Ø¹Ø¯Ø§Ù‹', searchPlaceholder: 'Ø§ÙƒØªØ¨ Ø§Ù„Ø§Ø³Ù… Ø£Ùˆ Ø§Ù„ÙˆÙ„Ø§ÙŠØ©...',
+    search: 'Ø¨Ø­Ø«', searching: 'Ø¬Ø§Ø±Ù Ø§Ù„Ø¨Ø­Ø«...', choose: 'Ø§Ø®ØªÙŠØ§Ø±', selected: 'Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ù…Ø®ØªØ§Ø±',
+    permissions: 'Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ§Øª Ø§Ù„Ù…Ù…Ù†ÙˆØ­Ø©', save: 'Ø­ÙØ¸ ØµÙ„Ø§Ø­ÙŠØ§Øª Ø§Ù„Ù…Ø¯ÙŠØ±', saving: 'Ø¬Ø§Ø±Ù Ø§Ù„Ø­ÙØ¸...',
+    adminsList: 'Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…Ø¯ÙŠØ±ÙŠÙ†', superAdmin: 'Ù…Ø¯ÙŠØ± Ø¹Ø§Ù…', admin: 'Ù…Ø¯ÙŠØ± Ù…Ø³Ø§Ø¹Ø¯', active: 'Ù†Ø´Ø·', inactive: 'Ù…ÙˆÙ‚ÙˆÙ',
+    suspend: 'Ø¥ÙŠÙ‚Ø§Ù', activate: 'Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„ØªÙØ¹ÙŠÙ„', cannotChangeSuper: 'Ù„Ø§ ÙŠÙ…ÙƒÙ† ØªØ¹Ø¯ÙŠÙ„ Ø­Ø³Ø§Ø¨ Ø§Ù„Ù…Ø¯ÙŠØ± Ø§Ù„Ø¹Ø§Ù… Ù…Ù† Ù‡Ù†Ø§.',
+    noAdmins: 'Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ù…Ø¯ÙŠØ±ÙˆÙ† Ù…Ø³Ø§Ø¹Ø¯ÙŠÙ† Ø¨Ø¹Ø¯.', confirmSuspend: 'Ù‡Ù„ ØªØ±ÙŠØ¯ Ø¥ÙŠÙ‚Ø§Ù Ù‡Ø°Ø§ Ø§Ù„Ù…Ø¯ÙŠØ± Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯ØŸ',
+    saved: 'ØªÙ… Ø­ÙØ¸ ØµÙ„Ø§Ø­ÙŠØ§Øª Ø§Ù„Ù…Ø¯ÙŠØ± Ø¨Ù†Ø¬Ø§Ø­.', statusSaved: 'ØªÙ… ØªØ­Ø¯ÙŠØ« Ø­Ø§Ù„Ø© Ø§Ù„Ù…Ø¯ÙŠØ±.',
+    auditEmpty: 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¹Ù…Ù„ÙŠØ§Øª Ù…Ø³Ø¬Ù„Ø© Ø¨Ø¹Ø¯.', action: 'Ø§Ù„Ø¹Ù…Ù„ÙŠØ©', target: 'Ø§Ù„Ø¹Ù†ØµØ± Ø§Ù„Ù…Ø³ØªÙ‡Ø¯Ù', date: 'Ø§Ù„ØªØ§Ø±ÙŠØ®',
+    actor: 'Ù…Ù†ÙØ° Ø§Ù„Ø¹Ù…Ù„ÙŠØ©', details: 'Ø§Ù„ØªÙØ§ØµÙŠÙ„', users: 'Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙˆÙ†', associations: 'Ø§Ù„Ø¬Ù…Ø¹ÙŠØ§Øª',
+    volunteering: 'Ø§Ù„ØªØ·ÙˆØ¹ ÙˆØ§Ù„ÙØ±Øµ', community: 'Ø§Ù„Ù…Ø¬ØªÙ…Ø¹', memory: 'Ø°Ø§ÙƒØ±Ø© Ø§Ù„ØªØ·ÙˆØ¹', reports: 'Ø§Ù„Ø¨Ù„Ø§ØºØ§Øª',
+    finance: 'Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª ÙˆØ§Ù„Ù…Ø§Ù„ÙŠØ©', analytics: 'Ø§Ù„Ø¥Ø­ØµØ§Ø¦ÙŠØ§Øª', settings: 'Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª',
+    chooseHint: 'Ø§Ø®ØªØ± Ø­Ø³Ø§Ø¨Ø§Ù‹ Ù…ÙˆØ¬ÙˆØ¯Ø§Ù‹ ÙÙŠ Ø§Ù„Ù…Ù†ØµØ©ØŒ Ø«Ù… Ø­Ø¯Ø¯ Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ§Øª Ø§Ù„ØªÙŠ ØªØ±ÙŠØ¯ Ù…Ù†Ø­Ù‡Ø§ Ù„Ù‡.',
+    noMatches: 'Ù„Ù… Ù†Ø¹Ø«Ø± Ø¹Ù„Ù‰ Ø­Ø³Ø§Ø¨ Ù…Ø·Ø§Ø¨Ù‚.', accountType: 'Ù†ÙˆØ¹ Ø§Ù„Ø­Ø³Ø§Ø¨', wilaya: 'Ø§Ù„ÙˆÙ„Ø§ÙŠØ©',
+    volunteer: 'Ù…ØªØ·ÙˆØ¹', association: 'Ø¬Ù…Ø¹ÙŠØ©', unknown: 'ØºÙŠØ± Ù…Ø­Ø¯Ø¯', saveError: 'ØªØ¹Ø°Ø± Ø­ÙØ¸ Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ§Øª: ',
+    actionError: 'ØªØ¹Ø°Ø± ØªÙ†ÙÙŠØ° Ø§Ù„Ø¹Ù…Ù„ÙŠØ©: ', onlyExisting: 'ÙŠÙ…ÙƒÙ† Ø¥Ø¶Ø§ÙØ© Ø­Ø³Ø§Ø¨ Ù…ÙˆØ¬ÙˆØ¯ ÙˆÙ…ÙÙ†Ø´Ø£ Ù…Ø³Ø¨Ù‚Ø§Ù‹ ÙÙŠ Ø§Ù„Ù…Ù†ØµØ©.',
+    notAdmin: 'Ù„Ø§ ØªÙ…Ù„Ùƒ ØµÙ„Ø§Ø­ÙŠØ© Ø§Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ù„ÙˆØ­Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©.',
+    modulesTitle: 'Ø£Ù‚Ø³Ø§Ù… Ø§Ù„Ù…Ù†ØµØ©', modulesHint: 'Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø£ÙŠ Ù‚Ø³Ù… Ù…ÙØ¹Ù‘Ù„ Ù„Ù„ØªØ­ÙƒÙ… Ø§Ù„Ù…Ø¨Ø§Ø´Ø± ÙÙŠ Ø³Ø¬Ù„Ø§Øª Ø§Ù„Ù…Ù†ØµØ© ÙˆØ¥Ø¬Ø±Ø§Ø¡Ø§ØªÙ‡Ø§.',
+    ready: 'Ù†Ø¸Ø§Ù… Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ§Øª ÙˆØ³Ø¬Ù„ Ø§Ù„ØªØ¯Ù‚ÙŠÙ‚ Ø¬Ø§Ù‡Ø²Ø§Ù†', pending: 'Ù‚ÙŠØ¯ Ø§Ù„Ø±Ø¨Ø·', activeModule: 'Ù…ÙØ¹Ù‘Ù„',
+    exportReport: 'ØªÙˆÙ„ÙŠØ¯ ÙˆØªØµØ¯ÙŠØ± ØªÙ‚Ø±ÙŠØ± JSON'
   },
   en: {
     title: 'Super Admin Dashboard', subtitle: 'Motatawi DZ platform control center',
@@ -122,15 +122,15 @@ const LABELS = {
 }
 
 const MODULES = [
-  { key: 'users', icon: '👥', permission: 'users.manage', enabled: true },
-  { key: 'associations', icon: '🏢', permission: 'associations.review', enabled: true },
-  { key: 'volunteering', icon: '🤝', permission: 'opportunities.manage', enabled: true },
-  { key: 'community', icon: '💬', permission: 'community.moderate', enabled: true },
-  { key: 'memory', icon: '🖼️', permission: 'memory.moderate', enabled: true },
-  { key: 'reports', icon: '🚩', permission: 'reports.manage', enabled: true },
-  { key: 'finance', icon: '💳', permission: 'subscriptions.manage', enabled: true },
-  { key: 'analytics', icon: '📊', permission: 'analytics.view', enabled: true },
-  { key: 'settings', icon: '⚙️', permission: 'settings.manage', enabled: true }
+  { key: 'users', icon: 'ðŸ‘¥', permission: 'users.manage', enabled: true },
+  { key: 'associations', icon: 'ðŸ¢', permission: 'associations.review', enabled: true },
+  { key: 'volunteering', icon: 'ðŸ¤', permission: 'opportunities.manage', enabled: true },
+  { key: 'community', icon: 'ðŸ’¬', permission: 'community.moderate', enabled: true },
+  { key: 'memory', icon: 'ðŸ–¼ï¸', permission: 'memory.moderate', enabled: true },
+  { key: 'reports', icon: 'ðŸš©', permission: 'reports.manage', enabled: true },
+  { key: 'finance', icon: 'ðŸ’³', permission: 'subscriptions.manage', enabled: true },
+  { key: 'analytics', icon: 'ðŸ“Š', permission: 'analytics.view', enabled: true },
+  { key: 'settings', icon: 'âš™ï¸', permission: 'settings.manage', enabled: true }
 ]
 
 export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar = true, onBack }) {
@@ -317,7 +317,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
     event?.preventDefault()
     const term = searchTerm.trim()
     if (term.length < 2) {
-      setError(ar ? 'أدخل حرفين على الأقل للبحث.' : 'Enter at least two characters to search.')
+      setError(ar ? 'Ø£Ø¯Ø®Ù„ Ø­Ø±ÙÙŠÙ† Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„ Ù„Ù„Ø¨Ø­Ø«.' : 'Enter at least two characters to search.')
       return
     }
     setSearching(true)
@@ -410,8 +410,8 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
 
       setNotice(
         nextStatus === 'approved'
-          ? (ar ? 'تم اعتماد الجمعية بنجاح.' : 'Association approved successfully.')
-          : (ar ? 'تم تحديث حالة الجمعية إلى مرفوضة.' : 'Association marked as rejected.')
+          ? (ar ? 'ØªÙ… Ø§Ø¹ØªÙ…Ø§Ø¯ Ø§Ù„Ø¬Ù…Ø¹ÙŠØ© Ø¨Ù†Ø¬Ø§Ø­.' : 'Association approved successfully.')
+          : (ar ? 'ØªÙ… ØªØ­Ø¯ÙŠØ« Ø­Ø§Ù„Ø© Ø§Ù„Ø¬Ù…Ø¹ÙŠØ© Ø¥Ù„Ù‰ Ù…Ø±ÙÙˆØ¶Ø©.' : 'Association marked as rejected.')
       )
       await loadAdminData()
     } catch (err) {
@@ -434,7 +434,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
       })
       if (rpcErr) throw rpcErr
 
-      setNotice(ar ? 'تم تحديث حالة الفرصة.' : 'Opportunity status updated.')
+      setNotice(ar ? 'ØªÙ… ØªØ­Ø¯ÙŠØ« Ø­Ø§Ù„Ø© Ø§Ù„ÙØ±ØµØ©.' : 'Opportunity status updated.')
       await loadAdminData()
     } catch (err) {
       setError(t.actionError + (err?.message || String(err)))
@@ -445,7 +445,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
 
   const deleteOpportunity = async (opp) => {
     if (!hasPerm('opportunities.manage')) return
-    if (!window.confirm(ar ? `هل تريد حذف الفرصة "${opp.title}"؟` : `Delete opportunity "${opp.title}"?`)) return
+    if (!window.confirm(ar ? `Ù‡Ù„ ØªØ±ÙŠØ¯ Ø­Ø°Ù Ø§Ù„ÙØ±ØµØ© "${opp.title}"ØŸ` : `Delete opportunity "${opp.title}"?`)) return
     setBusy(true)
     setError('')
     setNotice('')
@@ -455,7 +455,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
       })
       if (rpcErr) throw rpcErr
 
-      setNotice(ar ? 'تم حذف الفرصة.' : 'Opportunity deleted.')
+      setNotice(ar ? 'ØªÙ… Ø­Ø°Ù Ø§Ù„ÙØ±ØµØ©.' : 'Opportunity deleted.')
       await loadAdminData()
     } catch (err) {
       setError(t.actionError + (err?.message || String(err)))
@@ -466,14 +466,14 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
 
   const deletePostAdmin = async (post) => {
     if (!hasPerm('community.moderate')) return
-    if (!window.confirm(ar ? 'هل تريد حذف هذا المنشور؟' : 'Delete this post?')) return
+    if (!window.confirm(ar ? 'Ù‡Ù„ ØªØ±ÙŠØ¯ Ø­Ø°Ù Ù‡Ø°Ø§ Ø§Ù„Ù…Ù†Ø´ÙˆØ±ØŸ' : 'Delete this post?')) return
     setBusy(true)
     setError('')
     setNotice('')
     try {
       const { error: rpcErr } = await supabase.rpc('admin_delete_post', { p_post_id: post.id })
       if (rpcErr) throw rpcErr
-      setNotice(ar ? 'تم حذف المنشور.' : 'Post deleted.')
+      setNotice(ar ? 'ØªÙ… Ø­Ø°Ù Ø§Ù„Ù…Ù†Ø´ÙˆØ±.' : 'Post deleted.')
       await loadAdminData()
     } catch (err) {
       setError(t.actionError + (err?.message || String(err)))
@@ -484,14 +484,14 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
 
   const deleteAlbumAdmin = async (album) => {
     if (!hasPerm('memory.moderate')) return
-    if (!window.confirm(ar ? `هل تريد حذف الألبوم "${album.title || ''}"؟` : 'Delete this album?')) return
+    if (!window.confirm(ar ? `Ù‡Ù„ ØªØ±ÙŠØ¯ Ø­Ø°Ù Ø§Ù„Ø£Ù„Ø¨ÙˆÙ… "${album.title || ''}"ØŸ` : 'Delete this album?')) return
     setBusy(true)
     setError('')
     setNotice('')
     try {
       const { error: rpcErr } = await supabase.rpc('admin_delete_memory_album', { p_album_id: album.id })
       if (rpcErr) throw rpcErr
-      setNotice(ar ? 'تم حذف الألبوم.' : 'Album deleted.')
+      setNotice(ar ? 'ØªÙ… Ø­Ø°Ù Ø§Ù„Ø£Ù„Ø¨ÙˆÙ….' : 'Album deleted.')
       await loadAdminData()
     } catch (err) {
       setError(t.actionError + (err?.message || String(err)))
@@ -513,7 +513,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
       })
       if (rpcErr) throw rpcErr
 
-      setNotice(ar ? 'تم تحديث حالة البلاغ.' : 'Report status updated.')
+      setNotice(ar ? 'ØªÙ… ØªØ­Ø¯ÙŠØ« Ø­Ø§Ù„Ø© Ø§Ù„Ø¨Ù„Ø§Øº.' : 'Report status updated.')
       await loadAdminData()
     } catch (err) {
       setError(t.actionError + (err?.message || String(err)))
@@ -534,7 +534,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
       })
       if (rpcErr) throw rpcErr
 
-      setNotice(ar ? 'تم تحديث حالة الاشتراك.' : 'Subscription status updated.')
+      setNotice(ar ? 'ØªÙ… ØªØ­Ø¯ÙŠØ« Ø­Ø§Ù„Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ.' : 'Subscription status updated.')
       await loadAdminData()
     } catch (err) {
       setError(t.actionError + (err?.message || String(err)))
@@ -555,7 +555,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
       })
       if (rpcErr) throw rpcErr
 
-      setNotice(ar ? 'تم حفظ الإعداد بنجاح.' : 'Setting saved.')
+      setNotice(ar ? 'ØªÙ… Ø­ÙØ¸ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ Ø¨Ù†Ø¬Ø§Ø­.' : 'Setting saved.')
       await loadAdminData()
     } catch (err) {
       setError(t.actionError + (err?.message || String(err)))
@@ -577,12 +577,12 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
     try {
       parsed = JSON.parse(editingSettingText)
     } catch {
-      setError(ar ? 'صيغة JSON غير صحيحة، يرجى التحقق من الأقواس والفواصل.' : 'Invalid JSON syntax. Please check braces and commas.')
+      setError(ar ? 'ØµÙŠØºØ© JSON ØºÙŠØ± ØµØ­ÙŠØ­Ø©ØŒ ÙŠØ±Ø¬Ù‰ Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø£Ù‚ÙˆØ§Ø³ ÙˆØ§Ù„ÙÙˆØ§ØµÙ„.' : 'Invalid JSON syntax. Please check braces and commas.')
       return
     }
 
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      setError(ar ? 'يجب أن تكون القيمة كائن JSON صالحاً { ... }.' : 'Setting value must be a valid JSON object.')
+      setError(ar ? 'ÙŠØ¬Ø¨ Ø£Ù† ØªÙƒÙˆÙ† Ø§Ù„Ù‚ÙŠÙ…Ø© ÙƒØ§Ø¦Ù† JSON ØµØ§Ù„Ø­Ø§Ù‹ { ... }.' : 'Setting value must be a valid JSON object.')
       return
     }
 
@@ -598,7 +598,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
 
       setEditingSettingKey('')
       setEditingSettingText('')
-      setNotice(ar ? 'تم تحديث إعدادات القسم بنجاح.' : 'Setting value updated successfully.')
+      setNotice(ar ? 'ØªÙ… ØªØ­Ø¯ÙŠØ« Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù‚Ø³Ù… Ø¨Ù†Ø¬Ø§Ø­.' : 'Setting value updated successfully.')
       await loadAdminData()
     } catch (err) {
       setError(t.actionError + (err?.message || String(err)))
@@ -614,7 +614,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
       exported_by: user?.id || null,
       stats: platformStats,
       distribution_by_wilaya: usersList.reduce((acc, row) => {
-        const w = row.wilaya || (ar ? 'غير محدد' : 'Unknown')
+        const w = row.wilaya || (ar ? 'ØºÙŠØ± Ù…Ø­Ø¯Ø¯' : 'Unknown')
         acc[w] = (acc[w] || 0) + 1
         return acc
       }, {})
@@ -661,9 +661,9 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
   return (
     <div className="admin-shell" dir={ar ? 'rtl' : 'ltr'}>
       <header className="admin-header">
-        <div className="admin-brand-mark" aria-hidden="true">✦</div>
+        <div className="admin-brand-mark" aria-hidden="true">âœ¦</div>
         <div className="admin-heading">
-          <p className="admin-eyebrow">MOTATAWI DZ · CONTROL CENTER</p>
+          <p className="admin-eyebrow">MOTATAWI DZ Â· CONTROL CENTER</p>
           <h1>{t.title}</h1>
           <p>{t.subtitle}</p>
         </div>
@@ -674,19 +674,20 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
       </header>
 
       <div className="admin-body">
-        <nav className="admin-nav" aria-label={ar ? 'قائمة الإدارة' : 'Administration navigation'}>
-          <button className={section === 'overview' ? 'active' : ''} onClick={() => setSection('overview')} type="button">▦ {t.overview}</button>
-          {isSuperAdmin && <button className={section === 'managers' ? 'active' : ''} onClick={() => setSection('managers')} type="button">♙ {t.managers}</button>}
-          {hasPerm('users.manage') && <button className={section === 'users' ? 'active' : ''} onClick={() => setSection('users')} type="button">👥 {t.users}</button>}
-          {hasPerm('associations.review') && <button className={section === 'associations' ? 'active' : ''} onClick={() => setSection('associations')} type="button">🏢 {t.associations}</button>}
-          {hasPerm('opportunities.manage') && <button className={section === 'volunteering' ? 'active' : ''} onClick={() => setSection('volunteering')} type="button">🤝 {t.volunteering}</button>}
-          {hasPerm('community.moderate') && <button className={section === 'community' ? 'active' : ''} onClick={() => setSection('community')} type="button">💬 {t.community}</button>}
-          {hasPerm('memory.moderate') && <button className={section === 'memory' ? 'active' : ''} onClick={() => setSection('memory')} type="button">🖼️ {t.memory}</button>}
-          {hasPerm('reports.manage') && <button className={section === 'reports' ? 'active' : ''} onClick={() => setSection('reports')} type="button">🚩 {t.reports}</button>}
-          {(hasPerm('subscriptions.manage') || hasPerm('financial.view')) && <button className={section === 'finance' ? 'active' : ''} onClick={() => setSection('finance')} type="button">💳 {t.finance}</button>}
-          {hasPerm('analytics.view') && <button className={section === 'analytics' ? 'active' : ''} onClick={() => setSection('analytics')} type="button">📊 {t.analytics}</button>}
-          {hasPerm('settings.manage') && <button className={section === 'settings' ? 'active' : ''} onClick={() => setSection('settings')} type="button">⚙️ {t.settings}</button>}
-          <button className={section === 'audit' ? 'active' : ''} onClick={() => setSection('audit')} type="button">◷ {t.audit}</button>
+        <nav className="admin-nav" aria-label={ar ? 'Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©' : 'Administration navigation'}>
+          <button className={section === 'overview' ? 'active' : ''} onClick={() => setSection('overview')} type="button">â–¦ {t.overview}</button>
+          {isSuperAdmin && <button className={section === 'managers' ? 'active' : ''} onClick={() => setSection('managers')} type="button">â™™ {t.managers}</button>}
+          {hasPerm('users.manage') && <button className={section === 'users' ? 'active' : ''} onClick={() => setSection('users')} type="button">ðŸ‘¥ {t.users}</button>}
+          {hasPerm('associations.review') && <button className={section === 'associations' ? 'active' : ''} onClick={() => setSection('associations')} type="button">ðŸ¢ {t.associations}</button>}
+          {hasPerm('opportunities.manage') && <button className={section === 'volunteering' ? 'active' : ''} onClick={() => setSection('volunteering')} type="button">ðŸ¤ {t.volunteering}</button>}
+          {hasPerm('community.moderate') && <button className={section === 'community' ? 'active' : ''} onClick={() => setSection('community')} type="button">ðŸ’¬ {t.community}</button>}
+          {hasPerm('memory.moderate') && <button className={section === 'memory' ? 'active' : ''} onClick={() => setSection('memory')} type="button">ðŸ–¼ï¸ {t.memory}</button>}
+          {hasPerm('reports.manage') && <button className={section === 'reports' ? 'active' : ''} onClick={() => setSection('reports')} type="button">ðŸš© {t.reports}</button>}
+          {(hasPerm('subscriptions.manage') || hasPerm('financial.view')) && <button className={section === 'finance' ? 'active' : ''} onClick={() => setSection('finance')} type="button">ðŸ’³ {t.finance}</button>}
+          {hasPerm('analytics.view') && <button className={section === 'analytics' ? 'active' : ''} onClick={() => setSection('analytics')} type="button">ðŸ“Š {t.analytics}</button>}
+          {hasPerm('settings.manage') && <button className={section === 'settings' ? 'active' : ''} onClick={() => setSection('settings')} type="button">âš™ï¸ {t.settings}</button>}
+          {isSuperAdmin && <button className={section === 'rewards' ? 'active' : ''} onClick={() => setSection('rewards')} type="button">🎁 إدارة المكافآت والاستبدالات</button>}
+          <button className={section === 'audit' ? 'active' : ''} onClick={() => setSection('audit')} type="button">â—· {t.audit}</button>
         </nav>
 
         <main className="admin-content">
@@ -706,9 +707,9 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
               {section === 'overview' && (
                 <>
                   <div className="admin-stat-grid">
-                    <article className="admin-stat-card"><span>♙</span><div><strong>{activeAdmins}</strong><small>{t.activeAdmins}</small></div></article>
-                    <article className="admin-stat-card"><span>◷</span><div><strong>{auditLogs.length}</strong><small>{t.auditCount}</small></div></article>
-                    <article className="admin-stat-card"><span>✦</span><div><strong>{isSuperAdmin ? t.superAdmin : t.admin}</strong><small>{profile?.full_name || user.email || ''}</small></div></article>
+                    <article className="admin-stat-card"><span>â™™</span><div><strong>{activeAdmins}</strong><small>{t.activeAdmins}</small></div></article>
+                    <article className="admin-stat-card"><span>â—·</span><div><strong>{auditLogs.length}</strong><small>{t.auditCount}</small></div></article>
+                    <article className="admin-stat-card"><span>âœ¦</span><div><strong>{isSuperAdmin ? t.superAdmin : t.admin}</strong><small>{profile?.full_name || user.email || ''}</small></div></article>
                   </div>
                   <section className="admin-panel">
                     <div className="admin-panel-heading"><div><h3>{t.modulesTitle}</h3><p>{t.modulesHint}</p></div></div>
@@ -730,7 +731,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                       })}
                     </div>
                   </section>
-                  <div className="admin-ready-note">✓ {t.ready}</div>
+                  <div className="admin-ready-note">âœ“ {t.ready}</div>
                 </>
               )}
 
@@ -747,7 +748,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                       <div className="admin-search-results">
                         {searchResults.map(account => (
                           <article className="admin-user-result" key={account.id}>
-                            <div><strong>{account.full_name || t.unknown}</strong><small>{account.account_type === 'association' ? t.association : t.volunteer} · {account.wilaya || t.unknown}</small></div>
+                            <div><strong>{account.full_name || t.unknown}</strong><small>{account.account_type === 'association' ? t.association : t.volunteer} Â· {account.wilaya || t.unknown}</small></div>
                             <button type="button" className="admin-outline-button" onClick={() => selectAccount(account)}>{t.choose}</button>
                           </article>
                         ))}
@@ -756,7 +757,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                     {selectedUser && (
                       <div className="admin-permission-editor">
                         <h4>{t.selected}: {selectedUser.full_name}</h4>
-                        <p>{selectedUser.wilaya || t.unknown} · {selectedUser.account_type === 'association' ? t.association : t.volunteer}</p>
+                        <p>{selectedUser.wilaya || t.unknown} Â· {selectedUser.account_type === 'association' ? t.association : t.volunteer}</p>
                         <h4>{t.permissions}</h4>
                         <div className="admin-permission-grid">
                           {PERMISSIONS.map(permission => (
@@ -780,10 +781,10 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                           return (
                             <article className="admin-list-item" key={admin.user_id}>
                               <div className="admin-list-top">
-                                <div><strong>{admin.profile?.full_name || admin.user_id.slice(0, 8)}</strong><small>{admin.role === 'super_admin' ? t.superAdmin : t.admin} · {admin.profile?.wilaya || ''}</small></div>
+                                <div><strong>{admin.profile?.full_name || admin.user_id.slice(0, 8)}</strong><small>{admin.role === 'super_admin' ? t.superAdmin : t.admin} Â· {admin.profile?.wilaya || ''}</small></div>
                                 <span className={admin.is_active ? 'admin-status active' : 'admin-status inactive'}>{admin.is_active ? t.active : t.inactive}</span>
                               </div>
-                              {admin.role === 'admin' && <p className="admin-grants">{granted.length ? granted.join('، ') : t.unknown}</p>}
+                              {admin.role === 'admin' && <p className="admin-grants">{granted.length ? granted.join('ØŒ ') : t.unknown}</p>}
                               {admin.role === 'admin' && <button type="button" className="admin-outline-button" onClick={() => changeAdminStatus(admin)} disabled={busy}>{admin.is_active ? t.suspend : t.activate}</button>}
                             </article>
                           )
@@ -804,7 +805,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                       placeholder={t.searchPlaceholder}
                     />
                     <select value={userFilterType} onChange={e => setUserFilterType(e.target.value)}>
-                      <option value="all">{ar ? 'الكل' : 'All'}</option>
+                      <option value="all">{ar ? 'Ø§Ù„ÙƒÙ„' : 'All'}</option>
                       <option value="volunteer">{t.volunteer}</option>
                       <option value="association">{t.association}</option>
                     </select>
@@ -817,8 +818,8 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                             <div>
                               <strong>{u.full_name || t.unknown}</strong>
                               <small>
-                                {u.account_type === 'association' ? t.association : t.volunteer} · {u.wilaya || t.unknown}
-                                {u.municipality ? ` · ${u.municipality}` : ''}
+                                {u.account_type === 'association' ? t.association : t.volunteer} Â· {u.wilaya || t.unknown}
+                                {u.municipality ? ` Â· ${u.municipality}` : ''}
                               </small>
                             </div>
                             <span className="admin-status active">{u.verification_status || 'standard'}</span>
@@ -840,16 +841,16 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                           <div className="admin-list-top">
                             <div>
                               <strong>{assoc.full_name || t.unknown}</strong>
-                              <small>{assoc.wilaya || t.unknown} · {assoc.accreditation_number || '—'}</small>
+                              <small>{assoc.wilaya || t.unknown} Â· {assoc.accreditation_number || 'â€”'}</small>
                             </div>
                             <span className="admin-status active">{assoc.approval_status || 'pending'}</span>
                           </div>
                           <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
                             <button type="button" className="admin-primary-button" disabled={busy} onClick={() => updateAssociationStatus(assoc, 'approved')}>
-                              {ar ? 'اعتماد' : 'Approve'}
+                              {ar ? 'Ø§Ø¹ØªÙ…Ø§Ø¯' : 'Approve'}
                             </button>
                             <button type="button" className="admin-outline-button" disabled={busy} onClick={() => updateAssociationStatus(assoc, 'rejected')}>
-                              {ar ? 'رفض' : 'Reject'}
+                              {ar ? 'Ø±ÙØ¶' : 'Reject'}
                             </button>
                           </div>
                         </article>
@@ -869,16 +870,16 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                           <div className="admin-list-top">
                             <div>
                               <strong>{opp.title}</strong>
-                              <small>{opp.wilaya || ''} · {opp.activity_date || ''}</small>
+                              <small>{opp.wilaya || ''} Â· {opp.activity_date || ''}</small>
                             </div>
                             <span className="admin-status active">{opp.status}</span>
                           </div>
                           <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
                             <button type="button" className="admin-outline-button" disabled={busy} onClick={() => toggleOpportunityStatus(opp)}>
-                              {opp.status === 'open' ? (ar ? 'إغلاق' : 'Close') : (ar ? 'فتح' : 'Open')}
+                              {opp.status === 'open' ? (ar ? 'Ø¥ØºÙ„Ø§Ù‚' : 'Close') : (ar ? 'ÙØªØ­' : 'Open')}
                             </button>
                             <button type="button" className="admin-outline-button" disabled={busy} onClick={() => deleteOpportunity(opp)}>
-                              {ar ? 'حذف' : 'Delete'}
+                              {ar ? 'Ø­Ø°Ù' : 'Delete'}
                             </button>
                           </div>
                         </article>
@@ -897,11 +898,11 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                         <article className="admin-list-item" key={post.id}>
                           <div className="admin-list-top">
                             <div>
-                              <strong>{post.content?.slice(0, 120) || '—'}</strong>
+                              <strong>{post.content?.slice(0, 120) || 'â€”'}</strong>
                               <small>{new Date(post.created_at).toLocaleString(ar ? 'ar-DZ' : 'en-GB')}</small>
                             </div>
                             <button type="button" className="admin-outline-button" disabled={busy} onClick={() => deletePostAdmin(post)}>
-                              {ar ? 'حذف' : 'Delete'}
+                              {ar ? 'Ø­Ø°Ù' : 'Delete'}
                             </button>
                           </div>
                         </article>
@@ -924,7 +925,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                               <small>{new Date(album.created_at).toLocaleString(ar ? 'ar-DZ' : 'en-GB')}</small>
                             </div>
                             <button type="button" className="admin-outline-button" disabled={busy} onClick={() => deleteAlbumAdmin(album)}>
-                              {ar ? 'حذف' : 'Delete'}
+                              {ar ? 'Ø­Ø°Ù' : 'Delete'}
                             </button>
                           </div>
                         </article>
@@ -944,20 +945,20 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                           <div className="admin-list-top">
                             <div>
                               <strong>{rep.reason}</strong>
-                              <small>{rep.target_type} · #{String(rep.target_id || '').slice(0, 8)}</small>
+                              <small>{rep.target_type} Â· #{String(rep.target_id || '').slice(0, 8)}</small>
                               {rep.details && <p style={{ margin: '4px 0 0' }}>{rep.details}</p>}
                             </div>
                             <span className="admin-status active">{rep.status}</span>
                           </div>
                           <div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
                             <button type="button" className="admin-outline-button" disabled={busy} onClick={() => updateReportStatus(rep, 'reviewing')}>
-                              {ar ? 'قيد المراجعة' : 'Reviewing'}
+                              {ar ? 'Ù‚ÙŠØ¯ Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©' : 'Reviewing'}
                             </button>
                             <button type="button" className="admin-primary-button" disabled={busy} onClick={() => updateReportStatus(rep, 'resolved')}>
-                              {ar ? 'معالجة' : 'Resolve'}
+                              {ar ? 'Ù…Ø¹Ø§Ù„Ø¬Ø©' : 'Resolve'}
                             </button>
                             <button type="button" className="admin-outline-button" disabled={busy} onClick={() => updateReportStatus(rep, 'dismissed')}>
-                              {ar ? 'رفض البلاغ' : 'Dismiss'}
+                              {ar ? 'Ø±ÙØ¶ Ø§Ù„Ø¨Ù„Ø§Øº' : 'Dismiss'}
                             </button>
                           </div>
                         </article>
@@ -974,7 +975,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                     <article className="admin-stat-card">
                       <div>
                         <strong>{totalRevenueDzd.toLocaleString(ar ? 'ar-DZ' : 'en-US')} DZD</strong>
-                        <small>{ar ? 'الاشتراكات النشطة' : 'Active subscriptions total'}</small>
+                        <small>{ar ? 'Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª Ø§Ù„Ù†Ø´Ø·Ø©' : 'Active subscriptions total'}</small>
                       </div>
                     </article>
                   </div>
@@ -984,21 +985,21 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                         <article className="admin-list-item" key={sub.id}>
                           <div className="admin-list-top">
                             <div>
-                              <strong>{sub.plan_name} — {Number(sub.amount_dzd || 0)} {sub.currency || 'DZD'}</strong>
-                              <small>{sub.payment_method || '—'} · {new Date(sub.created_at).toLocaleDateString(ar ? 'ar-DZ' : 'en-GB')}</small>
+                              <strong>{sub.plan_name} â€” {Number(sub.amount_dzd || 0)} {sub.currency || 'DZD'}</strong>
+                              <small>{sub.payment_method || 'â€”'} Â· {new Date(sub.created_at).toLocaleDateString(ar ? 'ar-DZ' : 'en-GB')}</small>
                             </div>
                             <span className="admin-status active">{sub.status}</span>
                           </div>
                           {hasPerm('subscriptions.manage') && (
                             <div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
                               <button type="button" className="admin-primary-button" disabled={busy} onClick={() => updateSubscriptionStatus(sub, 'active')}>
-                                {ar ? 'تفعيل' : 'Activate'}
+                                {ar ? 'ØªÙØ¹ÙŠÙ„' : 'Activate'}
                               </button>
                               <button type="button" className="admin-outline-button" disabled={busy} onClick={() => updateSubscriptionStatus(sub, 'cancelled')}>
-                                {ar ? 'إلغاء' : 'Cancel'}
+                                {ar ? 'Ø¥Ù„ØºØ§Ø¡' : 'Cancel'}
                               </button>
                               <button type="button" className="admin-outline-button" disabled={busy} onClick={() => updateSubscriptionStatus(sub, 'refunded')}>
-                                {ar ? 'استرداد' : 'Refund'}
+                                {ar ? 'Ø§Ø³ØªØ±Ø¯Ø§Ø¯' : 'Refund'}
                               </button>
                             </div>
                           )}
@@ -1071,7 +1072,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                                 disabled={busy}
                                 onClick={() => isEditing ? setEditingSettingKey('') : startEditingSetting(item)}
                               >
-                                {isEditing ? (ar ? 'إلغاء' : 'Cancel') : (ar ? 'تعديل القيم' : 'Edit values')}
+                                {isEditing ? (ar ? 'Ø¥Ù„ØºØ§Ø¡' : 'Cancel') : (ar ? 'ØªØ¹Ø¯ÙŠÙ„ Ø§Ù„Ù‚ÙŠÙ…' : 'Edit values')}
                               </button>
                             </div>
 
@@ -1085,7 +1086,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                                     disabled={busy}
                                     onClick={() => toggleSettingFlag(item, flagKey)}
                                   >
-                                    {flagKey}: {flagVal ? (ar ? 'مفعّل' : 'ON') : (ar ? 'معطّل' : 'OFF')}
+                                    {flagKey}: {flagVal ? (ar ? 'Ù…ÙØ¹Ù‘Ù„' : 'ON') : (ar ? 'Ù…Ø¹Ø·Ù‘Ù„' : 'OFF')}
                                   </button>
                                 ))}
                               </div>
@@ -1107,7 +1108,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                                     disabled={busy}
                                     onClick={() => saveSettingObject(item)}
                                   >
-                                    {ar ? 'حفظ التعديلات' : 'Save changes'}
+                                    {ar ? 'Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª' : 'Save changes'}
                                   </button>
                                 </div>
                               </div>
@@ -1124,6 +1125,12 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                 </section>
               )}
 
+              {section === 'rewards' && isSuperAdmin && (
+                <section className="admin-panel">
+                  <h3>🎁 إدارة طلبات استبدال المكافآت</h3>
+                  <RewardsStore userId={user.id} />
+                </section>
+              )}
               {section === 'audit' && (
                 <section className="admin-panel">
                   <h3>{t.audit}</h3>
@@ -1135,7 +1142,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                           {auditLogs.map(log => (
                             <tr key={log.id}>
                               <td><code>{log.action}</code></td>
-                              <td>{log.target_type || '—'} {log.target_id ? `#${String(log.target_id).slice(0, 8)}` : ''}</td>
+                              <td>{log.target_type || 'â€”'} {log.target_id ? `#${String(log.target_id).slice(0, 8)}` : ''}</td>
                               <td><code>{JSON.stringify(log.details || {})}</code></td>
                               <td>{new Date(log.created_at).toLocaleString(ar ? 'ar-DZ' : 'en-GB')}</td>
                             </tr>
