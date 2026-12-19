@@ -1,7 +1,7 @@
 ﻿import React, { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 
-export default function RewardsStore({ userId }) {
+export default function RewardsStore({ userId, showAdminManagement = false }) {
   const [rewards, setRewards] = useState([])
   const [orders, setOrders] = useState([])
   const [adminOrders, setAdminOrders] = useState([])
@@ -30,7 +30,7 @@ export default function RewardsStore({ userId }) {
     setOrders(ordersResult.data || [])
     setIsAdmin(adminResult.data === true)
 
-    if (adminResult.data === true) {
+    if (showAdminManagement && adminResult.data === true) {
       const { data } = await supabase.from('reward_redemptions')
         .select('*, reward_catalog(title,description)')
         .order('created_at', { ascending: false })
@@ -166,7 +166,7 @@ export default function RewardsStore({ userId }) {
         )) : <p>لم تقدم أي طلب استبدال بعد.</p>}
       </section>
 
-      {isAdmin && (
+      {showAdminManagement && isAdmin && (
         <section style={{ ...card, border: '2px solid #1b6b46' }}>
           <h2 style={{ margin: 0, color: '#0f2544' }}>🛡️ إدارة طلبات الاستبدال</h2>
           <p style={{ margin: 0, color: '#64748b' }}>مراجعة طلبات المتطوعين وإدارة تسليم المكافآت.</p>
@@ -194,3 +194,4 @@ export default function RewardsStore({ userId }) {
     </div>
   )
 }
+

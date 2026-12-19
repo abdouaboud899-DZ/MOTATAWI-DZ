@@ -1128,7 +1128,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
               {section === 'rewards' && isSuperAdmin && (
                 <section className="admin-panel">
                   <h3>🎁 إدارة طلبات استبدال المكافآت</h3>
-                  <RewardsStore userId={user.id} />
+                  <RewardsStore userId={user.id} showAdminManagement={true} />
                 </section>
               )}
               {section === 'audit' && (
@@ -1160,3 +1160,4 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
     </div>
   )
 }
+
