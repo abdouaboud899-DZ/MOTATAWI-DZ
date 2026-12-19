@@ -7,6 +7,7 @@ import AdminDashboard from '../AdminDashboard'
 import PeopleDirectory from '../PeopleDirectory'
 import AIAssistant from './AIAssistant'
 import Profile from '../Profile'
+import RewardsStore from './RewardsStore'
 import { supabase } from '../supabase'
 import AdminApplicationsPanel from './AdminApplicationsPanel'
 
@@ -26,6 +27,7 @@ const SIDEBAR_ITEMS = [
   { key: 'community', label: '\u0627\u0644\u0645\u062c\u062a\u0645\u0639 \u0627\u0644\u062a\u0637\u0648\u0639\u064a', icon: '\uD83D\uDC65' },
   { key: 'requests', label: '\u0637\u0644\u0628\u0627\u062a\u064a', icon: '\uD83D\uDCCB' },
   { key: 'profile', label: '\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062e\u0635\u064a', icon: '\uD83D\uDC64' },
+  { key: 'rewards', label: 'متجر المكافآت', icon: '🎁' },
   { key: 'messages', label: '\u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0627\u062a', icon: '\uD83D\uDCAC' },
   { key: 'memory', label: '\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u062a\u0637\u0648\u0639', icon: '\uD83D\uDDBC\uFE0F' },
   { key: 'settings', label: '\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u062d\u0633\u0627\u0628', icon: '\u2699\uFE0F' }
@@ -738,6 +740,8 @@ export default function DzIndependentPages({
                 }}
               />
             ) : null
+          ) : tab === 'rewards' ? (
+            <RewardsStore userId={profileUserId} />
           ) : tab === 'settings' ? (
             <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #cbd5e1', padding: '14px', display: 'grid', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingBottom: '8px', borderBottom: '1px solid #e2e8f0' }}>
