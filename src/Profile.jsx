@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from './supabase'
 import Chat from './Chat'
 import PostFeed from './PostFeed'
-import RewardsStore from './components/RewardsStore';
+
 
 const BUCKET = 'volunteer-media'
 
@@ -863,7 +863,6 @@ const isAssociation = profile?.account_type === 'association'
     { id: 'about', label: isArabic ? 'حول' : 'About', icon: '✧' },
     { id: 'media', label: isArabic ? 'الصور والفيديوهات' : 'Photos & Videos', icon: '▧' },
     { id: 'activities', label: isArabic ? 'الأنشطة التطوعية' : 'Volunteer Activities', icon: '✿' },
-    ...(isOwner ? [{ id: 'rewards', label: isArabic ? '\u{1F381} \u0627\u0644\u0627\u0633\u062a\u0628\u062f\u0627\u0644\u0627\u062a' : '?? Redemptions', icon: '??' }] : [])
   ]
 
   function updateDraft(key, value) {
@@ -1499,7 +1498,6 @@ const isAssociation = profile?.account_type === 'association'
       </div>
 
       <div style={styles.tabContent}>
-        {activeTab === 'rewards' && isOwner && <RewardsStore userId={profile.id} />}
         {activeTab === 'posts' && (
           <PostFeed
             profile={profile}
