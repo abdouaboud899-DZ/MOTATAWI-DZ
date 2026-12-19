@@ -823,12 +823,12 @@ const isAssociation = profile?.account_type === 'association'
         setFriendRequest(selectedRequest)
         setFollowed(Boolean(followResult.data))
       } catch (error) {
-        console.error('خطأ تحميل حال�© ال�ªÙˆØ§Øµل:', error)
+        console.error('خطأ تحميل حالة التواصل:', error)
 
         if (!cancelled) {
           setMessage(
             isArabic
-              ? `تعذر تحميل حال�© ال�ªÙˆØ§Øµل: ${error.message}`
+              ? `تعذر تحميل حالة التواصل: ${error.message}`
               : `Could not load contact status: ${error.message}`
           )
         }
@@ -888,11 +888,11 @@ const isAssociation = profile?.account_type === 'association'
   const badgeColor = isAssociation ? '#087F5B' : '#2457B8'
 
   const tabs = [
-    { id: 'posts', label: isArabic ? 'ال�…Ù†Ø´ÙˆØ±Ø§Øª' : 'Posts', icon: '▤' },
+    { id: 'posts', label: isArabic ? 'المنشورات' : 'Posts', icon: '▤' },
     { id: 'about', label: isArabic ? 'حول' : 'About', icon: '✧' },
-    { id: 'media', label: isArabic ? 'ال�µÙˆØ± والفي�¯ي�ˆÙ‡Ø§Øª' : 'Photos & Videos', icon: '▧' },
-    { id: 'activities', label: isArabic ? 'ال�£Ù†Ø´Ø·Ø© ال�ªØ·ÙˆØ¹ي�©' : 'Volunteer Activities', icon: '✿' },
-    ...(isOwner ? [{ id: 'rewards', label: isArabic ? 'طل�¨Ø§Øªي' : 'My Redemptions', icon: '🎁' }] : []),
+    { id: 'media', label: isArabic ? 'الصور والفيديوهات' : 'Photos & Videos', icon: '▧' },
+    { id: 'activities', label: isArabic ? 'الأنشطة التطوعية' : 'Volunteer Activities', icon: '✿' },
+    ...(isOwner ? [{ id: 'rewards', label: isArabic ? 'طلباتي' : 'My Redemptions', icon: '🎁' }] : []),
   ]
 
   function updateDraft(key, value) {
@@ -953,14 +953,14 @@ const isAssociation = profile?.account_type === 'association'
       setFriendRequest(data)
       setMessage(
         isArabic
-          ? 'تم إرسال طل�¨ ال�µØ¯Ø§ق�© بنجاح.'
+          ? 'تم إرسال طلب الصداقة بنجاح.'
           : 'Friend request sent successfully.'
       )
     } catch (error) {
-      console.error('خطأ إرسال طل�¨ ال�µØ¯Ø§ق�©:', error)
+      console.error('خطأ إرسال طلب الصداقة:', error)
       setMessage(
         isArabic
-          ? `تعذر إرسال طل�¨ ال�µØ¯Ø§ق�©: ${error.message}`
+          ? `تعذر إرسال طلب الصداقة: ${error.message}`
           : `Could not send friend request: ${error.message}`
       )
     } finally {
@@ -997,11 +997,11 @@ const isAssociation = profile?.account_type === 'association'
       setFriendRequest(data)
       setMessage(
         status === 'accepted'
-          ? (isArabic ? 'تم ق�¨Ùˆل طل�¨ ال�µØ¯Ø§ق�©.' : 'Friend request accepted.')
-          : (isArabic ? 'تم رف�¶ طل�¨ ال�µØ¯Ø§ق�©.' : 'Friend request rejected.')
+          ? (isArabic ? 'تم قبول طلب الصداقة.' : 'Friend request accepted.')
+          : (isArabic ? 'تم رفض طلب الصداقة.' : 'Friend request rejected.')
       )
     } catch (error) {
-      console.error('خطأ ال�±Ø¯ عل�‰ طل�¨ ال�µØ¯Ø§ق�©:', error)
+      console.error('خطأ الرد على طلب الصداقة:', error)
       setMessage(
         isArabic
           ? `\u062a\u0639\u0630\u0631 \u062a\u0646\u0641\u064a\u0630 \u0627\u0644\u0639\u0645\u0644\u064a\u0629: ${error.message}`
@@ -1037,14 +1037,14 @@ const isAssociation = profile?.account_type === 'association'
       setFriendRequest(null)
       setMessage(
         isArabic
-          ? 'تم إل�ºØ§Ø¡ طل�¨ ال�µØ¯Ø§ق�©.'
+          ? 'تم إلغاء طلب الصداقة.'
           : 'Friend request removed.'
       )
     } catch (error) {
-      console.error('خطأ إل�ºØ§Ø¡ ال�µØ¯Ø§ق�©:', error)
+      console.error('خطأ إلغاء طلب الصداقة:', error)
       setMessage(
         isArabic
-          ? `تعذر إل�ºØ§Ø¡ ال�µØ¯Ø§ق�©: ${error.message}`
+          ? `تعذر إلغاء طلب الصداقة: ${error.message}`
           : `Could not remove friendship: ${error.message}`
       )
     } finally {
@@ -1074,7 +1074,7 @@ const isAssociation = profile?.account_type === 'association'
         if (error) throw error
 
         setFollowed(false)
-        setMessage(isArabic ? 'تم إل�ºØ§Ø¡ ال�…ØªØ§Ø¨Ø¹Ø©.' : 'You unfollowed this account.')
+        setMessage(isArabic ? 'تم إلغاء المتابعة.' : 'You unfollowed this account.')
       } else {
         const { error } = await supabase
           .from('profile_follows')
@@ -1086,13 +1086,13 @@ const isAssociation = profile?.account_type === 'association'
         if (error) throw error
 
         setFollowed(true)
-        setMessage(isArabic ? 'أصبحت تتابع هذا ال�­Ø³Ø§Ø¨.' : 'You are now following this account.')
+        setMessage(isArabic ? 'أصبحت تتابع هذا الحساب.' : 'You are now following this account.')
       }
     } catch (error) {
-      console.error('خطأ ال�…ØªØ§Ø¨Ø¹Ø©:', error)
+      console.error('خطأ المتابعة:', error)
       setMessage(
         isArabic
-          ? `تعذرت عملي�© ال�…ØªØ§Ø¨Ø¹Ø©: ${error.message}`
+          ? `تعذرت عملية المتابعة: ${error.message}`
           : `Could not update follow status: ${error.message}`
       )
     } finally {
@@ -1145,12 +1145,12 @@ const isAssociation = profile?.account_type === 'association'
       if (updateError) throw updateError
 
       onProfileUpdated?.(data)
-      setMessage(isArabic ? 'تم تحدي�« ال�µÙˆØ±Ø© بنجاح.' : 'Image updated successfully.')
+      setMessage(isArabic ? 'تم تحديث الصورة بنجاح.' : 'Image updated successfully.')
     } catch (error) {
-      console.error('خطأ رف�¹ ال�µÙˆØ±Ø©:', error)
+      console.error('خطأ رفع الصورة:', error)
       setMessage(
         isArabic
-          ? `تعذر تحدي�« ال�µÙˆØ±Ø©: ${error.message}`
+          ? `تعذر تحديث الصورة: ${error.message}`
           : `Could not update image: ${error.message}`
       )
     } finally {
@@ -1202,10 +1202,10 @@ const isAssociation = profile?.account_type === 'association'
       setEditingAbout(false)
       setMessage(isArabic ? '\u062a\u0645 \u062d\u0641\u0638 \u0645\u0639\u0644\u0648\u0645\u0627\u062a\u0643 \u0628\u0646\u062c\u0627\u062d.' : 'Your information was saved successfully.')
     } catch (error) {
-      console.error('خطأ ال�­ف�¸:', error)
+      console.error('خطأ الحفظ:', error)
       setMessage(
         isArabic
-          ? `تعذر حف�¸ ال�…Ø¹ل�ˆÙ…Ø§Øª: ${error.message}`
+          ? `تعذر حفظ المعلومات: ${error.message}`
           : `Could not save information: ${error.message}`
       )
     } finally {
@@ -1237,7 +1237,7 @@ const isAssociation = profile?.account_type === 'association'
     return (
       <div style={styles.page} className="profile-shell">
         <style>{responsiveCss}</style>
-        {isArabic ? 'ل�§ توجد بي�§Ù†Ø§Øª ل�‡Ø°Ø§ ال�…لف ال�´Ø®Øµي.' : 'Profile not found.'}
+        {isArabic ? 'لا توجد بيانات لهذا الملف الشخصي.' : 'Profile not found.'}
       </div>
     )
   }
@@ -1280,8 +1280,8 @@ const isAssociation = profile?.account_type === 'association'
             }}
           >
             {publicPreview
-              ? (isArabic ? 'ال�¹ÙˆØ¯Ø© إل�‰ تعديل ملفي' : 'Back to editing')
-              : (isArabic ? 'معاي�†Ø© ملفي ك�…Ø§ ي�±Ø§Ù‡ ال�¬Ù…Ù‡ÙˆØ±' : 'Preview public profile')}
+              ? (isArabic ? 'العودة إلى تعديل ملفي' : 'Back to editing')
+              : (isArabic ? 'معاينة ملفي كما يراه الجمهور' : 'Preview public profile')}
           </button>
         </div>
       )}
@@ -1299,8 +1299,8 @@ const isAssociation = profile?.account_type === 'association'
                 <span>❖</span>
                 <span>✦</span>
               </div>
-              <strong>{isArabic ? 'ف�¶Ø§Ø¡ ال�¹Ø·Ø§Ø¡' : 'Space of Giving'}</strong>
-              <span>{isArabic ? 'معاً نصنع أثراً إي�¬Ø§Ø¨ي�§Ù‹' : 'Together we make a positive impact'}</span>
+              <strong>{isArabic ? 'فضاء العطاء' : 'Space of Giving'}</strong>
+              <span>{isArabic ? 'معاً نصنع أثراً إيجابياً' : 'Together we make a positive impact'}</span>
             </div>
           )}
 
@@ -1309,8 +1309,8 @@ const isAssociation = profile?.account_type === 'association'
           {isOwner && !publicPreview && (
             <label style={styles.coverButton}>
               {uploading === 'cover'
-                ? (isArabic ? 'جارٍ ال�±ف�¹...' : 'Uploading...')
-                : (isArabic ? '📷 تغيي�± ال�ºل�§ف' : '📷 Change cover')}
+                ? (isArabic ? 'جارٍ الرفع...' : 'Uploading...')
+                : (isArabic ? '📷 تغيير الغلاف' : '📷 Change cover')}
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
@@ -1375,7 +1375,7 @@ const isAssociation = profile?.account_type === 'association'
 
             <p style={styles.meta}>
               {isAssociation
-                ? (isArabic ? 'جمعي�©' : 'Association')
+                ? (isArabic ? 'جمعية' : 'Association')
                 : (isArabic ? 'متطوع' : 'Volunteer')}
               {profile.wilaya ? ` • ${profile.wilaya}` : ''}
             </p>
@@ -1384,16 +1384,16 @@ const isAssociation = profile?.account_type === 'association'
               {verified
                 ? (isArabic ? 'حساب موثق' : 'Verified account')
                 : profile.verification_status === 'pending'
-                  ? (isArabic ? 'طل�¨ ال�ªÙˆØ«يق قي�¯ ال�…Ø±Ø§Ø¬Ø¹Ø©' : 'Verification pending')
+                  ? (isArabic ? 'طلب التوثيق قيد المراجعة' : 'Verification pending')
                   : profile.verification_status === 'rejected'
-                    ? (isArabic ? 'ل�… تتم ال�…ÙˆØ§فق�© عل�‰ ال�ªÙˆØ«يق' : 'Verification rejected')
-                    : (isArabic ? 'حساب غي�± موثق' : 'Not verified')}
+                    ? (isArabic ? 'لم تتم الموافقة على التوثيق' : 'Verification rejected')
+                    : (isArabic ? 'حساب غير موثق' : 'Not verified')}
             </p>
             {isOwner && (
               <div style={{marginTop:'14px',padding:'13px',background:'linear-gradient(135deg,#EAF7EF,#F8F3E5)',border:'1px solid #D5BD7B',borderRadius:'12px',display:'flex',flexWrap:'wrap',gap:'16px',justifyContent:'space-around'}}>
                 <div style={{textAlign:'center'}}>
                   <strong style={{display:'block',fontSize:'23px',color:'#087F5B'}}>{Number(pointsWallet?.balance || 0).toLocaleString('ar-DZ')}</strong>
-                  <small>رصي�¯ ال�†ق�§Ø·</small>
+                  <small>رصيد النقاط</small>
                 </div>
                 <div style={{textAlign:'center'}}>
                   <strong style={{display:'block',fontSize:'20px',color:'#2457B8'}}>{Number(pointsWallet?.total_earned || 0).toLocaleString('ar-DZ')}</strong>
@@ -1401,7 +1401,7 @@ const isAssociation = profile?.account_type === 'association'
                 </div>
                 <div style={{textAlign:'center'}}>
                   <strong style={{display:'block',fontSize:'20px',color:'#B66A32'}}>{Number(pointsWallet?.total_spent || 0).toLocaleString('ar-DZ')}</strong>
-                  <small>ال�†ق�§Ø· ال�…ØµØ±Ùˆف�©</small>
+                  <small>النقاط المصروفة</small>
                 </div>
               </div>
             )}
@@ -1419,8 +1419,8 @@ const isAssociation = profile?.account_type === 'association'
               }}
             >
               {chatOpen
-                ? (isArabic ? 'إغل�§ق ال�…Ø­Ø§Ø¯Ø«Ø©' : 'Close chat')
-                : (isArabic ? '💬 مراسل�©' : '💬 Send message')}
+                ? (isArabic ? 'إغلاق المحادثة' : 'Close chat')
+                : (isArabic ? '💬 مراسلة' : '💬 Send message')}
             </button>
 
             <button
@@ -1430,7 +1430,7 @@ const isAssociation = profile?.account_type === 'association'
               onClick={toggleFollow}
             >
               {contactLoading
-                ? (isArabic ? 'جارٍ ال�ªØ­Ù…يل...' : 'Loading...')
+                ? (isArabic ? 'جارٍ التحميل...' : 'Loading...')
                 : followed
                   ? (isArabic ? '✓ تتابعه' : '✓ Following')
                   : (isArabic ? '+ متابعة' : '+ Follow')}
@@ -1445,7 +1445,7 @@ const isAssociation = profile?.account_type === 'association'
                     disabled={isOwner || contactLoading || contactActionLoading}
                     onClick={sendFriendRequest}
                   >
-                    {isArabic ? '👤 إضاف�© صديق' : '👤 Add friend'}
+                    {isArabic ? '👤 إضافة صديق' : '👤 Add friend'}
                   </button>
                 )}
 
@@ -1456,14 +1456,14 @@ const isAssociation = profile?.account_type === 'association'
                     disabled={contactActionLoading}
                     onClick={removeFriendRequest}
                   >
-                    {isArabic ? '⏳ طل�¨ ال�µØ¯Ø§ق�© قي�¯ ال�§Ù†ØªØ¸Ø§Ø±' : '⏳ Request pending'}
+                    {isArabic ? '⏳ طلب الصداقة قيد الانتظار' : '⏳ Request pending'}
                   </button>
                 )}
 
                 {incomingRequest && (
                   <div style={styles.friendResponse}>
                     <span style={styles.requestText}>
-                      {isArabic ? 'أرسل ل�¿½Æ’ طل�¨ صداق�©' : 'Sent you a friend request'}
+                      {isArabic ? 'أرسل لك طلب صداقة' : 'Sent you a friend request'}
                     </span>
                     <button
                       type="button"
@@ -1471,7 +1471,7 @@ const isAssociation = profile?.account_type === 'association'
                       disabled={contactActionLoading}
                       onClick={() => respondToFriendRequest('accepted')}
                     >
-                      {isArabic ? 'ق�¨Ùˆل' : 'Accept'}
+                      {isArabic ? 'قبول' : 'Accept'}
                     </button>
                     <button
                       type="button"
@@ -1479,7 +1479,7 @@ const isAssociation = profile?.account_type === 'association'
                       disabled={contactActionLoading}
                       onClick={() => respondToFriendRequest('rejected')}
                     >
-                      {isArabic ? 'رف�¶' : 'Reject'}
+                      {isArabic ? 'رفض' : 'Reject'}
                     </button>
                   </div>
                 )}
@@ -1501,7 +1501,7 @@ const isAssociation = profile?.account_type === 'association'
 
         {uploading && (
           <p style={styles.message}>
-            {isArabic ? 'Ø¬Ø§Ø±ï¿½Â رف�¹ ال�µÙˆØ±Ø©...' : 'Uploading image...'}
+            {isArabic ? 'جارٍ رفع الصورة...' : 'Uploading image...'}
           </p>
         )}
 
@@ -1537,7 +1537,7 @@ const isAssociation = profile?.account_type === 'association'
             authorId={profile.id}
             showComposer={isOwner && !publicPreview}
             publicPreview={publicPreview}
-            title={isArabic ? 'منشورات ال�…لف ال�´Ø®Øµي' : 'Profile Posts'}
+            title={isArabic ? 'منشورات الملف الشخصي' : 'Profile Posts'}
           />
         )}
 
@@ -1550,7 +1550,7 @@ const isAssociation = profile?.account_type === 'association'
             showComposer={false}
             mediaOnly={true}
             publicPreview={publicPreview}
-            title={isArabic ? 'ال�µÙˆØ± والفي�¯ي�ˆÙ‡Ø§Øª' : 'Photos & Videos'}
+            title={isArabic ? 'الصور والفيديوهات' : 'Photos & Videos'}
           />
         )}
 
@@ -1559,9 +1559,9 @@ const isAssociation = profile?.account_type === 'association'
             <div style={styles.sectionHeader}>
               <div>
                 <span style={styles.sectionEyebrow}>
-                  {isArabic ? 'ال�ªØ¹Ø±يف بال�­Ø³Ø§Ø¨' : 'PROFILE DETAILS'}
+                  {isArabic ? 'التعريف بالحساب' : 'PROFILE DETAILS'}
                 </span>
-                <h3>{isArabic ? 'معل�ˆÙ…Ø§Øª ال�…ØªØ·ÙˆØ¹' : 'Volunteer information'}</h3>
+                <h3>{isArabic ? 'معلومات المتطوع' : 'Volunteer information'}</h3>
               </div>
 
               {isOwner && !publicPreview && !editingAbout && (
@@ -1570,7 +1570,7 @@ const isAssociation = profile?.account_type === 'association'
                   style={styles.primaryButton}
                   onClick={() => setEditingAbout(true)}
                 >
-                  ✏️ {isArabic ? 'تعديل معل�ˆÙ…Ø§Øªي' : 'Edit information'}
+                  ✏️ {isArabic ? 'تعديل معلوماتي' : 'Edit information'}
                 </button>
               )}
             </div>
@@ -1578,57 +1578,57 @@ const isAssociation = profile?.account_type === 'association'
             {editingAbout && isOwner && !publicPreview && (
               <div style={styles.editForm}>
                 <label style={styles.fieldLabel}>
-                  {isArabic ? 'ال�¨ل�¯ي�©' : 'Municipality'}
+                  {isArabic ? 'البلدية' : 'Municipality'}
                 </label>
                 <input
                   style={styles.input}
                   value={aboutDraft.municipality}
                   maxLength={100}
                   onChange={e => updateDraft('municipality', e.target.value)}
-                  placeholder={isArabic ? 'أدخل اسم ال�¨ل�¯ي�©' : 'Enter municipality'}
+                  placeholder={isArabic ? 'أدخل اسم البلدية' : 'Enter municipality'}
                 />
 
                 <label style={styles.fieldLabel}>
-                  {isArabic ? 'نبذة تعريفي�© عنك' : 'About me'}
+                  {isArabic ? 'نبذة تعريفية عنك' : 'About me'}
                 </label>
                 <textarea
                   style={styles.textarea}
                   maxLength={500}
                   value={aboutDraft.bio}
                   onChange={e => updateDraft('bio', e.target.value)}
-                  placeholder={isArabic ? 'اك�ªØ¨ نبذة مختصرة عن نف�³ك...' : 'Write a short introduction...'}
+                  placeholder={isArabic ? 'اكتب نبذة مختصرة عن نفسك...' : 'Write a short introduction...'}
                 />
                 <small style={styles.counter}>{aboutDraft.bio.length}/500</small>
 
                 <label style={styles.fieldLabel}>
-                  {isArabic ? 'Ù…Ù‡Ø§Ø±Ø§Øªï¿½Æ’ (اف�µل بي�†Ù‡Ø§ بف�§Øµل�©)' : 'Skills (separate with commas)'}
+                  {isArabic ? 'مهاراتك (افصل بينها بفاصلة)' : 'Skills (separate with commas)'}
                 </label>
                 <input
                   style={styles.input}
                   value={aboutDraft.skills}
                   onChange={e => updateDraft('skills', e.target.value)}
-                  placeholder={isArabic ? 'ال�¥Ø³Ø¹Ø§ف�§Øª ال�£Ùˆلي�©، ال�ªÙ†Ø¸ي�…، ال�¥Ø¹ل�§Ù…' : 'First aid, organization, media'}
+                  placeholder={isArabic ? 'الإسعافات الأولية، التنظيم، الإعلام' : 'First aid, organization, media'}
                 />
 
                 <label style={styles.fieldLabel}>
-                  {isArabic ? 'مجال�§Øª ال�ªØ·ÙˆØ¹ ال�…ف�¶ل�©' : 'Volunteer interests'}
+                  {isArabic ? 'مجالات التطوع المفضلة' : 'Volunteer interests'}
                 </label>
                 <input
                   style={styles.input}
                   value={aboutDraft.volunteer_interests}
                   onChange={e => updateDraft('volunteer_interests', e.target.value)}
-                  placeholder={isArabic ? 'ال�¨ي�¦Ø©، مساعدة ال�…Ø­ØªØ§Ø¬ي�†، ال�«ق�§ف�©' : 'Environment, charity, culture'}
+                  placeholder={isArabic ? 'البيئة، مساعدة المحتاجين، الثقافة' : 'Environment, charity, culture'}
                 />
 
                 <h4 style={styles.privacyTitle}>
-                  🔒 {isArabic ? 'إعدادات ال�®ØµÙˆØµي�©' : 'Privacy settings'}
+                  🔒 {isArabic ? 'إعدادات الخصوصية' : 'Privacy settings'}
                 </h4>
 
                 {[
-                  ['public_municipality', 'إظهار ال�¨ل�¯ي�© لل�¹Ø§Ù…Ø©', 'Show municipality publicly'],
-                  ['public_bio', 'إظهار ال�†Ø¨Ø°Ø© لل�¹Ø§Ù…Ø©', 'Show bio publicly'],
-                  ['public_skills', 'إظهار ال�…Ù‡Ø§Ø±Ø§Øª لل�¹Ø§Ù…Ø©', 'Show skills publicly'],
-                  ['public_interests', 'إظهار ال�§Ù‡ØªÙ…Ø§Ù…Ø§Øª لل�¹Ø§Ù…Ø©', 'Show interests publicly']
+                  ['public_municipality', 'إظهار البلدية للعامة', 'Show municipality publicly'],
+                  ['public_bio', 'إظهار النبذة للعامة', 'Show bio publicly'],
+                  ['public_skills', 'إظهار المهارات للعامة', 'Show skills publicly'],
+                  ['public_interests', 'إظهار الاهتمامات للعامة', 'Show interests publicly']
                 ].map(([key, arabicLabel, englishLabel]) => (
                   <label key={key} style={styles.checkRow}>
                     <input
@@ -1649,8 +1649,8 @@ const isAssociation = profile?.account_type === 'association'
                     onClick={saveAbout}
                   >
                     {savingAbout
-                      ? (isArabic ? 'جارٍ ال�­ف�¸...' : 'Saving...')
-                      : (isArabic ? '💾 حف�¸ ال�ªØºيي�±Ø§Øª' : '💾 Save changes')}
+                      ? (isArabic ? 'جارٍ الحفظ...' : 'Saving...')
+                      : (isArabic ? '💾 حفظ التغييرات' : '💾 Save changes')}
                   </button>
 
                   <button
@@ -1659,7 +1659,7 @@ const isAssociation = profile?.account_type === 'association'
                     disabled={savingAbout}
                     onClick={cancelAboutEditing}
                   >
-                    {isArabic ? 'إل�ºØ§Ø¡' : 'Cancel'}
+                    {isArabic ? 'إلغاء' : 'Cancel'}
                   </button>
                 </div>
               </div>
@@ -1668,7 +1668,7 @@ const isAssociation = profile?.account_type === 'association'
             <div style={styles.infoRow}>
               <span style={styles.infoIcon}>👤</span>
               <div>
-                <strong>{isArabic ? 'ال�§Ø³Ù…' : 'Name'}</strong>
+                <strong>{isArabic ? 'الاسم' : 'Name'}</strong>
                 <p>{profile.full_name || '—'}</p>
               </div>
             </div>
@@ -1676,16 +1676,16 @@ const isAssociation = profile?.account_type === 'association'
             <div style={styles.infoRow}>
               <span style={styles.infoIcon}>🏷️</span>
               <div>
-                <strong>{isArabic ? 'نوع ال�­Ø³Ø§Ø¨' : 'Account type'}</strong>
-                <p>{isAssociation ? (isArabic ? 'جمعي�©' : 'Association') : (isArabic ? 'متطوع' : 'Volunteer')}</p>
+                <strong>{isArabic ? 'نوع الحساب' : 'Account type'}</strong>
+                <p>{isAssociation ? (isArabic ? 'جمعية' : 'Association') : (isArabic ? 'متطوع' : 'Volunteer')}</p>
               </div>
             </div>
 
             <div style={styles.infoRow}>
               <span style={styles.infoIcon}>📍</span>
               <div>
-                <strong>{isArabic ? 'ال�ˆل�§ي�©' : 'Wilaya'}</strong>
-                <p>{profile.wilaya || (isArabic ? 'غي�± محددة' : 'Not specified')}</p>
+                <strong>{isArabic ? 'الولاية' : 'Wilaya'}</strong>
+                <p>{profile.wilaya || (isArabic ? 'غير محددة' : 'Not specified')}</p>
               </div>
             </div>
 
@@ -1693,7 +1693,7 @@ const isAssociation = profile?.account_type === 'association'
               <div style={styles.infoRow}>
                 <span style={styles.infoIcon}>🏘️</span>
                 <div>
-                  <strong>{isArabic ? 'ال�¨ل�¯ي�©' : 'Municipality'}</strong>
+                  <strong>{isArabic ? 'البلدية' : 'Municipality'}</strong>
                   <p>{profile.municipality}</p>
                 </div>
               </div>
@@ -1703,7 +1703,7 @@ const isAssociation = profile?.account_type === 'association'
               <div style={styles.infoRow}>
                 <span style={styles.infoIcon}>📅</span>
                 <div>
-                  <strong>{isArabic ? 'تاري�® ال�§Ù†Ø¶Ù…Ø§Ù…' : 'Joined'}</strong>
+                  <strong>{isArabic ? 'تاريخ الانضمام' : 'Joined'}</strong>
                   <p>{new Date(profile.created_at).toLocaleDateString(isArabic ? 'ar-DZ' : 'en-US')}</p>
                 </div>
               </div>
@@ -1733,7 +1733,7 @@ const isAssociation = profile?.account_type === 'association'
               <div style={styles.infoRow}>
                 <span style={styles.infoIcon}>🌱</span>
                 <div>
-                  <strong>{isArabic ? 'مجال�§Øª ال�ªØ·ÙˆØ¹ ال�…ف�¶ل�©' : 'Volunteer interests'}</strong>
+                  <strong>{isArabic ? 'مجالات التطوع المفضلة' : 'Volunteer interests'}</strong>
                   <p>{profile.volunteer_interests.join(' • ')}</p>
                 </div>
               </div>
@@ -1742,11 +1742,11 @@ const isAssociation = profile?.account_type === 'association'
             <div style={styles.infoRow}>
               <span style={styles.infoIcon}>🛡️</span>
               <div>
-                <strong>{isArabic ? 'حال�© ال�ªÙˆØ«يق' : 'Verification status'}</strong>
+                <strong>{isArabic ? 'حالة التوثيق' : 'Verification status'}</strong>
                 <p>
                   {verified
                     ? (isArabic ? 'حساب موثق ✓' : 'Verified ✓')
-                    : (isArabic ? 'حساب غي�± موثق' : 'Not verified')}
+                    : (isArabic ? 'حساب غير موثق' : 'Not verified')}
                 </p>
               </div>
             </div>
@@ -1760,7 +1760,7 @@ const isAssociation = profile?.account_type === 'association'
                 <span style={styles.sectionEyebrow}>
                   {isArabic ? '\u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0648\u0627\u0644\u0623\u062b\u0631' : 'PARTICIPATION & IMPACT'}
                 </span>
-                <h3>{isArabic ? 'ال�£Ù†Ø´Ø·Ø© ال�ªØ·ÙˆØ¹ي�©' : 'Volunteer Activities'}</h3>
+                <h3>{isArabic ? 'الأنشطة التطوعية' : 'Volunteer Activities'}</h3>
               </div>
             </div>
             <div style={styles.emptyState}>

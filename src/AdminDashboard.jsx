@@ -661,9 +661,9 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
   return (
     <div className="admin-shell" dir={ar ? 'rtl' : 'ltr'}>
       <header className="admin-header">
-        <div className="admin-brand-mark" aria-hidden="true">âœ¦</div>
+        <div className="admin-brand-mark" aria-hidden="true">✦</div>
         <div className="admin-heading">
-          <p className="admin-eyebrow">MOTATAWI DZ Â· CONTROL CENTER</p>
+          <p className="admin-eyebrow">MOTATAWI DZ · CONTROL CENTER</p>
           <h1>{t.title}</h1>
           <p>{t.subtitle}</p>
         </div>
@@ -675,19 +675,19 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
 
       <div className="admin-body">
         <nav className="admin-nav" aria-label={ar ? 'قائمة الإدارة' : 'Administration navigation'}>
-          <button className={section === 'overview' ? 'active' : ''} onClick={() => setSection('overview')} type="button">â–¦ {t.overview}</button>
-          {isSuperAdmin && <button className={section === 'managers' ? 'active' : ''} onClick={() => setSection('managers')} type="button">â™™ {t.managers}</button>}
-          {hasPerm('users.manage') && <button className={section === 'users' ? 'active' : ''} onClick={() => setSection('users')} type="button">ðŸ‘¥ {t.users}</button>}
-          {hasPerm('associations.review') && <button className={section === 'associations' ? 'active' : ''} onClick={() => setSection('associations')} type="button">ðŸ¢ {t.associations}</button>}
-          {hasPerm('opportunities.manage') && <button className={section === 'volunteering' ? 'active' : ''} onClick={() => setSection('volunteering')} type="button">ðŸ¤ {t.volunteering}</button>}
-          {hasPerm('community.moderate') && <button className={section === 'community' ? 'active' : ''} onClick={() => setSection('community')} type="button">ðŸ’¬ {t.community}</button>}
-          {hasPerm('memory.moderate') && <button className={section === 'memory' ? 'active' : ''} onClick={() => setSection('memory')} type="button">ðŸ–¼ï¸ {t.memory}</button>}
-          {hasPerm('reports.manage') && <button className={section === 'reports' ? 'active' : ''} onClick={() => setSection('reports')} type="button">ðŸš© {t.reports}</button>}
-          {(hasPerm('subscriptions.manage') || hasPerm('financial.view')) && <button className={section === 'finance' ? 'active' : ''} onClick={() => setSection('finance')} type="button">ðŸ’³ {t.finance}</button>}
-          {hasPerm('analytics.view') && <button className={section === 'analytics' ? 'active' : ''} onClick={() => setSection('analytics')} type="button">ðŸ“Š {t.analytics}</button>}
-          {hasPerm('settings.manage') && <button className={section === 'settings' ? 'active' : ''} onClick={() => setSection('settings')} type="button">âš™ï¸ {t.settings}</button>}
+          <button className={section === 'overview' ? 'active' : ''} onClick={() => setSection('overview')} type="button">▦ {t.overview}</button>
+          {isSuperAdmin && <button className={section === 'managers' ? 'active' : ''} onClick={() => setSection('managers')} type="button">♛ {t.managers}</button>}
+          {hasPerm('users.manage') && <button className={section === 'users' ? 'active' : ''} onClick={() => setSection('users')} type="button">👥 {t.users}</button>}
+          {hasPerm('associations.review') && <button className={section === 'associations' ? 'active' : ''} onClick={() => setSection('associations')} type="button">🏢 {t.associations}</button>}
+          {hasPerm('opportunities.manage') && <button className={section === 'volunteering' ? 'active' : ''} onClick={() => setSection('volunteering')} type="button">🤝 {t.volunteering}</button>}
+          {hasPerm('community.moderate') && <button className={section === 'community' ? 'active' : ''} onClick={() => setSection('community')} type="button">💬 {t.community}</button>}
+          {hasPerm('memory.moderate') && <button className={section === 'memory' ? 'active' : ''} onClick={() => setSection('memory')} type="button">🖼️ {t.memory}</button>}
+          {hasPerm('reports.manage') && <button className={section === 'reports' ? 'active' : ''} onClick={() => setSection('reports')} type="button">🚩 {t.reports}</button>}
+          {(hasPerm('subscriptions.manage') || hasPerm('financial.view')) && <button className={section === 'finance' ? 'active' : ''} onClick={() => setSection('finance')} type="button">💳 {t.finance}</button>}
+          {hasPerm('analytics.view') && <button className={section === 'analytics' ? 'active' : ''} onClick={() => setSection('analytics')} type="button">📊 {t.analytics}</button>}
+          {hasPerm('settings.manage') && <button className={section === 'settings' ? 'active' : ''} onClick={() => setSection('settings')} type="button">⚙️ {t.settings}</button>}
           {isSuperAdmin && <button className={section === 'rewards' ? 'active' : ''} onClick={() => setSection('rewards')} type="button">🎁 إدارة المكافآت والاستبدالات</button>}
-          <button className={section === 'audit' ? 'active' : ''} onClick={() => setSection('audit')} type="button">â—· {t.audit}</button>
+          <button className={section === 'audit' ? 'active' : ''} onClick={() => setSection('audit')} type="button">◷ {t.audit}</button>
         </nav>
 
         <main className="admin-content">
@@ -707,9 +707,9 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
               {section === 'overview' && (
                 <>
                   <div className="admin-stat-grid">
-                    <article className="admin-stat-card"><span>â™™</span><div><strong>{activeAdmins}</strong><small>{t.activeAdmins}</small></div></article>
-                    <article className="admin-stat-card"><span>â—·</span><div><strong>{auditLogs.length}</strong><small>{t.auditCount}</small></div></article>
-                    <article className="admin-stat-card"><span>âœ¦</span><div><strong>{isSuperAdmin ? t.superAdmin : t.admin}</strong><small>{profile?.full_name || user.email || ''}</small></div></article>
+                    <article className="admin-stat-card"><span>♛</span><div><strong>{activeAdmins}</strong><small>{t.activeAdmins}</small></div></article>
+                    <article className="admin-stat-card"><span>◷</span><div><strong>{auditLogs.length}</strong><small>{t.auditCount}</small></div></article>
+                    <article className="admin-stat-card"><span>✦</span><div><strong>{isSuperAdmin ? t.superAdmin : t.admin}</strong><small>{profile?.full_name || user.email || ''}</small></div></article>
                   </div>
                   <section className="admin-panel">
                     <div className="admin-panel-heading"><div><h3>{t.modulesTitle}</h3><p>{t.modulesHint}</p></div></div>
@@ -731,7 +731,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                       })}
                     </div>
                   </section>
-                  <div className="admin-ready-note">âœ“ {t.ready}</div>
+                  <div className="admin-ready-note">✓ {t.ready}</div>
                 </>
               )}
 
@@ -985,7 +985,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                         <article className="admin-list-item" key={sub.id}>
                           <div className="admin-list-top">
                             <div>
-                              <strong>{sub.plan_name} â€” {Number(sub.amount_dzd || 0)} {sub.currency || 'DZD'}</strong>
+                              <strong>{sub.plan_name} — {Number(sub.amount_dzd || 0)} {sub.currency || 'DZD'}</strong>
                               <small>{sub.payment_method || '—'} Â· {new Date(sub.created_at).toLocaleDateString(ar ? 'ar-DZ' : 'en-GB')}</small>
                             </div>
                             <span className="admin-status active">{sub.status}</span>
