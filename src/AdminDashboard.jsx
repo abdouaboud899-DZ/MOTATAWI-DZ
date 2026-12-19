@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from './supabase'
 import './AdminDashboard.css'
+import RewardsStore from './components/RewardsStore'
 
 const PERMISSIONS = [
   { key: 'users.manage', ar: 'إدارة المستخدمين', en: 'Manage users', group: 'users' },
@@ -654,6 +655,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
   const sectionTitle =
     section === 'overview' ? t.overview :
     section === 'managers' ? t.managers :
+    section === 'rewards' ? (ar ? 'إدارة المكافآت' : 'Rewards management') :
     section === 'audit' ? t.audit :
     t[section] || t.overview
 
@@ -685,6 +687,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
           {(hasPerm('subscriptions.manage') || hasPerm('financial.view')) && <button className={section === 'finance' ? 'active' : ''} onClick={() => setSection('finance')} type="button">💳 {t.finance}</button>}
           {hasPerm('analytics.view') && <button className={section === 'analytics' ? 'active' : ''} onClick={() => setSection('analytics')} type="button">📊 {t.analytics}</button>}
           {hasPerm('settings.manage') && <button className={section === 'settings' ? 'active' : ''} onClick={() => setSection('settings')} type="button">⚙️ {t.settings}</button>}
+          {isSuperAdmin && <button className={section === 'rewards' ? 'active' : ''} onClick={() => setSection('rewards')} type='button'>🎁 {ar ? 'إدارة المكافآت' : 'Rewards'}</button>}
           <button className={section === 'audit' ? 'active' : ''} onClick={() => setSection('audit')} type="button">◷ {t.audit}</button>
         </nav>
 
@@ -1123,6 +1126,7 @@ export default function AdminDashboard({ user, profile, isSuperAdmin = false, ar
                 </section>
               )}
 
+              {section === 'rewards' && isSuperAdmin && <RewardsStore userId={user.id} />}
               {section === 'audit' && (
                 <section className="admin-panel">
                   <h3>{t.audit}</h3>
