@@ -24,3 +24,9 @@ recovery-candidates/
 .DS_Store
 *.log
 *.local
+_archive_cleanup/
+*.bak
+*.backup
+*.encoding-backup
+*.arabic-backup
+*.before-*
