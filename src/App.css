@@ -5350,3 +5350,83 @@ footer nav {
   .discover-landmarks-premium { grid-template-columns:1fr; }
   .discover-landmark-source-card img { height:190px; }
 }
+/* تحسين المسافات بين الأيقونات والنصوص */
+button,
+a,
+[role="button"] {
+  column-gap: 8px;
+}
+
+/* تنسيق عناصر الأيقونات داخل الأزرار والقوائم */
+button svg,
+a svg,
+[role="button"] svg {
+  flex-shrink: 0;
+}
+
+/* تحسين عرض النصوص العربية */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* منع تداخل النصوص العربية والإنجليزية */
+[dir="auto"] {
+  unicode-bidi: plaintext;
+}
+/* =================================
+   MOTATAWI DZ - Arabic Language Fix
+================================= */
+
+html {
+  direction: rtl;
+}
+
+body {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
+/* تحسين عرض النصوص */
+input,
+textarea,
+select {
+  unicode-bidi: plaintext;
+}
+
+/* فصل الأيقونات عن النصوص */
+button,
+a,
+[role="button"] {
+  align-items: center;
+  gap: 8px;
+}
+
+/* منع انكماش الأيقونات */
+button svg,
+a svg,
+button img,
+a img {
+  flex-shrink: 0;
+}
+
+/* ضبط العناوين العربية */
+h1,
+h2,
+h3,
+h4,
+p,
+label {
+  unicode-bidi: plaintext;
+}
+
+/* الحفاظ على اتجاه الأرقام والبريد والروابط */
+[dir="ltr"],
+.ltr,
+input[type="email"],
+input[type="url"],
+input[type="tel"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
