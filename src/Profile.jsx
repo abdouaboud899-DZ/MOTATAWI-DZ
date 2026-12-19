@@ -1397,7 +1397,7 @@ const isAssociation = profile?.account_type === 'association'
                 </div>
                 <div style={{textAlign:'center'}}>
                   <strong style={{display:'block',fontSize:'20px',color:'#2457B8'}}>{Number(pointsWallet?.total_earned || 0).toLocaleString('ar-DZ')}</strong>
-                  <small>\u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u0645\u0643\u062a\u0633\u0628\u0629</small>
+                  <small>النقاط المكتسبة</small>
                 </div>
                 <div style={{textAlign:'center'}}>
                   <strong style={{display:'block',fontSize:'20px',color:'#B66A32'}}>{Number(pointsWallet?.total_spent || 0).toLocaleString('ar-DZ')}</strong>
