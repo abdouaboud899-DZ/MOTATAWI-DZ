@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from './supabase'
 import Chat from './Chat'
 import PostFeed from './PostFeed'
+import MyRedemptions from './components/MyRedemptions'
 
 
 const BUCKET = 'volunteer-media'
@@ -863,6 +864,7 @@ const isAssociation = profile?.account_type === 'association'
     { id: 'about', label: isArabic ? 'حول' : 'About', icon: '✧' },
     { id: 'media', label: isArabic ? 'الصور والفيديوهات' : 'Photos & Videos', icon: '▧' },
     { id: 'activities', label: isArabic ? 'الأنشطة التطوعية' : 'Volunteer Activities', icon: '✿' },
+    ...(isOwner ? [{ id: 'rewards', label: isArabic ? 'طلباتي' : 'My Redemptions', icon: '🎁' }] : []),
   ]
 
   function updateDraft(key, value) {
@@ -1498,6 +1500,7 @@ const isAssociation = profile?.account_type === 'association'
       </div>
 
       <div style={styles.tabContent}>
+        {activeTab === 'rewards' && isOwner && <MyRedemptions userId={profile.id} />}
         {activeTab === 'posts' && (
           <PostFeed
             profile={profile}
