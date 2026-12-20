@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { DZ_CURATED_EXTERNAL_IMAGES } from './externalImageUtils'
 import { sanitizeOnlineUrl } from './externalMediaUrlUtils'
 

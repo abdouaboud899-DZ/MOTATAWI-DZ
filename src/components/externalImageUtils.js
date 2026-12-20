@@ -1,4 +1,4 @@
-﻿export const DZ_CURATED_EXTERNAL_IMAGES = {
+export const DZ_CURATED_EXTERNAL_IMAGES = {
   heroAlgiers: [
     'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1200&q=80',
     'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80'

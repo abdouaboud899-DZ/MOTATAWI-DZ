@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+/* eslint-disable no-unused-vars */
+import { useState } from 'react'
 import FollowingFeed from './FollowingFeed'
 
 export default function DzMainHomeDashboard({
   onSelectTab,
-  onOpenLogin,
+
   onOpenRegister,
   onLogout,
   onToggleLang,
@@ -17,15 +18,6 @@ export default function DzMainHomeDashboard({
   isAuthenticated = false
 }) {
   const [statusBanner, setStatusBanner] = useState('')
-  const [extraPostsCount, setExtraPostsCount] = useState(0)
-  const [postCounts, setPostCounts] = useState({
-    comments: 0,
-    reposts: 0,
-    likes: 0
-  })
-  const [showCommentBox, setShowCommentBox] = useState(false)
-  const [commentInput, setCommentInput] = useState('')
-  const [commentsList, setCommentsList] = useState([])
 
   const fmt = (n) => liveStats.loading ? 'â€¦' : Number(n || 0).toLocaleString('en-US')
 
@@ -66,32 +58,6 @@ export default function DzMainHomeDashboard({
     if (typeof onSelectTab === 'function') {
       onSelectTab(key)
     }
-  }
-
-  const handleLikeClick = () => {
-    setPostCounts((prev) => {
-      const nextLikes = (prev.likes || 0) + 1
-      setStatusBanner('\u062a\u0645 \u0627\u0644\u0625\u0639\u062c\u0627\u0628 \u0628\u0627\u0644\u0645\u0646\u0634\u0648\u0631 (' + nextLikes + ')')
-      return { ...prev, likes: nextLikes }
-    })
-  }
-
-  const handleRepostClick = () => {
-    setPostCounts((prev) => {
-      const nextReposts = (prev.reposts || 0) + 1
-      setStatusBanner('\u062a\u0645\u062a \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0645\u0646\u0634\u0648\u0631 (' + nextReposts + ')')
-      return { ...prev, reposts: nextReposts }
-    })
-  }
-
-  const handleAddComment = (e) => {
-    e.preventDefault()
-    const clean = commentInput.trim()
-    if (!clean) return
-    setCommentsList((prev) => [...prev, { id: Date.now(), author: userName, text: clean }])
-    setPostCounts((prev) => ({ ...prev, comments: (prev.comments || 0) + 1 }))
-    setCommentInput('')
-    setStatusBanner('\u062a\u0645\u062a \u0625\u0636\u0627\u0641\u0629 \u062a\u0639\u0644\u064a\u0642\u0643 \u0628\u0646\u062c\u0627\u062d')
   }
 
   return (

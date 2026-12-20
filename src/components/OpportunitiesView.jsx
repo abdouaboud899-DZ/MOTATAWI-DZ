@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react'
+import { useState } from 'react'
 import ExternalImage from './ExternalImage'
 import { DZ_CURATED_EXTERNAL_IMAGES } from './externalImageUtils'
 

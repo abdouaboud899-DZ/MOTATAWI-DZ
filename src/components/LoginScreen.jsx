@@ -1,4 +1,3 @@
-﻿import React from 'react'
 import DzImageLoginOverlay from './DzImageLoginOverlay'
 
 export default function LoginScreen({ onSuccess, onLoginSuccess, onGuestEnter }) {

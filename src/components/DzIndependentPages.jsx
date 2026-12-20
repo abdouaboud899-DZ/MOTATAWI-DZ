@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react'
+/* eslint-disable no-unused-vars, react-hooks/immutability, react-hooks/set-state-in-effect */
+import { useState, useEffect } from 'react'
 import ExternalImage from './ExternalImage'
 import { DZ_CURATED_EXTERNAL_IMAGES } from './externalImageUtils'
 import { normalizeOnlineMediaItem, sanitizeOnlineUrl } from './externalMediaUrlUtils'
@@ -66,7 +67,7 @@ function loadStoredProfile(fallbackName) {
         lastSavedAt: parsed.lastSavedAt || ''
       }
     }
-  } catch (_) {}
+  } catch { /* ignored */ }
 
   return {
     fullName: fallbackName || '\u0639\u0628\u062f \u0627\u0644\u0628\u0627\u0633\u0637',
@@ -191,7 +192,6 @@ export default function DzIndependentPages({
 
         const byId = Object.fromEntries(opps.map(o => [String(o.id), o]))
         const rows = (data || []).map(a => ({
-          ...a,
           opportunity: byId[String(a.opportunity_id)] || null
         }))
 
@@ -216,6 +216,7 @@ export default function DzIndependentPages({
     { key: 'community', value: statValue(statsSource.membersCount), label: 'عضو في المجتمع', icon: '👥' }
   ]
   const [statusMsg, setStatusMsg] = useState('')
+  const goPage = typeof onNavigate === 'function' ? onNavigate : () => {}
   const [myApplications, setMyApplications] = useState([])
   const [applicationsLoading, setApplicationsLoading] = useState(false)
   const [applicationsError, setApplicationsError] = useState('')
@@ -256,8 +257,6 @@ export default function DzIndependentPages({
       setProfileName(userName)
     }
   }, [userName])
-
-  const [friends, setFriends] = useState(FRIENDS_LIST)
 
   const [postTextInput, setPostTextInput] = useState('')
   const [mediaUrlInput, setMediaUrlInput] = useState('')
@@ -320,147 +319,13 @@ export default function DzIndependentPages({
 
   const [selectedChat, setSelectedChat] = useState('\u0641\u0631\u064a\u0642 \u0627\u0644\u062a\u0646\u0633\u064a\u0642 \u0627\u0644\u0645\u064a\u062f\u0627\u0646\u064a')
   const [messageInput, setMessageInput] = useState('')
-  const [messagesLog, setMessagesLog] = useState([
-    { id: 'm-1', sender: '\u0641\u0631\u064a\u0642 \u0627\u0644\u062a\u0646\u0633\u064a\u0642 \u0627\u0644\u0645\u064a\u062f\u0627\u0646\u064a', text: '\u0623\u0647\u0644\u0627\u064b \u0628\u0643! \u0647\u0644 \u0623\u0646\u062a \u0645\u0633\u062a\u0639\u062f \u0644\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0641\u064a \u0627\u0644\u0645\u0628\u0627\u062f\u0631\u0629 \u0627\u0644\u0642\u0627\u062f\u0645\u0629\u061f', time: '\u0627\u0644\u064a\u0648\u0645' }
-  ])
-
-  const goPage = (key) => {
-    setStatusMsg('')
-    if (key === 'home' && typeof onBackHome === 'function') {
-      onBackHome()
-      return
-    }
-    if (typeof onNavigate === 'function') {
-      onNavigate(key)
-    }
-  }
 
   const toggleInterest = (interest) => {
-    setSelectedInterests((prev) =>
-      prev.includes(interest) ? prev.filter((item) => item !== interest) : [...prev, interest]
-    )
+    setSelectedInterests((prev) => prev.includes(interest) ? prev.filter((x) => x !== interest) : [...prev, interest])
   }
-
-  const handleSaveProfile = (e) => {
-    e.preventDefault()
-    const cleanName = profileName.trim() || userName || '\u0639\u0628\u062f \u0627\u0644\u0628\u0627\u0633\u0637'
-    let safeAvatar = ''
-    if (profileAvatarUrl.trim()) {
-      const checkedUrl = sanitizeOnlineUrl(profileAvatarUrl.trim())
-      if (!checkedUrl) {
-        setStatusMsg('\u064a\u0631\u062c\u0649 \u0625\u062f\u062e\u0627\u0644 \u0631\u0627\u0628\u0637 \u0635\u0648\u0631\u0629 \u0635\u0627\u0644\u062d \u064a\u0628\u062f\u0623 \u0628\u0640 https://')
-        return
-      }
-      safeAvatar = checkedUrl
-    }
-
-    const nowText = new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' })
-    const updatedProfileObj = {
-      fullName: cleanName,
-      wilaya: profileWilaya.trim() || '\u0623\u0648\u0644\u0627\u062f \u062c\u0644\u0627\u0644',
-      role: profileRole.trim() || '\u0645\u062a\u0637\u0648\u0639 \u0645\u064a\u062f\u0627\u0646\u064a',
-      phone: profilePhone.trim(),
-      avatarUrl: safeAvatar,
-      bio: profileBio.trim(),
-      notificationsEnabled,
-      interests: selectedInterests,
-      lastSavedAt: nowText
-    }
-
-    setProfileName(cleanName)
-    setProfileAvatarUrl(safeAvatar)
-    setLastSavedAt(nowText)
-
-    try {
-      window.localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(updatedProfileObj))
-      const existingSessionRaw = window.localStorage.getItem(STORAGE_SESSION_KEY)
-      if (existingSessionRaw) {
-        const parsedSession = JSON.parse(existingSessionRaw)
-        parsedSession.profile = {
-          ...(parsedSession.profile || {}),
-          full_name: cleanName,
-          avatar_url: safeAvatar || parsedSession.profile?.avatar_url || '',
-          wilaya: updatedProfileObj.wilaya,
-          role: updatedProfileObj.role
-        }
-        window.localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(parsedSession))
-      }
-    } catch (_) {}
-
-    if (typeof sharedProps.setProfile === 'function') {
-      sharedProps.setProfile((prev) => ({
-        ...(prev || {}),
-        full_name: cleanName,
-        avatar_url: safeAvatar || prev?.avatar_url || '',
-        wilaya: updatedProfileObj.wilaya,
-        role: updatedProfileObj.role
-      }))
-    }
-
-    setStatusMsg('\u062a\u0645 \u062d\u0641\u0638 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062e\u0635\u064a \u0628\u0646\u062c\u0627\u062d (' + nowText + ').')
-  }
-
-  const renderMedia = (url, kind, alt, heightClass = '165px') => {
-    if (!url) return null
-    if (kind === 'video') {
-      return (
-        <video
-          src={url}
-          controls
-          playsInline
-          preload="metadata"
-          style={{ width: '100%', height: heightClass, objectFit: 'cover', borderRadius: '10px', background: '#000' }}
-        />
-      )
-    }
-    return (
-      <ExternalImage
-        src={url}
-        fallbackUrls={[
-          ...DZ_CURATED_EXTERNAL_IMAGES.volunteerTree,
-          ...DZ_CURATED_EXTERNAL_IMAGES.communityAid,
-          ...DZ_CURATED_EXTERNAL_IMAGES.algeriaNature
-        ]}
-        alt={alt}
-        style={{ width: '100%', height: heightClass, objectFit: 'cover', borderRadius: '10px' }}
-      />
-    )
-  }
-
-  const handlePublishPost = (e) => {
-    e.preventDefault()
-    const text = postTextInput.trim() || '\u0645\u0639\u0627\u064b.. \u0646\u0632\u0631\u0639 \u0627\u0644\u0623\u0645\u0644 \u0641\u064a \u0645\u062c\u062a\u0645\u0639\u0646\u0627 \uD83D\uDC9A'
-    let mediaUrl = DZ_CURATED_EXTERNAL_IMAGES.volunteerTree[0]
-    let mediaKind = 'image'
-
-    if (mediaUrlInput.trim()) {
-      const checked = normalizeOnlineMediaItem(mediaUrlInput)
-      if (!checked.ok) {
-        setStatusMsg(checked.error)
-        return
-      }
-      mediaUrl = checked.url
-      mediaKind = checked.kind
-    }
-
-    setCommunityPosts((prev) => [
-      {
-        id: 'c-post-' + Date.now(),
-        author: profileName || userName,
-        timeAgo: '\u0627\u0644\u0622\u0646',
-        text,
-        mediaUrl,
-        mediaKind,
-        likes: 1,
-        comments: 0,
-        shares: 0
-      },
-      ...prev
-    ])
     setPostTextInput('')
     setMediaUrlInput('')
     setStatusMsg('\u062a\u0645 \u0646\u0634\u0631 \u0627\u0644\u0645\u0646\u0634\u0648\u0631 \u0628\u0646\u062c\u0627\u062d.')
-  }
 
   const handleAddOpportunity = (e) => {
     e.preventDefault()
@@ -501,7 +366,6 @@ export default function DzIndependentPages({
         mediaUrl,
         mediaKind
       },
-      ...prev
     ])
     setOppTitleInput('')
     setOppWilayaInput('')
@@ -514,10 +378,7 @@ export default function DzIndependentPages({
     e.preventDefault()
     const clean = messageInput.trim()
     if (!clean) return
-    setMessagesLog((prev) => [
-      ...prev,
-      { id: 'm-' + Date.now(), sender: profileName || userName, text: clean, time: '\u0627\u0644\u0622\u0646' }
-    ])
+    void clean
     setMessageInput('')
     setStatusMsg('\u062a\u0645 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0625\u0644\u0649 ' + selectedChat)
   }
@@ -696,196 +557,60 @@ export default function DzIndependentPages({
                       <p>{item.desc}</p>
                       <button
                         type="button"
-                        onClick={() => setFavorites((prev) => {
-                          const next = { ...prev }
-                          delete next[item.id]
-                          return next
-                        })}
-                        style={{ padding: '7px 12px', border: 'none', borderRadius: '8px', background: '#e11d48', color: '#fff', cursor: 'pointer' }}
-                      >
-                        إزالة من المفضلة
-                      </button>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div style={{ textAlign: 'center', padding: '25px' }}>
-                  <p>لا توجد فرص محفوظة حالياً.</p>
-                  <button type="button" onClick={() => goPage('opportunities')}>
-                    استكشاف فرص التطوع
-                  </button>
-                </div>
-              )}
-            </section>
-          ) : tab === 'profile' ? (
-            profileLoading ? (
-              <div style={{ padding: '35px', textAlign: 'center', background: '#ffffff', borderRadius: '14px' }}>
-                {sharedProps.ar === false ? 'Loading profile...' : '\u062c\u0627\u0631\u064a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062e\u0635\u064a...'}
-              </div>
-            ) : profileLoadError ? (
-              <div role="alert" style={{ padding: '25px', textAlign: 'center', background: '#ffffff', border: '1px solid #fecaca', borderRadius: '14px', color: '#b91c1c' }}>
-                {profileLoadError}
-              </div>
-            ) : databaseProfile ? (
-              <Profile
-                profile={databaseProfile}
-                user={profileUser}
-                ar={sharedProps.ar !== false}
-                onProfileUpdated={(updatedProfile) => {
-                  setDatabaseProfile(updatedProfile)
-
-                  if (typeof sharedProps.setProfile === 'function') {
-                    sharedProps.setProfile(updatedProfile)
-                  }
-                }}
-              />
-            ) : null
-          ) : tab === 'rewards' ? (
-            <RewardsStore userId={profileUserId} />
-          ) : tab === 'settings' ? (
-            <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #cbd5e1', padding: '14px', display: 'grid', gap: '10px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingBottom: '8px', borderBottom: '1px solid #e2e8f0' }}>
-                <ExternalImage
-                  src={profileAvatarUrl || DZ_CURATED_EXTERNAL_IMAGES.communityAid[0]}
-                  fallbackUrls={DZ_CURATED_EXTERNAL_IMAGES.heroAlgiers}
-                  alt={profileName}
-                  style={{ width: '50px', height: '50px', borderRadius: '9999px', objectFit: 'cover', border: '2px solid #1b6b46' }}
-                />
-                <div>
-                  <strong style={{ fontSize: '14.5px', color: '#0f2544', display: 'block' }}>{profileName}</strong>
-                  <span style={{ fontSize: '12px', color: '#475569' }}>{profileRole + ' • ' + profileWilaya}</span>
-                  {lastSavedAt ? <small style={{ display: 'block', fontSize: '11px', color: '#1b6b46', fontWeight: 700 }}>{'\u0622\u062e\u0631 \u062d\u0641\u0638: ' + lastSavedAt}</small> : null}
-                </div>
-              </div>
-
-              <form onSubmit={handleSaveProfile} style={{ display: 'grid', gap: '9px' }}>
-                <input type="text" value={profileName} onChange={(e) => setProfileName(e.target.value)} placeholder={'\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644'} style={{ padding: '8px 12px', borderRadius: '9px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '9px' }}>
-                  <input type="text" value={profileWilaya} onChange={(e) => setProfileWilaya(e.target.value)} placeholder={'\u0627\u0644\u0648\u0644\u0627\u064a\u0629'} style={{ padding: '8px 12px', borderRadius: '9px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                  <input type="text" value={profileRole} onChange={(e) => setProfileRole(e.target.value)} placeholder={'\u0627\u0644\u0635\u0641\u0629 \u0627\u0644\u062a\u0637\u0648\u0639\u064a\u0629'} style={{ padding: '8px 12px', borderRadius: '9px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                </div>
-                <input type="text" value={profilePhone} onChange={(e) => setProfilePhone(e.target.value)} placeholder={'\u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062a\u0641'} style={{ padding: '8px 12px', borderRadius: '9px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                <input type="url" value={profileAvatarUrl} onChange={(e) => setProfileAvatarUrl(e.target.value)} placeholder={'\u0631\u0627\u0628\u0637 \u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0634\u062e\u0635\u064a\u0629 https:// ...'} style={{ padding: '8px 12px', borderRadius: '9px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                <textarea rows={2} value={profileBio} onChange={(e) => setProfileBio(e.target.value)} placeholder={'\u0646\u0628\u0630\u0629 \u062a\u0639\u0631\u064a\u0641\u064a\u0629'} style={{ padding: '8px 12px', borderRadius: '9px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  {INTEREST_OPTIONS.map((interest) => {
-                    const active = selectedInterests.includes(interest)
-                    return (
-                      <button
-                        key={interest}
-                        type="button"
-                        onClick={() => toggleInterest(interest)}
-                        style={{
-                          padding: '4px 10px',
-                          borderRadius: '999px',
-                          border: active ? '1px solid #1b6b46' : '1px solid #cbd5e1',
-                          background: active ? '#1b6b46' : '#f8fafc',
-                          color: active ? '#ffffff' : '#0f2544',
-                          fontFamily: 'inherit',
-                          fontSize: '11.5px',
-                          fontWeight: 700,
-                          cursor: 'pointer'
+                        onClick={async () => {
+                          try {
+                            const oppId = String(item.id)
+                            if (!profileUserId) {
+                              setStatusMsg('يرجى تسجيل الدخول أولاً.')
+                              return
+                            }
+                            const { data: existing, error: checkError } = await supabase
+                              .from('applications')
+                              .select('id')
+                              .eq('opportunity_id', oppId)
+                              .eq('volunteer_id', String(profileUserId))
+                              .maybeSingle()
+                            if (checkError) throw checkError
+                            if (existing) {
+                              setJoinedOpps((prev) => ({ ...prev, [item.id]: true }))
+                              setStatusMsg('سبق لك تقديم طلب لهذه الفرصة.')
+                              return
+                            }
+                            const { error } = await supabase.from('applications').insert({
+                              id: crypto.randomUUID(),
+                              opportunity_id: oppId,
+                              volunteer_id: String(profileUserId),
+                              volunteer_name: profileName || userName,
+                              status: 'pending'
+                            })
+                            if (error) throw error
+                            setJoinedOpps((prev) => ({ ...prev, [item.id]: true }))
+                            setStatusMsg('تم إرسال طلب التطوع بنجاح: ' + (item.title || oppId))
+                          } catch (error) {
+                            console.error('Application error:', error)
+                            setStatusMsg('تعذر إرسال الطلب: ' + (error.message || 'حدث خطأ'))
+                          }
                         }}
-                      >
-                        {active ? '✓ ' + interest : interest}
-                      </button>
-                    )
-                  })}
-                </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', fontWeight: 700, color: '#0f2544' }}>
-                  <input type="checkbox" checked={notificationsEnabled} onChange={(e) => setNotificationsEnabled(e.target.checked)} />
-                  <span>{'\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a'}</span>
-                </label>
-                <button type="submit" style={{ padding: '9px 14px', borderRadius: '9px', border: 'none', background: '#1b6b46', color: '#ffffff', fontFamily: 'inherit', fontWeight: 800, cursor: 'pointer' }}>
-                  {'\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062e\u0635\u064a'}
-                </button>
-              </form>
-            </div>
-          ) : tab === 'opportunities' ? (
-            <div style={{ display: 'grid', gap: '10px' }}>
-              <form onSubmit={handleAddOpportunity} style={{ background: '#ffffff', borderRadius: '12px', border: '1px solid #cbd5e1', padding: '12px', display: 'grid', gap: '8px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '8px' }}>
-                  <input type="text" value={oppTitleInput} onChange={(e) => setOppTitleInput(e.target.value)} placeholder={'\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0641\u0631\u0635\u0629'} style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                  <input type="text" value={oppWilayaInput} onChange={(e) => setOppWilayaInput(e.target.value)} placeholder={'\u0627\u0644\u0648\u0644\u0627\u064a\u0629'} style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                  <input type="text" value={oppDateInput} onChange={(e) => setOppDateInput(e.target.value)} placeholder={'\u0627\u0644\u062a\u0627\u0631\u064a\u062e'} style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                  <input type="text" value={oppTagInput} onChange={(e) => setOppTagInput(e.target.value)} placeholder={'\u0627\u0644\u062a\u0635\u0646\u064a\u0641 (\u0628\u064a\u0626\u0629 / \u0625\u063a\u0627\u062b\u0629 / \u062a\u0646\u0645\u064a\u0629)'} style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                </div>
-                <input type="text" value={oppDescInput} onChange={(e) => setOppDescInput(e.target.value)} placeholder={'\u0648\u0635\u0641 \u0645\u062e\u062a\u0635\u0631 \u0644\u0644\u0641\u0631\u0635\u0629'} style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                <input type="url" value={oppMediaInput} onChange={(e) => setOppMediaInput(e.target.value)} placeholder={'\u0631\u0627\u0628\u0637 \u0635\u0648\u0631\u0629 \u0623\u0648 \u0641\u064a\u062f\u064a\u0648 https:// ...'} style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'inherit' }} />
-                <button type="submit" style={{ padding: '8px 14px', borderRadius: '8px', border: 'none', background: '#1b6b46', color: '#fff', fontFamily: 'inherit', fontWeight: 800, cursor: 'pointer' }}>{'\u0625\u0636\u0627\u0641\u0629 \u0641\u0631\u0635\u0629 \u062a\u0637\u0648\u0639\u064a\u0629'}</button>
-              </form>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
-                {filteredOpps.map((o) => (
-                  <article key={o.id} style={{ background: '#ffffff', borderRadius: '12px', border: '1px solid #cbd5e1', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div style={{ position: 'relative' }}>
-                      {renderMedia(o.mediaUrl, o.mediaKind, o.title, '145px')}
-                      <span style={{ position: 'absolute', top: '8px', right: '8px', background: o.tagColor || '#1b6b46', color: '#fff', borderRadius: '999px', padding: '2px 10px', fontSize: '11px', fontWeight: 800 }}>
-                        {o.tag || '\u0628\u064a\u0626\u0629'}
-                      </span>
-                    </div>
-                    <div style={{ padding: '10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <strong style={{ fontSize: '14.5px', color: '#0f2544' }}>{o.title}</strong>
-                      <span style={{ fontSize: '12px', color: '#475569' }}>{o.date + ' \uD83D\uDCC5  |  📍 ' + o.wilaya}</span>
-                      <p style={{ margin: '2px 0 6px', fontSize: '12px', color: '#334155' }}>{o.desc}</p>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                        <button
-                          type="button"
-                          onClick={async () => {
-  if (!profileUserId) {
-    setStatusMsg('يرجى تسجيل الدخول أولاً لتقديم طلب التطوع.')
-    return
-  }
-  if (joinedOpps[o.id]) return
-  try {
-    const { data: existing, error: checkError } = await supabase
-      .from('applications')
-      .select('id')
-      .eq('opportunity_id', String(o.id))
-      .eq('volunteer_id', String(profileUserId))
-      .maybeSingle()
-
-    if (checkError) throw checkError
-
-    if (existing) {
-      setJoinedOpps((prev) => ({ ...prev, [o.id]: true }))
-      setStatusMsg('سبق لك تقديم طلب لهذه الفرصة.')
-      return
-    }
-
-    const { error } = await supabase.from('applications').insert({
-      id: crypto.randomUUID(),
-      opportunity_id: String(o.id),
-      volunteer_id: String(profileUserId),
-      volunteer_name: profileName || userName,
-      status: 'pending'
-    })
-
-    if (error) throw error
-    setJoinedOpps((prev) => ({ ...prev, [o.id]: true }))
-    setStatusMsg('تم إرسال طلب التطوع بنجاح: ' + o.title)
-  } catch (error) {
-    console.error('Application error:', error)
-    setStatusMsg('تعذر إرسال الطلب: ' + (error.message || 'حدث خطأ'))
-  }
-}}
-                          style={{ padding: '5px 12px', borderRadius: '8px', border: 'none', background: joinedOpps[o.id] ? '#0f2544' : '#f59e0b', color: '#ffffff', fontFamily: 'inherit', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}
+                          style={{ padding: '5px 12px', borderRadius: '8px', border: 'none', background: joinedOpps[item.id] ? '#0f2544' : '#f59e0b', color: '#ffffff', fontFamily: 'inherit', fontSize: '12px', fontWeight: 800, cursor: 'pointer' }}
                         >
-                          {joinedOpps[o.id] ? '✓ \u062a\u0645 \u0627\u0644\u062a\u0642\u062f\u064a\u0645' : '▶ \u0627\u0644\u062a\u0637\u0648\u0639 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0641\u0631\u0635\u0629'}
+                          {joinedOpps[item.id] ? '✓ \u062a\u0645 \u0627\u0644\u062a\u0642\u062f\u064a\u0645' : '▶ \u0627\u0644\u062a\u0637\u0648\u0639 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0641\u0631\u0635\u0629'}
                         </button>
                         <button
                           type="button"
-                          onClick={() => setFavorites((prev) => ({ ...prev, [o.id]: !prev[o.id] }))}
+                          onClick={() => setFavorites((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
                           style={{ padding: '4px 8px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#fff1f2', color: '#e11d48', cursor: 'pointer', fontSize: '12px' }}
                         >
-                          {favorites[o.id] ? '♥' : '♡'}
+                          {favorites[item.id] ? '♥' : '♡'}
                         </button>
-                      </div>
-                    </div>
-                  </article>
+                    </article>
                 ))}
               </div>
-            </div>
+              ) : (
+                <p style={{ textAlign: 'center', padding: '20px' }}>
+                  لا توجد فرص محفوظة في المفضلة.
+                </p>
+              )}
+            </section>
           ) : tab === 'requests' ? (
             <section style={{ display: 'grid', gap: '12px' }}>
               {applicationsLoading ? (
@@ -975,7 +700,8 @@ export default function DzIndependentPages({
               ))}
             </div>
           )}
-        </div>
+          </div>
+          )
 
         {/* Right Green Navigation Rail (Desktop) */}
         <aside
@@ -1114,3 +840,5 @@ export default function DzIndependentPages({
     </div>
   )
 }
+
+

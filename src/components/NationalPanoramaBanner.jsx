@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react'
+import React, { useState } from 'react'
 
 class PanoramaErrorBoundary extends React.Component {
   constructor(props) {

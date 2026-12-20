@@ -1,4 +1,3 @@
-import React from 'react'
 import './DzPanoramaBanner.css'
 
 export default function DzPanoramaBanner() {

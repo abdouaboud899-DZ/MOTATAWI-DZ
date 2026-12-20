@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import './App.css'
 import { supabase } from './supabase'
 import DzAppShell from './components/DzAppShell'
@@ -20,7 +20,7 @@ function loadSavedSession() {
     const raw = window.localStorage.getItem(STORAGE_SESSION_KEY)
     if (!raw) return null
     return JSON.parse(raw)
-  } catch (_) {
+  } catch {
     return null
   }
 }
@@ -32,7 +32,7 @@ function saveSessionState(payload) {
     } else {
       window.localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(payload))
     }
-  } catch (_) {}
+  } catch { /* ignored */ }
 }
 
 function loadSavedPage(hasSavedAuth) {
@@ -42,11 +42,12 @@ function loadSavedPage(hasSavedAuth) {
       return saved
     }
     return hasSavedAuth ? 'home' : 'login'
-  } catch (_) {
+  } catch {
     return hasSavedAuth ? 'home' : 'login'
   }
 }
 
+/* eslint-disable-next-line react-refresh/only-export-components */
 export function normalizePageKey(rawKey) {
   const k = String(rawKey || 'home').trim().toLowerCase()
   if (k === 'discover' || k === 'discover-algeria') return 'discover'
@@ -81,18 +82,20 @@ export default function App() {
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false)
   const [isSuperAdmin, setIsSuperAdmin] = useState(false)
 
+  const effectiveIsPlatformAdmin = Boolean(session?.user?.id && supabase?.rpc && isPlatformAdmin)
+  const effectiveIsSuperAdmin = Boolean(session?.user?.id && supabase?.rpc && isSuperAdmin)
   const navigateTo = (pageKey) => {
     const nextKey = normalizePageKey(pageKey)
     setCurrentPage(nextKey)
     try {
       window.localStorage.setItem(STORAGE_PAGE_KEY, nextKey)
-    } catch (_) {}
+    } catch { /* ignored */ }
   }
 
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_PAGE_KEY, currentPage || 'home')
-    } catch (_) {}
+    } catch { /* ignored */ }
   }, [currentPage])
 
   useEffect(() => {
@@ -120,7 +123,7 @@ export default function App() {
             setCurrentPage((prev) => (prev === 'login' ? 'home' : prev))
           }
         }
-      } catch (_) {}
+      } catch { /* ignored */ }
     }
     syncSupabaseSession()
     return () => {
@@ -132,7 +135,7 @@ export default function App() {
 
   useEffect(() => {
     let active = true
-    if (!session?.user?.id || !supabase?.rpc) { setIsPlatformAdmin(false); setIsSuperAdmin(false); return undefined }
+    if (!session?.user?.id || !supabase?.rpc) { return undefined }
     Promise.all([supabase.rpc('is_platform_admin'), supabase.rpc('is_super_admin')])
       .then(([adminResult, superResult]) => {
         if (!active) return
@@ -144,30 +147,25 @@ export default function App() {
   }, [session?.user?.id])
 
   const handleLoginSuccess = (authPayload) => {
-    let nextSession = null
-    let nextProfile = null
-
-    if (authPayload && authPayload.session) {
-      nextSession = authPayload.session
-      nextProfile = {
-        id: authPayload.session.user?.id || 'auth-user',
-        full_name:
-          authPayload.session.user?.user_metadata?.full_name ||
-          authPayload.session.user?.email ||
-          '\u0639\u0628\u062f \u0627\u0644\u0628\u0627\u0633\u0637',
-        avatar_url: authPayload.session.user?.user_metadata?.avatar_url || '',
-        role: authPayload.session.user?.user_metadata?.role || 'volunteer',
-        ...(authPayload.profile || {})
-      }
-    } else if (authPayload && authPayload.profile) {
-      nextProfile = authPayload.profile
-    } else {
-      nextProfile = {
-        id: 'member-session',
-        full_name: '\u0639\u0628\u062f \u0627\u0644\u0628\u0627\u0633\u0637',
-        role: 'volunteer'
-      }
-    }
+    const nextSession = authPayload && authPayload.session ? authPayload.session : null
+    const nextProfile = authPayload && authPayload.session
+      ? {
+          id: authPayload.session.user?.id || 'auth-user',
+          full_name:
+            authPayload.session.user?.user_metadata?.full_name ||
+            authPayload.session.user?.email ||
+            '\u0639\u0628\u062f \u0627\u0644\u0628\u0627\u0633\u0637',
+          avatar_url: authPayload.session.user?.user_metadata?.avatar_url || '',
+          role: authPayload.session.user?.user_metadata?.role || 'volunteer',
+          ...(authPayload.profile || {})
+        }
+      : authPayload && authPayload.profile
+        ? authPayload.profile
+        : {
+            id: 'member-session',
+            full_name: '\u0639\u0628\u062f \u0627\u0644\u0628\u0627\u0633\u0637',
+            role: 'volunteer'
+          }
 
     setSession(nextSession)
     setProfile(nextProfile)
@@ -195,13 +193,13 @@ export default function App() {
       if (supabase && supabase.auth && supabase.auth.signOut) {
         await supabase.auth.signOut()
       }
-    } catch (_) {}
+    } catch { /* ignored */ }
     setSession(null)
     setProfile(null)
     saveSessionState(null)
     try {
       window.localStorage.removeItem(STORAGE_PAGE_KEY)
-    } catch (_) {}
+    } catch { /* ignored */ }
     setCurrentPage('login')
   }
 
@@ -227,8 +225,8 @@ export default function App() {
     onLoginSuccess: handleLoginSuccess,
     onGuestEnter: handleGuestEnter,
     onSignOut: handleSignOut,
-    isPlatformAdmin,
-    isSuperAdmin,
+    effectiveIsPlatformAdmin,
+    effectiveIsSuperAdmin,
     liveStats
   }
 
@@ -237,7 +235,7 @@ export default function App() {
       currentPage={currentPage}
       onNavigate={(pageKey) => navigateTo(pageKey)}
       onSignOut={handleSignOut}
-      isSuperAdmin={isSuperAdmin}
+      effectiveIsSuperAdmin={effectiveIsSuperAdmin}
       unreadNotifications={liveStats.unreadNotifications}
       unreadMessages={liveStats.unreadMessages}
       userName={activeUserName}
@@ -284,6 +282,10 @@ export default function App() {
           onNavigate={(nextPage) => navigateTo(nextPage)}
           sharedProps={{
             ...sharedProps,
+            supabase,
+            session,
+            profile,
+            setProfile,
             onLoginSubmit: handleLoginSuccess
           }}
           lang={lang}

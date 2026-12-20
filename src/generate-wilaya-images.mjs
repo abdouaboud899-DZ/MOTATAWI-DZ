@@ -1,4 +1,3 @@
-```javascript
 import fs from "node:fs/promises";
 
 const API = "https://commons.wikimedia.org/w/api.php";
@@ -60,7 +59,7 @@ async function request(params) {
   });
 
   if (!response.ok) {
-    throw new Error(`Wikimedia error: ${response.status}`);
+    throw new Error("Wikimedia error: " + response.status);
   }
 
   return response.json();
@@ -77,9 +76,9 @@ function normalize(text) {
 
 async function getImages(searchName) {
   const queries = [
-    `Photos ${searchName} Algeria`,
-    `${searchName} Algeria landscape`,
-    `${searchName} Algeria tourism`
+    "Photos " + searchName + " Algeria",
+    searchName + " Algeria landscape",
+    searchName + " Algeria tourism"
   ];
 
   const images = [];
@@ -190,4 +189,3 @@ async function main() {
 }
 
 main().catch(console.error);
-```

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react'
+import { useState } from 'react'
 
 const ROLE_PRESETS = {
   volunteer: {
@@ -76,7 +76,7 @@ export default function AIAssistant({ userName = '\u0639\u0628\u062f \u0627\u064
       }
       setCopiedId(id)
       setTimeout(() => setCopiedId(''), 1800)
-    } catch (_) {}
+    } catch { /* ignored */ }
   }
 
   return (

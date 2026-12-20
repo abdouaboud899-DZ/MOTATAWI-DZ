@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react'
+import { useState } from 'react'
 
 const softZelligeBg =
   "data:image/svg+xml;utf8," +

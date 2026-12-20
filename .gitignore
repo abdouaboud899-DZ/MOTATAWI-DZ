@@ -30,3 +30,4 @@ _archive_cleanup/
 *.encoding-backup
 *.arabic-backup
 *.before-*
+backup_*/

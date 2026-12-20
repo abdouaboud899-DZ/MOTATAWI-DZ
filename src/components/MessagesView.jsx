@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react'
+import { useState } from 'react'
 
 export default function MessagesView({ onBack }) {
   const [msgs, setMsgs] = useState(['\u0645\u0631\u062d\u0628\u0627\u064b \u0628\u0643\u0645 \u0641\u064a \u0631\u0633\u0627\u0626\u0644 \u0645\u062a\u0637\u0648\u0639 DZ'])

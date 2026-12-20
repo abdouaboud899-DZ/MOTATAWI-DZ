@@ -87,7 +87,7 @@ export function useLivePlatformStats(supabase, userId) {
     return () => {
       try {
         supabase.removeChannel(channel)
-      } catch (_) {}
+      } catch { /* ignored */ }
     }
   }, [supabase, refreshStats, userId])
 

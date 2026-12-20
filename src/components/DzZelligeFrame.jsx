@@ -1,4 +1,3 @@
-﻿import React from 'react'
 
 export function DzZelligePatternDefs({ id = 'dz-zellige-pattern' }) {
   return (

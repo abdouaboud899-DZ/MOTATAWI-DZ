@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react'
+import { useState } from 'react'
 import { supabase } from '../supabase'
 
 const DZ_ASSOCIATION_FIELDS = [
@@ -132,7 +132,7 @@ export default function DzImageLoginOverlay({
         }
         notify('\u062a\u0645 \u0625\u0631\u0633\u0627\u0644 \u0631\u0627\u0628\u0637 \u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0625\u0644\u0649 \u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a.', false)
         return
-      } catch (_) {}
+      } catch { /* ignored */ }
     }
 
     if (typeof onForgotPassword === 'function') {

@@ -1,4 +1,4 @@
-﻿const IMAGE_EXT_REGEX = /\.(png|jpe?g|webp|gif|avif|svg)(\?|#|$)/i
+const IMAGE_EXT_REGEX = /\.(png|jpe?g|webp|gif|avif|svg)(\?|#|$)/i
 const VIDEO_EXT_REGEX = /\.(mp4|webm|ogg|ogv|mov|m3u8)(\?|#|$)/i
 
 export function sanitizeOnlineUrl(rawUrl) {
@@ -21,7 +21,7 @@ export function sanitizeOnlineUrl(rawUrl) {
       return ''
     }
     return parsed.toString()
-  } catch (_) {
+  } catch {
     return ''
   }
 }
